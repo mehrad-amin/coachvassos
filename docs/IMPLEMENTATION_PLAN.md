@@ -8,33 +8,37 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 ## Phase 0.5 — Project Foundation & Living Documentation System (Completed)
 - Established `AGENTS.md` and `docs/` living documentation system.
 
-## Phase 1 — Technical Foundation (Current)
-- Next.js App Router (JavaScript/JSX only, no TypeScript) + Tailwind CSS.
-- Organized folder structure (`src/`, `content/insights/`, `public/images/`, `public/videos/`, `assets/source/`).
-- Reusable configuration (`src/config/site.js`, `src/config/media.js`, `src/config/forms.js`) and data modules (`src/data/programs.js`, `src/data/testimonials.js`, `src/data/faqs.js`, `src/data/process.js`).
-- Local MDX foundation (`src/lib/mdx.js` + starter `.mdx` verification file).
-- Root layout, global styles, media asset inventory, and base application verification (build + live browser check).
+## Phase 1 — Technical Foundation (Completed & Verified)
+- Next.js 15 App Router (JavaScript/JSX only, zero TypeScript) + Tailwind CSS v4.
+- Organized folder structure (`src/`, `content/insights/`, `public/`, `assets/source/`).
+- Reusable configuration (`src/config/site.js`, `media.js`, `forms.js`), data modules (`src/data/`), and local MDX foundation (`src/lib/mdx.js`).
 
-## Phase 2 — Design System & Shared Components
-- Inspect reference typography, colors, spacing, radii, container system, and responsive conventions.
-- Finalize semantic Tailwind tokens in `src/app/globals.css` and document in `docs/DESIGN_SYSTEM.md`.
-- Build reusable UI primitives (buttons, containers, section headers, animation utilities).
+## Phase 2 — Design System & Shared Components (Completed & Verified)
+- Extracted exact reference typography, colors, spacing, radii, breakpoints (`810px` / `1440px`), and bar-swap CTA hover mechanic from `https://trainer-sgs.framer.website/`.
+- Configured self-hosted fonts (`@fontsource/oswald`, `@fontsource/geist`, `@fontsource/roboto-mono`) in `src/app/layout.jsx`.
+- Implemented Tailwind CSS v4 `@theme` semantic tokens and reduced-motion-safe utilities in `src/app/globals.css`.
+- Built foundational shared UI primitives (`Button`, `Container`, `Section`, `Eyebrow`, `SectionHeader`) in `src/components/ui/` and verified build + live browser render across `1440×900`, `768×900`, `390×844`, and `375×812`.
 
-## Phase 3 — Header & Navigation
+## Phase 2.5 — Coach Media Preparation & Video Editing (Completed & Verified)
+- Inspected all 5 newly supplied coach videos in `assets/source/videos/` (plus 6th reserve clip `Chest flies.mp4`) via `ffprobe` and full-duration contact sheets.
+- Trimmed, muted, and encoded 5 web-optimized H.264 MP4s (`faststart`) in `public/videos/` + 5 poster frames in `public/images/video-posters/`, preserving all untouched original masters.
+- Updated `src/config/media.js` and `docs/ASSET_INVENTORY.md` with full placement recommendations and Hero candidate evaluation.
+
+## Phase 3 — Header & Navigation (Next — Pending User Approval)
 - Inspect reference header on desktop, tablet, and mobile.
-- Implement desktop navigation, mobile/compact menu interactions, and verified anchor/route destinations.
+- Implement floating pill navigation, menu drawer interactions, keyboard accessibility, and verified anchor/route destinations.
 
 ## Phase 4 — Homepage Hero
 - Inspect reference Hero across viewports.
-- Evaluate supplied coach video (`720×1280`) vs. portrait/reference imagery for best fit.
+- Confirm final placement of `coach-front-raises-hero.mp4` (desktop) / `coach-triceps-pushdown.mp4` (mobile) with poster & reduced-motion fallback.
 - Implement faithful Hero layout, coach branding, responsive media, and CTA functionality.
 
 ## Phase 5 — Remaining Homepage Sections (One Section at a Time)
 Inspect, implement, browser-verify, and report each section independently in reference order:
-1. Programs (`#programs` + supporting intro/stats/differentiators per reference order)
-2. Results (`#results` — including supplied before/after comparison images)
+1. Stats Ticker, Rating & Coach Bio (`#social-proof`, `#stats`, `#author`)
+2. Programs (`#programs`) & Coaching Differentiators (`#benefits`)
 3. Process (`#process` — coherent 4-step coaching process matching reference visual language)
-4. About (`#author`)
+4. Results (`#results` — including supplied before/after comparison images)
 5. FAQs (`#faq`)
 6. Contact (`#contact` — UI + client validation, external backend deferred to Phase 9)
 7. Footer

@@ -1,24 +1,108 @@
 # Design System
 
-> **Status**: Phase 1 baseline Tailwind CSS v4 `@theme` placeholder tokens are in place (`src/app/globals.css`). Exact reference visual tokens (colors, font families, type scale, spacing, radii, and motion) will be measured from `https://trainer-sgs.framer.website/` and finalized in **Phase 2 — Design System & Shared Components**.
+> **Status**: Verified and implemented in **Phase 2 — Design System & Shared Components** (`src/app/globals.css`, `src/app/layout.jsx`, `src/components/ui/*`).  
+> **Visual Source of Truth**: Live DOM/CSS inspection of `https://trainer-sgs.framer.website/` across `1440×900`, `768×900`, `390×844`, and `375×812`.
 
-## Styling Policy (Mandatory)
-- **Tailwind CSS exclusively** for layout, typography, spacing, colors, responsive breakpoints, and interactive states.
-- **No external CSS frameworks or UI styling libraries** (no Bootstrap, Material UI, Chakra UI, styled-components, etc.).
-- **Plain CSS exception**: Permitted only in `src/app/globals.css` for Tailwind `@theme` custom properties, base resets, custom keyframe animations, or browser-specific controls that cannot be cleanly written with Tailwind utilities alone.
+---
 
-## Template Reusability Strategy
-To support both the current fitness coach and future Coach Rise clients:
-- Define semantic design tokens (`--color-background`, `--color-surface`, `--color-surface-elevated`, `--color-foreground`, `--color-muted`, `--color-accent`, `--color-border`) inside `@theme` in `src/app/globals.css`.
-- Keep typography tokens semantic (`--font-display`, `--font-sans`) so rebranding a client requires changing one token block and font import rather than editing individual components.
+## 1. Styling Policy (Mandatory)
+- **Tailwind CSS v4 exclusively** (`@tailwindcss/postcss`, `@theme` tokens in `src/app/globals.css`).
+- **No external CSS frameworks or UI libraries** (no Bootstrap, Material UI, Chakra UI, styled-components, etc.).
+- **Plain CSS exception**: Permitted only in `src/app/globals.css` for `@theme` custom properties, base resets, `@keyframes marquee-scroll`, and signature button bar-swap transitions.
 
-## Implemented Baseline Tokens (Phase 1 — Temporary Until Phase 2 Measurement)
-Defined in `src/app/globals.css`:
-- `--color-background: #ffffff`
-- `--color-surface: #f5f5f5`
-- `--color-surface-elevated: #ececec`
-- `--color-foreground: #111111`
-- `--color-muted: #525252`
-- `--color-accent: #111111`
-- `--color-border: #e5e5e5`
-- Reduced-motion preference respected (`scroll-behavior: auto` when `prefers-reduced-motion: reduce`).
+---
+
+## 2. Typography & Font Configuration
+
+### Verified Reference Fonts
+Extracted from live `@font-face` declarations on `https://trainer-sgs.framer.website/`:
+- **Oswald** (`600`, `700`) — Primary display / H1–H6 headings & large stats, always `uppercase`.
+- **Geist** (`400`, `500`, `600`, `700`) — Primary UI, body copy, eyebrows, labels, buttons, form inputs.
+- **Roboto Mono** (`400`) — Monospace utility/metadata.
+- *(Reference also loads `Inter` and `Clash Display` in Framer's `@font-face` declarations; `Oswald`, `Geist`, and `Roboto Mono` handle all primary visible display, body, and utility typography.)*
+
+### Loading Strategy (`src/app/layout.jsx`)
+Self-hosted local SIL OFL font packages (`@fontsource/oswald`, `@fontsource/geist`, `@fontsource/roboto-mono`) imported directly in `src/app/layout.jsx` for zero external font-CDN dependency, reliable offline/proxy builds, and optimal loading:
+- `Oswald` (`600`, `700`) → `--font-display`
+- `Geist` (`400`, `500`, `600`, `700`) → `--font-sans`
+- `Roboto Mono` (`400`) → `--font-mono`
+
+### Verified Typography Scale (Across Framer Breakpoints)
+*(Note: Framer defines Desktop `>=1440px`, Tablet `810–1439.98px`, Mobile `<=809.98px` — therefore `768px`, `390px`, and `375px` all render the Mobile scale.)*
+
+| Role | Font / Weight | Line-Height / Tracking / Transform | Mobile (`<=809.98px`) | Tablet (`810–1439.98px`) | Desktop (`>=1440px`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Hero H1** | Oswald `700` | `1em` / `-0.04em` / `uppercase` | `52px` base (SVG-fit) | `84px` base (SVG-fit) | `140px` base (SVG-fit) |
+| **Stats Display** | Oswald `700` | `1em` / `0em` / `none` | `84px` | `84px` | `84px` |
+| **Section H2** | Oswald `700` | `1em` / `-0.04em` / `uppercase` | `36px` | `58px` | `64px` |
+| **Subsection H3** | Oswald `700` | `1.1em` / `-0.04em` / `uppercase` | `30px` | `42px` | `48px` |
+| **Sub-display H4** | Oswald `700` | `1.2em` / `-0.02em` / `uppercase` | `24px` | `33px` | `40px` |
+| **Card H5** | Oswald `700` | `1.2em` / `-0.02em` / `uppercase` | `22px` | `25px` | `32px` |
+| **Quote / Author H6** | Oswald `700` | `1.2em` / `-0.02em` / `uppercase` | `20px` | `21px` | `26px` |
+| **Lead / Large Body** | Geist `400` / `600` | `1.4em` / `-0.02em` / `none` | `16px` | `16px` | `20px` |
+| **Standard Body** | Geist `400` | `1.4em` / `-0.02em` / `none` | `14px` | `14px` | `16px` |
+| **Small / Meta Body** | Geist `400` | `1.4em` / `-0.02em` / `none` | `12px` | `14px` | `14px` |
+| **Button & Eyebrow** | Geist `500` | `1.6em` / `-0.02em` / `uppercase` | `14px` | `14px` | `14px` |
+
+---
+
+## 3. Verified Color Tokens (`src/app/globals.css`)
+
+| Semantic Token | Value | Reference Role |
+| :--- | :--- | :--- |
+| `--color-background` | `#eff0e9` | Primary warm off-white/stone page & light section background; light ink on dark surfaces |
+| `--color-surface` | `#ffffff` | Pure white — ticker strip, FAQ accordion cards, benefits wrapper, nav pill |
+| `--color-surface-subtle` | `#fafafa` | Near-white subtle surface |
+| `--color-surface-warm` | `#e8e2df` | Warm beige/taupe alternating benefit card |
+| `--color-surface-cool` | `#e6eef3` | Cool light accent surface |
+| `--color-surface-dark` | `#364e4f` | Dark slate-teal alternating sections (`#programs`, `#results`, dark benefit cards) |
+| `--color-ink` | `#212727` | Primary dark charcoal headings, body text, controls |
+| `--color-ink-deep` | `#0e0d0b` | Deep near-black ink |
+| `--color-ink-secondary` | `#4d5051` | Secondary dark gray body copy |
+| `--color-ink-on-dark` | `#eff0e9` | Primary light text on `#364e4f` / dark photography |
+| `--color-muted` | `#888888` | Muted gray labels |
+| `--color-placeholder` | `#999999` | Input placeholders & muted link hover |
+| `--color-border` | `#d9d9d9` | Light neutral divider/border |
+| `--color-border-subtle` | `rgba(6, 3, 12, 0.15)` | Subtle input/divider border |
+| `--color-input-bg` | `rgba(255, 255, 255, 0.35)` | Frosted light form input fill |
+| `--color-overlay-dark` | `rgba(8, 8, 8, 0.32)` | Dark photo/video overlay scrim |
+| `--color-accent` | `#165ff8` | Electric Blue — primary CTA BG, secondary CTA text & indicator pill |
+| `--color-accent-soft` | `#dae5f2` | Soft Ice Blue — primary CTA text & indicator pill, secondary CTA BG |
+| `--color-accent-mid` | `#1f7ddb` | Mid blue accent |
+| `--color-accent-deep` | `#04284e` | Deep navy accent |
+| `--color-error` / `dark` / `soft` | `#ba1a1a` / `#93000a` / `#ffdad6` | Form validation & destructive feedback |
+
+---
+
+## 4. Layout, Radii, Shadows & Responsive Conventions
+
+- **Breakpoints (`@theme`)**:
+  - `tablet`: `50.625rem` (`810px`, exact Framer tablet threshold)
+  - `desktop`: `90rem` (`1440px`, exact Framer desktop threshold)
+- **Container Max-Widths**: `1440px` (`default`), `1280px` (`wide`), `1080px` (`medium`), `768px` (`narrow`), `600px` (`tight`).
+- **Standard Section Padding**:
+  - Mobile (`<=809.98px`): `64px 16px` (`py-16 px-4`)
+  - Tablet (`810–1439.98px`): `80px 40px` (`tablet:py-20 tablet:px-10`)
+  - Desktop (`>=1440px`): `112px 40px` (`desktop:py-28 desktop:px-10`)
+- **Border Radii**: `--radius-pill-bar: 2px`, `--radius-input: 6px` (top corners only on underline inputs), `--radius-button: 8px`, `--radius-card: 16px`, `--radius-container: 24px`.
+- **Shadow**: Flat surfaces by default; `--shadow-control` (`0 2px 4px rgba(0,0,0,0.1), 0 1px 0 rgba(0,0,0,0.05), 0 0 0 1px rgba(255,255,255,0.15)`) for floating interactive controls.
+
+---
+
+## 5. Motion Utilities & Estimated Easing
+
+- **Signature Button Bar-Swap Hover** (`.btn-ref-bar`, `.btn-ref-padding` in `src/app/globals.css`): Recreates the reference's `4px × 24px` left vertical indicator pill expanding into the full background while the background collapses into a `4px` right-side bar, inverting text and surface colors. *(Estimated: `280ms cubic-bezier(0.22, 1, 0.36, 1)` approximates Framer's spring physics without adding an animation library.)*
+- **Stats Ticker Marquee** (`.animate-marquee`, `@keyframes marquee-scroll`): Continuous horizontal scroll pausing on hover. *(Estimated: `28s linear infinite` speed — tune in Phase 5 once final stats items are populated.)*
+- **Accessibility**: `@media (prefers-reduced-motion: reduce)` disables smooth scroll, marquee motion, and bar-swap transitions.
+
+---
+
+## 6. Foundational Shared Components (`src/components/ui/`)
+
+| Component | File | Purpose |
+| :--- | :--- | :--- |
+| `Button` | `src/components/ui/Button.jsx` | Reference `48px` primary/secondary CTA with signature bar-swap hover (`Link`, `<a>`, or `<button>`) |
+| `Container` | `src/components/ui/Container.jsx` | Reference max-width wrapper (`1440px`, `1280px`, `1080px`, `768px`, `600px`) |
+| `Section` | `src/components/ui/Section.jsx` | Semantic `<section>` handling reference surface alternation (`light`, `white`, `dark`, `warm`) and responsive padding |
+| `Eyebrow` | `src/components/ui/Eyebrow.jsx` | Uppercase `Geist 500 14px` label primitive |
+| `SectionHeader` | `src/components/ui/SectionHeader.jsx` | Reusable Eyebrow + responsive `Oswald 700` H2 + optional body description |

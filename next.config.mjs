@@ -6,6 +6,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: __dirname,
+  outputFileTracingExcludes: {
+    '*': ['./assets/**/*', './public/videos/**/*'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

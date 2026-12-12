@@ -12,6 +12,74 @@
 
 export const mediaAssets = {
   videos: {
+    // Phase 2.5 — Five newly prepared production clips from assets/source/videos/
+    frontRaisesHero: {
+      src: '/videos/coach-front-raises-hero.mp4',
+      poster: '/images/video-posters/coach-front-raises-hero-poster.jpg',
+      width: 1280,
+      height: 738,
+      aspectRatio: '16/9',
+      durationSeconds: 16.0,
+      muted: true,
+      sourceMaster: 'assets/source/videos/Front raises .mp4',
+      sourceTimeRange: '00:00:08–00:00:24',
+      recommendedPlacement: 'Desktop Hero candidate (confirm against reference Hero in Phase 4)',
+      alt: 'Fitness coach performing single-arm cable front raises in the gym',
+    },
+    chestFly: {
+      src: '/videos/coach-chest-fly.mp4',
+      poster: '/images/video-posters/coach-chest-fly-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      durationSeconds: 14.0,
+      muted: true,
+      sourceMaster: 'assets/source/videos/Flies.mp4',
+      sourceTimeRange: '00:00:08–00:00:22',
+      recommendedPlacement: 'Portrait program card / Mobile Hero or Training showcase',
+      alt: 'Fitness coach performing seated machine chest flies',
+    },
+    tricepsPushdown: {
+      src: '/videos/coach-triceps-pushdown.mp4',
+      poster: '/images/video-posters/coach-triceps-pushdown-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      durationSeconds: 14.01,
+      muted: true,
+      sourceMaster: 'assets/source/videos/Trice push down.mp4',
+      sourceTimeRange: '00:00:09–00:00:23',
+      recommendedPlacement: 'About the Coach / Portrait training showcase / Mobile Hero candidate',
+      alt: 'Fitness coach performing standing cable tricep pushdowns',
+    },
+    cableBicepCurl: {
+      src: '/videos/coach-cable-bicep-curl.mp4',
+      poster: '/images/video-posters/coach-cable-bicep-curl-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      durationSeconds: 14.0,
+      muted: true,
+      sourceMaster: 'assets/source/videos/Cable bicep curl.mp4',
+      sourceTimeRange: '00:00:08–00:00:22',
+      recommendedPlacement: 'Programs / Strength Build or Training gallery portrait slot',
+      alt: 'Fitness coach performing standing cable bicep curls',
+    },
+    inclineDumbbellRaises: {
+      src: '/videos/coach-incline-dumbbell-raises.mp4',
+      poster: '/images/video-posters/coach-incline-dumbbell-raises-poster.jpg',
+      width: 720,
+      height: 830,
+      aspectRatio: '720/830',
+      durationSeconds: 14.0,
+      muted: true,
+      sourceMaster: 'assets/source/videos/IMG_0561.mp4',
+      sourceTimeRange: '00:00:06–00:00:20',
+      recommendedPlacement: 'Supporting square/portrait training card or exercise gallery',
+      alt: 'Fitness coach performing chest-supported incline dumbbell lateral raises',
+    },
+
+    // Phase 1 — Previously prepared cleaned clip (preserved untouched)
     coachCablePushdown: {
       src: '/videos/coach-training-cable-pushdown.mp4',
       poster: '/images/coach/coach-training-cable-pushdown-poster.jpg',
@@ -20,9 +88,10 @@ export const mediaAssets = {
       aspectRatio: '9/16',
       durationSeconds: 14.21,
       muted: true,
+      sourceMaster: 'assets/source/videos/trainer-video-02-clean.mp4',
+      sourceTimeRange: '00:00:00–00:00:14.21',
+      recommendedPlacement: 'Vertical 9:16 mobile/social showcase (secondary to newer crisp 3:4 clips)',
       alt: 'Fitness coach performing cable tricep pushdowns in the gym',
-      notes:
-        'Portrait 9:16 web-optimized muted MP4 (1.45 MB, stripped audio, faststart). Placement to be confirmed during Phase 4/5 reference inspection.',
     },
   },
 
@@ -48,8 +117,8 @@ export const mediaAssets = {
   },
 
   coach: {
-    heroPortrait: null, // To be assigned in Phase 4 after reference Hero inspection
-    aboutPortrait: null, // To be assigned in Phase 5 after reference About inspection
+    heroPortrait: null, // Final assignment in Phase 4 after reference Hero inspection
+    aboutPortrait: null, // Final assignment in Phase 5 after reference About inspection
   },
 
   programs: {

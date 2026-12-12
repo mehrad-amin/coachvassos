@@ -1,8 +1,8 @@
 # Asset Inventory & Media Strategy
 
-Tracks all real fitness-coach media assets, preserved untouched source masters, web-optimized production copies, placement evaluations, and missing asset needs.
+Tracks all real fitness-coach media assets, preserved untouched source masters, web-optimized production copies, poster frames, editing timecodes, placement evaluations, and remaining asset needs.
 
-**Last Updated**: 2026-12-09
+**Last Updated**: 2026-12-11 (Phase 2.5 — Coach Media Preparation)
 
 ---
 
@@ -11,51 +11,51 @@ Tracks all real fitness-coach media assets, preserved untouched source masters, 
 2. **Permitted reference website assets** (`https://trainer-sgs.framer.website/`) where appropriate.
 3. **Clearly documented placeholders** only when neither source provides a suitable asset.
 
-> **Safety Rule**: Original user-supplied master files are stored untouched in `assets/source/` (outside `public/`). Only web-optimized production copies are placed in `public/`.
+> **Safety Rule**: Original user-supplied master files are stored untouched in `assets/source/` (outside `public/`). Never overwrite, rename, or delete original masters. Production copies live under `public/videos/` and `public/images/video-posters/`.
 
 ---
 
-## 1. Supplied Video Assets
+## 1. Phase 2.5 — Newly Supplied Coach Videos (`assets/source/videos/`)
 
-| Asset Name | Master Path (Untouched) | Production Path | Technical Specs | Quality & Imperfections | Placement Evaluation |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Coach Cable Pushdown Clip** (`trainer-video-02-clean.mp4`) | `assets/source/videos/trainer-video-02-clean.mp4` (`11.64 MB`, `6.55 Mbps`, H.264 + AAC audio) | `public/videos/coach-training-cable-pushdown.mp4` (`1.45 MB`, ~`816 kbps`, H.264 `yuv420p`, `faststart`, audio stripped) + Poster: `public/images/coach/coach-training-cable-pushdown-poster.jpg` (`149 KB`) | `720 × 1280` (9:16 portrait), `30 fps`, `14.21 s` | Clean action footage of coach performing cable tricep pushdowns. Subtle residual inpainting blur where original text overlay was removed; gym-goer walks behind coach during first 3 s. Original audio contained explicit music lyrics and was stripped (`-an`) for muted web playback. | **Not ideal for a full-bleed widescreen desktop Hero background** due to `9:16` vertical aspect ratio. Strong candidate for a portrait media frame in **Hero** (only if reference Hero uses a portrait card — confirm in Phase 4) or **About (`#author`) / Mobile showcase** in Phase 5. |
+All five expected files were located in `assets/source/videos/` (noting `Front raises .mp4` includes a trailing space before `.mp4`), plus an additional 6th file (`Chest flies.mp4`). All source clips were inspected via `ffprobe` and full-duration contact sheets; all 5 production copies and poster frames were visually verified (beginning, middle, end frames + poster quality).
+
+| Source Master (Untouched) | Source Specs | Production Copy & Poster | Selected Time Range | Output Specs & Size Reduction | Audio Policy | Recommended Placement | Remaining Imperfections |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `assets/source/videos/Front raises .mp4` | `1440×830` (~1.73:1 landscape), `30 fps`, `69.47 s`, `13.79 MB`, H.264 + AAC mono | `public/videos/coach-front-raises-hero.mp4` (`2.06 MB`) + `public/images/video-posters/coach-front-raises-hero-poster.jpg` (`90 KB`) | `00:00:08` – `00:00:24` (`16.0 s`) | `1280×738` (~1.73:1), `30 fps`, H.264 `faststart`, `~1.03 Mbps` (**-85.1%**) | Muted (`-an`) for decorative autoplay; master audio preserved | **Best Desktop Hero candidate** (only widescreen horizontal clip; clean background, strong lighting, centered framing — confirm final fit against reference Hero in Phase 4) | Low-angle ceiling skylights are bright; hero text overlay will need a subtle dark gradient scrim for contrast. |
+| `assets/source/videos/Flies.mp4` | `1440×1920` (3:4 portrait), `30 fps`, `50.85 s`, `22.08 MB`, H.264 + AAC mono | `public/videos/coach-chest-fly.mp4` (`1.61 MB`) + `public/images/video-posters/coach-chest-fly-poster.jpg` (`141 KB`) | `00:00:08` – `00:00:22` (`14.0 s`) | `720×960` (3:4), `30 fps`, H.264 `faststart`, `~922 kbps` (**-92.7%**) | Muted (`-an`) for decorative playback; master audio preserved | **Portrait Programs card / Mobile training showcase** | `POWERHOUSE GYM` wall branding is visible in background (authentic gym environment, preserved per policy). |
+| `assets/source/videos/Trice push down.mp4` | `1440×1920` (3:4 portrait), `29.97 fps`, `28.96 s`, `11.05 MB`, H.264 + AAC mono | `public/videos/coach-triceps-pushdown.mp4` (`1.25 MB`) + `public/images/video-posters/coach-triceps-pushdown-poster.jpg` (`143 KB`) | `00:00:09` – `00:00:23` (`14.01 s`) | `720×960` (3:4), `29.97 fps`, H.264 `faststart`, `~715 kbps` (**-88.7%**) | Muted (`-an`) for decorative playback; master audio preserved | **Mobile Hero candidate / About the Coach (`#author`) portrait video** (clean full-body side profile, zero bystanders) | None significant; very clean framing and lighting. |
+| `assets/source/videos/Cable bicep curl.mp4` | `1440×1920` (3:4 portrait), `30 fps`, `26.29 s`, `10.09 MB`, H.264 + AAC mono | `public/videos/coach-cable-bicep-curl.mp4` (`1.33 MB`) + `public/images/video-posters/coach-cable-bicep-curl-poster.jpg` (`142 KB`) | `00:00:08` – `00:00:22` (`14.0 s`) | `720×960` (3:4), `30 fps`, H.264 `faststart`, `~758 kbps` (**-86.9%**) | Muted (`-an`) for decorative playback; master audio preserved | **Programs (`12-Week Strength Build` / `1-on-1`) or Training showcase portrait slot** | Distant gym member visible briefly in far background; not distracting. |
+| `assets/source/videos/IMG_0561.mp4` | `858×988` (~0.87:1 near-square), `30 fps`, `32.57 s`, `4.09 MB`, H.264 + AAC mono | `public/videos/coach-incline-dumbbell-raises.mp4` (`1.13 MB`) + `public/images/video-posters/coach-incline-dumbbell-raises-poster.jpg` (`76 KB`) | `00:00:06` – `00:00:20` (`14.0 s`) | `720×830` (~0.87:1), `30 fps`, H.264 `faststart`, `~646 kbps` (**-72.4%**) | Muted (`-an`) for decorative playback; master audio preserved | **Supporting near-square training card / optional exercise gallery** (Note: visual inspection confirmed this is chest-supported dumbbell lateral raises, not a talking intro) | Noticeable overhead skylight glare/haze directly behind the coach's head. |
+| `assets/source/videos/Chest flies.mp4` *(Additional 6th master found)* | `1438×1554` (~0.93:1 near-square), `29.97 fps`, `38.04 s`, `11.59 MB`, H.264 + AAC mono | *No redundant production copy created* | N/A | Preserved untouched as alternate source | N/A | **Reserve only** — `Flies.mp4` covers the same exercise with cleaner lighting (no upper-left lens glare) and fuller 3:4 framing. | Strong overhead lens glare spot in upper-left corner. |
+
+### Hero Candidate Recommendation
+- **Desktop Hero Candidate**: `public/videos/coach-front-raises-hero.mp4` (`1280×738`, ~1.73:1 landscape, `2.06 MB`). It is the only genuine horizontal widescreen clip, has zero bystanders in the `00:00:08–00:00:24` cut, strong centered subject visibility, and clean overhead architectural lines. Final Hero placement will still be confirmed against the reference Hero layout during Phase 4.
+- **Mobile Hero Candidate** (if mobile Hero uses a portrait video): `public/videos/coach-triceps-pushdown.mp4` (`720×960`, 3:4 portrait, `1.25 MB`) — crisp full-body profile, zero bystanders, and clean gym backdrop.
+- **Performance Rule**: Do **not** embed all five videos as autoplaying elements simultaneously. Use at most one decorative Hero video (with `muted`, `playsInline`, `poster`, and `prefers-reduced-motion` fallback) and use posters or selective lazy-loaded clips for secondary sections.
 
 ---
 
-## 2. Supplied Before & After Transformation Images
+## 2. Phase 1 — Previously Existing Cleaned Video (Preserved Untouched)
 
-| Asset Name | Master Path (Untouched) | Production Path | Specs | Visual Content | Usage & Integrity Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Transformation Comparison 01** | `assets/source/images/transformation-comparison-01-original.jpg` | `public/images/results/transformation-comparison-01.jpg` | `640 × 640` (1:1), `50.6 KB`, JPEG | Side-by-side before/after comparison of a client (face obscured for privacy) showing upper-body/arm muscle definition improvement. | Already combined side-by-side (`320 px` per half). Preserve side-by-side format or evaluate against reference `#results` layout in Phase 5. **Do not fabricate client name or timeframe** until verified by project owner. |
-| **Transformation Comparison 02** | `assets/source/images/transformation-comparison-02-original.jpg` | `public/images/results/transformation-comparison-02.jpg` | `640 × 640` (1:1), `51.9 KB`, JPEG | Side-by-side before/after full-body physique comparison showing fat loss and abdominal/arm definition. | Already combined side-by-side (`320 px` per half). **Do not fabricate attribution or timeframe** until verified by project owner. |
+| Asset Name | Master Path (Untouched) | Production Path | Specs | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Coach Cable Pushdown (Phase 1 Cleaned)** | `assets/source/videos/trainer-video-02-clean.mp4` (`11.64 MB`, `720×1280`, 9:16, `14.21 s`) | `public/videos/coach-training-cable-pushdown.mp4` (`1.45 MB`) + `public/images/coach/coach-training-cable-pushdown-poster.jpg` (`149 KB`) | `720×1280` (9:16 portrait), `30 fps`, muted | Preserved intact from Phase 1. Secondary to the sharper Phase 2.5 `3:4` clips (`coach-triceps-pushdown.mp4`) because of minor residual text-removal blur. |
 
 ---
 
-## 3. Directory Organization (`public/`)
+## 3. Supplied Before & After Transformation Images
 
-```text
-public/
-├── images/
-│   ├── coach/
-│   │   └── coach-training-cable-pushdown-poster.jpg
-│   ├── general/
-│   ├── programs/
-│   └── results/
-│       ├── transformation-comparison-01.jpg
-│       └── transformation-comparison-02.jpg
-└── videos/
-    └── coach-training-cable-pushdown.mp4
-```
+| Asset Name | Master Path (Untouched) | Production Path | Specs | Usage & Integrity Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Transformation Comparison 01** | `assets/source/images/transformation-comparison-01-original.jpg` | `public/images/results/transformation-comparison-01.jpg` | `640×640` (1:1), `50.6 KB`, JPEG | Pre-combined side-by-side comparison (face obscured for privacy). Do not fabricate client name or timeframe until verified. |
+| **Transformation Comparison 02** | `assets/source/images/transformation-comparison-02-original.jpg` | `public/images/results/transformation-comparison-02.jpg` | `640×640` (1:1), `51.9 KB`, JPEG | Pre-combined side-by-side physique comparison. Do not fabricate attribution or timeframe until verified. |
 
 ---
 
 ## 4. Missing / Needed Coach Assets & Verified Copy
-The following items are not yet supplied and currently use clearly marked placeholders in `src/config/site.js` and `src/data/`:
 - [ ] Coach full name, brand name, verified credentials, and bio copy
-- [ ] Coach portrait photo(s) for Hero and About (`#author`) sections
-- [ ] Verified contact details (email, phone, location/studio address, social links)
-- [ ] Verified captions/attribution (if any) for the two supplied transformation comparisons
-- [ ] Verified client testimonials and rating count (if applicable)
-- [ ] Program-specific photography (or decision to use permitted reference imagery)
+- [ ] Coach portrait photo(s) for Hero / About (`#author`) if static portraits are preferred over video
+- [ ] Verified contact details (email, phone, studio/city address, social links)
+- [ ] Verified captions/attribution (if any) for the two transformation comparison images
+- [ ] Verified client testimonials and rating summary
 - [ ] Coach's Cal.com booking URL (for Phase 9 only)
