@@ -117,7 +117,8 @@ export const mediaAssets = {
   },
 
   coach: {
-    heroPortrait: null, // Final assignment in Phase 4 after reference Hero inspection
+    heroDesktopVideo: 'frontRaisesHero',
+    heroMobileVideo: 'tricepsPushdown',
     aboutPortrait: null, // Final assignment in Phase 5 after reference About inspection
   },
 

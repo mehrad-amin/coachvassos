@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 3 — Header & Navigation)
+## Current Repository Structure (Through Phase 4 — Homepage Hero)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -44,13 +44,15 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Temporary Phase 2 verification preview (Hero starts Phase 4)
+    │   └── page.jsx                   # Homepage (Phase 4 <Hero />; remaining sections added in Phase 5)
     ├── components/
     │   ├── insights/                  # Planned Phase 7
     │   ├── layout/
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
     │   ├── programs/                  # Planned Phase 6
-    │   ├── sections/                  # Planned Phase 4 & 5
+    │   ├── sections/                  # Homepage sections (Phase 4 & 5)
+    │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
+    │   │   └── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
     │   └── ui/                        # Phase 2 shared UI primitives
     │       ├── Button.jsx
     │       ├── Container.jsx
@@ -85,7 +87,7 @@ Matches `https://trainer-sgs.framer.website/` exact order and destinations (`sit
 
 | Route | Purpose | Implementation Status |
 | :--- | :--- | :--- |
-| `/` | Homepage (Phase 1 verification shell only; sections start Phase 4–5) | Phase 1 Shell |
+| `/` | Homepage (Phase 4 Hero complete; remaining sections in Phase 5) | In Progress (Phase 4 Hero Complete) |
 | `/programs/1-on-1-personal-training` | Program detail page | Planned (Phase 6) |
 | `/programs/online-coaching` | Program detail page | Planned (Phase 6) |
 | `/programs/12-week-strength-build` | Program detail page | Planned (Phase 6) |

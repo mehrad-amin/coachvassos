@@ -30,6 +30,23 @@ export const siteConfig = {
     },
   },
 
+  // Homepage Hero Content (reusable template slot — swap per fitness-coach client)
+  hero: {
+    eyebrowLines: ['Online Fitness Coach', '1:1 Coaching · @coachvasso'],
+    leadIn: '1:1 Online Fitness Coaching',
+    headline: 'Build Muscle. Lose Fat. Get Stronger.',
+    description:
+      'Work directly with Joel Vassos through structured 1:1 online coaching built around your training, nutrition, and long-term progress.',
+    yearTop: '20',
+    yearBottom: '26',
+    displayWordmark: 'Joel Vassos',
+    primaryCta: {
+      label: 'Apply for 1:1 Coaching',
+      // Temporary in-page anchor until Phase 5 (#contact) & Phase 9 verified application/booking destination
+      href: '/#contact',
+    },
+  },
+
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',

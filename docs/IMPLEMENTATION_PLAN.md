@@ -29,12 +29,12 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Recorded verified coach identity (Joel Vassos, `@coachvasso`, Online Fitness Coach) and copywriting direction in `docs/PROJECT_OVERVIEW.md` and `src/config/site.js`.
 - Implemented accessible floating pill header & expandable dark dropdown menu (`src/components/layout/Header.jsx`) mounted globally in `src/app/layout.jsx`, verified across all 4 viewports with keyboard/Escape focus management and 0 console/network errors.
 
-## Phase 4 — Homepage Hero (Next — Pending User Approval)
-- Inspect reference Hero across viewports.
-- Confirm final placement of `coach-front-raises-hero.mp4` (desktop) / `coach-triceps-pushdown.mp4` (mobile) with poster & reduced-motion fallback.
-- Implement faithful Hero layout, coach branding, responsive media, and CTA functionality.
+## Phase 4 — Homepage Hero (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/` Hero across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Implemented responsive Homepage Hero (`src/components/sections/Hero.jsx`, `src/components/sections/HeroBackgroundVideo.jsx`) with verified Joel Vassos online coaching copy (`siteConfig.hero`), single-source responsive video (`coach-front-raises-hero.mp4` desktop / `coach-triceps-pushdown.mp4` mobile) + SSR `<picture>` poster + `prefers-reduced-motion` fallback, and `Apply for 1:1 Coaching` CTA (`/#contact`).
+- Verified production build, live browser render across all 4 viewports, beginning/middle/end video playback framing, reduced-motion fallback, Header regression, and zero console/network errors.
 
-## Phase 5 — Remaining Homepage Sections (One Section at a Time)
+## Phase 5 — Remaining Homepage Sections (Next — Pending User Approval, One Section at a Time)
 Inspect, implement, browser-verify, and report each section independently in reference order:
 1. Stats Ticker, Rating & Coach Bio (`#social-proof`, `#stats`, `#author`)
 2. Programs (`#programs`) & Coaching Differentiators (`#benefits`)

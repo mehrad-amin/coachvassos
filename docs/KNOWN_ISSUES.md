@@ -7,7 +7,8 @@ Tracks active limitations/notes in the codebase and known quirks/gaps observed o
 2. **Unbuilt Target Routes & Anchor Sections**:
    - `/insights` is scheduled for Phase 7. Dropdown `<Link>` items set `prefetch={false}` so opening the navigation menu does not trigger a premature `404` RSC prefetch request.
    - Homepage anchor targets (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) will resolve as sections are implemented in Phases 4–5.
-3. **Slow Windows Filesystem Warning on `next build`**: Turbopack builds (`next build --turbopack`) succeed cleanly with exit code `0`, though Windows filesystem latency makes full builds take ~40s–2.5min.
+3. **Hero Primary CTA Destination Pending Verified Application URL**: The Hero CTA (`Apply for 1:1 Coaching`) currently targets `/#contact` (matching the reference site's `./#contact` flow). No verified external coaching application or Cal.com URL has been supplied yet; `#contact` will be built in Phase 5 and connected to a live submission/booking flow in Phase 9.
+4. **Slow Windows Filesystem Warning on `next build`**: Turbopack/Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
 
 ## Reference Site Quirks to Avoid Copying
 1. **Stray leading whitespace in `<select>` option values**: Reference form had `" Body Recomp"` and `" Improve Performance"` with leading spaces. Use clean strings in our data layer.

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.4.0] — 2026-12-12 — Phase 4: Homepage Hero
+### Added
+- **Homepage Hero (`src/components/sections/Hero.jsx`, `src/components/sections/HeroBackgroundVideo.jsx`)**:
+  - Recreated the reference `https://trainer-sgs.framer.website/` full-viewport dark editorial Hero (`min-h-dvh`) tailored to **Joel Vassos** (`@coachvasso`, Online Fitness Coach).
+  - Centralized Hero copy in `siteConfig.hero` (`src/config/site.js`) for reusable client swapping: 2-line indented positioning eyebrow (`Online Fitness Coach` / `1:1 Coaching · @coachvasso`), lead-in (`1:1 Online Fitness Coaching`), `<h1>` headline (`Build Muscle. Lose Fat. Get Stronger.`), value proposition copy, `©20 / 26` editorial stamp, primary `Button` CTA (`Apply for 1:1 Coaching` → `/#contact`), and edge-to-edge `JOEL VASSOS` Oswald display wordmark.
+  - Wired single-source responsive video delivery via `mediaAssets.coach` (`src/config/media.js`): desktop (`>=810px`) loads only `/videos/coach-front-raises-hero.mp4` (`1280×738`, `object-[50%_26%]`) and mobile (`<=809.98px`) loads only `/videos/coach-triceps-pushdown.mp4` (`720×960`, `object-[32%_35%]`), layered over an immediate SSR `<picture>` poster (`fetchPriority="high"`) for fast LCP, zero CLS, and `prefers-reduced-motion: reduce` fallback (zero `<video>` mounted).
+  - Applied calibrated multi-stop dark scrim overlays to tame overhead gym skylights while preserving Joel's clarity and strong text contrast.
+  - Replaced the temporary Phase 2 preview in `src/app/page.jsx` with `<main id="main-content"><Hero /></main>`.
+- Updated `docs/homepage/README.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/WEBSITE_STRUCTURE.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Live headless Chrome inspection of `https://trainer-sgs.framer.website/` Hero across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Production build (`npm run build`) exited with code `0` (`/` static prerendered, `817 B` route size, `107 kB` First Load JS).
+- Live production-server browser QA (`http://127.0.0.1:3000/`) across `1440×900`, `768×900`, `390×844`, and `375×812`:
+  - Verified exact single-source video requests per viewport (desktop only `coach-front-raises-hero.mp4`; tablet/mobile only `coach-triceps-pushdown.mp4`), `muted: true`, `readyState: 4`, active playback, and poster loading.
+  - Visually verified beginning, middle, and end playback frames (`0.5s`, `8s`, `15s` desktop; `0.5s`, `7s`, `13s` mobile) confirming clean subject framing and zero awkward crops.
+  - Verified `prefers-reduced-motion: reduce` mounts `0` `<video>` elements and displays the crisp SSR poster.
+  - Verified CTA click (`/#contact` hash update), Header dropdown open/close regression (`8` links, `z-index: 50` above Hero), zero horizontal overflow (`scrollWidth === innerWidth` on all 4 viewports), `0` console errors, and `0` failed network requests.
+
 ## [0.3.0] — 2026-12-12 — Phase 3: Header & Navigation
 ### Added
 - **Verified Coach Identity & Copywriting Direction**:
