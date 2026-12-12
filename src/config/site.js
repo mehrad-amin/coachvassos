@@ -11,20 +11,21 @@
  */
 
 export const siteConfig = {
-  // Primary Fitness Coach Identity (replace placeholders with verified coach info)
+  // Primary Fitness Coach Identity (verified details for Joel Vassos; unverified fields remain placeholders)
   coach: {
-    brandName: '[COACH BRAND NAME]',
-    fullName: '[COACH FULL NAME]',
-    shortName: '[COACH NAME]',
-    title: 'Personal Trainer & Online Fitness Coach',
-    credentials: '[VERIFIED CREDENTIALS — e.g., Certified Personal Trainer]',
-    location: '[CITY, COUNTRY]',
+    brandName: 'Joel Vassos',
+    fullName: 'Joel Vassos',
+    shortName: 'Joel Vassos',
+    title: 'Online Fitness Coach',
+    instagramHandle: '@coachvasso',
+    credentials: '[VERIFIED CREDENTIALS — Pending Coach Confirmation]',
+    location: '[CITY, COUNTRY — Pending Coach Confirmation]',
     tagline:
-      'Structured training and nutrition coaching built around your goals, schedule, and long-term results.',
+      'Build muscle, lose fat, and get stronger with structured 1:1 online coaching.',
     bioSummary:
-      '[COACH BIO SUMMARY — Replace with verified biography provided by the fitness coach.]',
+      '[COACH BIO SUMMARY — Replace with verified biography provided by Joel Vassos.]',
     servicesOffered: {
-      inPerson: true,
+      inPerson: false,
       online: true,
     },
   },
@@ -46,9 +47,15 @@ export const siteConfig = {
     responseTime: 'Within 24 hours',
   },
 
-  // Social Links (populate with verified coach handles)
+  // Social Links (verified Instagram handle; other channels inactive until confirmed)
   social: [
-    { id: 'instagram', label: 'Instagram', href: '', active: false },
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@coachvasso',
+      href: 'https://www.instagram.com/coachvasso/',
+      active: true,
+    },
     { id: 'youtube', label: 'YouTube', href: '', active: false },
     { id: 'tiktok', label: 'TikTok', href: '', active: false },
   ],
@@ -82,9 +89,9 @@ export const siteConfig = {
 
   // SEO & Metadata Defaults
   seo: {
-    defaultTitle: '[COACH BRAND NAME] — Personal Training & Online Coaching',
-    titleTemplate: '%s | [COACH BRAND NAME]',
+    defaultTitle: 'Joel Vassos — Online Fitness Coach',
+    titleTemplate: '%s | Joel Vassos',
     description:
-      'Personal training, online coaching, strength building, and body recomposition programs tailored to your goals.',
+      '1:1 online fitness coaching with Joel Vassos to help you build muscle, lose fat, and get stronger.',
   },
 };

@@ -6,7 +6,7 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 
 | # | Section | Anchor ID | Key Elements (From Reference Audit) | Status | Verified |
 | :-: | :--- | :--- | :--- | :--- | :---: |
-| 1 | **Header Navigation** | — | Brand text logo (`/`), compact menu drawer (`Home`, `Programs`, `Results`, `Process`, `About`, `FAQs`, `Insights`, `Contact`) | Not Started | No |
+| 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown (`Home`, `Programs`, `Results`, `Process`, `About`, `FAQs`, `Insights`, `Contact`) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
 | 2 | **Hero / Banner** | — | Credentials eyebrow, headline, subtitle, value prop, primary CTA (`Start Your Training` → `#contact`) | Not Started | No |
 | 3 | **Stats Ticker** | — | Scrolling strip of 7 proof metrics (clients coached, rating, results timeframe, retention, online & in-person, sessions, certified) | Not Started | No |
 | 4 | **Rating & Featured Testimonial** | — | `4.9 / 5` rating summary + featured client quote with measurable outcome | Not Started | No |

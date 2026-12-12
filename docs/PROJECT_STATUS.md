@@ -1,14 +1,15 @@
 # Project Status
 
-**Current Phase**: Phase 2 (Design System & Shared Components) + Phase 2.5 (Coach Media Preparation)  
-**Phase Status**: Complete & Verified (awaiting user approval to begin Phase 3)  
+**Current Phase**: Phase 3 — Header & Navigation  
+**Phase Status**: Complete & Verified (awaiting user approval to begin Phase 4)  
 **Active Workspace Path**: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`  
 **Last Updated**: 2026-12-12
 
 ## Quick Summary
 - **Phase 1 — Technical Foundation**: Complete & verified (`7176faa`).
-- **Phase 2 — Design System & Shared Components**: Complete & browser-verified. Extracted exact reference fonts (`Oswald`, `Geist`, `Roboto Mono`), all 29 `:root` CSS color tokens, Framer breakpoints (`810px` tablet / `1440px` desktop), radii, padding, and bar-swap CTA hover mechanic from `https://trainer-sgs.framer.website/`. Implemented self-hosted fonts (`@fontsource`), Tailwind CSS v4 `@theme` tokens (`src/app/globals.css`), motion utilities (reduced-motion safe), and 5 foundational shared UI primitives (`Button`, `Container`, `Section`, `Eyebrow`, `SectionHeader`). Verified build + live browser render across `1440×900`, `768×900`, `390×844`, and `375×812` with 0 console/network errors and verified primary/secondary CTA bar-swap hover states.
-- **Phase 2.5 — Coach Media Preparation**: Complete & verified. Inspected all 5 newly supplied coach videos in `assets/source/videos/` (plus 6th reserve file `Chest flies.mp4`) via `ffprobe` and full-duration contact sheets; encoded 5 web-optimized muted H.264 MP4s (`1.13 MB`–`2.06 MB`, 72%–93% reduction) in `public/videos/` + 5 poster frames in `public/images/video-posters/`; visually verified all posters and start/mid/end frames; preserved all original masters untouched.
+- **Phase 2 — Design System & Shared Components**: Complete & verified (`a67b52e`).
+- **Phase 2.5 — Coach Media Preparation**: Complete & verified (`a67b52e`).
+- **Phase 3 — Header & Navigation**: Complete & browser-verified. Inspected `https://trainer-sgs.framer.website/` across `1440×900`, `768×900`, `390×844`, and `375×812` — confirmed compact floating pill + expandable dark dropdown (`182×44px` closed, `#212727` dropdown with 8 links) across all viewports. Recorded verified coach identity (**Joel Vassos**, `@coachvasso`, Online Fitness Coach) and copywriting principles in `docs/PROJECT_OVERVIEW.md` and `src/config/site.js`. Implemented accessible `Header.jsx` in `src/components/layout/Header.jsx` and mounted globally in `src/app/layout.jsx`. Verified `next build --turbopack` (exit 0), zero TypeScript files, and live browser QA across all 4 viewports with `0` console errors and `0` failed network requests.
 - **External Integrations**: None connected (deferred to Phase 9).
 
 ## Completion Snapshot
@@ -18,7 +19,7 @@
 | Phase 1 | Technical Foundation (Next.js + Tailwind + Config + MDX + Media) | **Complete** | **Yes** |
 | Phase 2 | Design System & Shared Components | **Complete** | **Yes** |
 | Phase 2.5 | Coach Media Preparation & Video Editing | **Complete** | **Yes** |
-| Phase 3 | Header & Navigation | Not Started | No |
+| Phase 3 | Header & Navigation | **Complete** | **Yes** |
 | Phase 4 | Homepage Hero | Not Started | No |
 | Phase 5 | Remaining Homepage Sections (Programs, Results, Process, About, FAQs, Contact, Footer) | Not Started | No |
 | Phase 6 | Six Program Pages (`/programs/[slug]`) | Not Started | No |
@@ -28,9 +29,9 @@
 | Phase 10 | Full Website QA | Not Started | No |
 
 ## Open Inputs Needed for Upcoming Phases
-1. **Verified Coach Identity & Copy** (Phases 3–5): Coach full name, brand name, credentials, bio, contact details, and social handles.
+1. **Remaining Coach Details** (Phases 4–5): Verified credentials (if any to display), coach bio, direct contact email/phone, and optional custom logo mark (currently using clean uppercase `JOEL VASSOS` text wordmark).
 2. **Additional Coach Photography** (Phases 4–6): Static coach portrait(s) for About/Benefits if preferred, or confirmation to pair supplied coach videos with permitted reference photography where appropriate.
 3. **Transformation Captions** (Phase 5 Results): Confirm whether the two supplied before/after images should carry verified captions or remain unlabeled visual comparisons.
 
 ## Next Phase (Awaiting Approval)
-**Phase 3 — Header & Navigation**: Inspect the reference floating pill header and mobile/compact navigation drawer on `https://trainer-sgs.framer.website/`, implement desktop + mobile navigation with accessible keyboard/focus behavior and verified anchor/route destinations, and browser-verify across desktop, tablet, and mobile.
+**Phase 4 — Homepage Hero**: Inspect the reference Hero across viewports, pair verified Joel Vassos online coaching positioning with the prepared Hero videos (`coach-front-raises-hero.mp4` desktop / `coach-triceps-pushdown.mp4` mobile + poster/reduced-motion fallback), implement responsive Hero layout and CTA, and browser-verify across desktop, tablet, and mobile.

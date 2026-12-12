@@ -6,6 +6,7 @@ import '@fontsource/geist/600.css';
 import '@fontsource/geist/700.css';
 import '@fontsource/roboto-mono/400.css';
 import './globals.css';
+import Header from '@/components/layout/Header';
 import { siteConfig } from '@/config/site';
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="min-h-screen bg-background font-sans text-ink antialiased">
+        <Header />
         {children}
       </body>
     </html>

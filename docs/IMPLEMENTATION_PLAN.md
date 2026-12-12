@@ -24,11 +24,12 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Trimmed, muted, and encoded 5 web-optimized H.264 MP4s (`faststart`) in `public/videos/` + 5 poster frames in `public/images/video-posters/`, preserving all untouched original masters.
 - Updated `src/config/media.js` and `docs/ASSET_INVENTORY.md` with full placement recommendations and Hero candidate evaluation.
 
-## Phase 3 — Header & Navigation (Next — Pending User Approval)
-- Inspect reference header on desktop, tablet, and mobile.
-- Implement floating pill navigation, menu drawer interactions, keyboard accessibility, and verified anchor/route destinations.
+## Phase 3 — Header & Navigation (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/` header across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Recorded verified coach identity (Joel Vassos, `@coachvasso`, Online Fitness Coach) and copywriting direction in `docs/PROJECT_OVERVIEW.md` and `src/config/site.js`.
+- Implemented accessible floating pill header & expandable dark dropdown menu (`src/components/layout/Header.jsx`) mounted globally in `src/app/layout.jsx`, verified across all 4 viewports with keyboard/Escape focus management and 0 console/network errors.
 
-## Phase 4 — Homepage Hero
+## Phase 4 — Homepage Hero (Next — Pending User Approval)
 - Inspect reference Hero across viewports.
 - Confirm final placement of `coach-front-raises-hero.mp4` (desktop) / `coach-triceps-pushdown.mp4` (mobile) with poster & reduced-motion fallback.
 - Implement faithful Hero layout, coach branding, responsive media, and CTA functionality.

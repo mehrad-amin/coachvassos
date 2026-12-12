@@ -1,9 +1,13 @@
 # Known Issues & Reference Audit Gaps
 
-Tracks active bugs in the codebase (none yet, as no app code exists) and known quirks/gaps observed on the reference site so they are not accidentally copied.
+Tracks active limitations/notes in the codebase and known quirks/gaps observed on the reference site so they are not accidentally copied.
 
-## Codebase Issues
-- *(None — application code has not been scaffolded yet.)*
+## Current Codebase Notes & Phase Limitations
+1. **Text-based Coach Wordmark (Pending Final Logo)**: No custom logo asset or separate business name has been supplied for Joel Vassos yet. `Header.jsx` renders a clean uppercase `JOEL VASSOS` text wordmark using our Phase 2 `Oswald 700` display token (`font-display`) instead of adding the reference site's separate `Clash Display` font. Can be swapped via `siteConfig.coach.brandName` or an optional logo asset once provided.
+2. **Unbuilt Target Routes & Anchor Sections**:
+   - `/insights` is scheduled for Phase 7. Dropdown `<Link>` items set `prefetch={false}` so opening the navigation menu does not trigger a premature `404` RSC prefetch request.
+   - Homepage anchor targets (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) will resolve as sections are implemented in Phases 4–5.
+3. **Slow Windows Filesystem Warning on `next build`**: Turbopack builds (`next build --turbopack`) succeed cleanly with exit code `0`, though Windows filesystem latency makes full builds take ~40s–2.5min.
 
 ## Reference Site Quirks to Avoid Copying
 1. **Stray leading whitespace in `<select>` option values**: Reference form had `" Body Recomp"` and `" Improve Performance"` with leading spaces. Use clean strings in our data layer.

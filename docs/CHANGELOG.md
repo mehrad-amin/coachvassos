@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.3.0] — 2026-12-12 — Phase 3: Header & Navigation
+### Added
+- **Verified Coach Identity & Copywriting Direction**:
+  - Updated `src/config/site.js` with verified details for **Joel Vassos** (`@coachvasso`, Online Fitness Coach, 1:1 online coaching, goals: build muscle, lose fat, get stronger) while keeping unverified fields (credentials, bio, direct contact email/phone, address, booking URL) as explicit placeholders.
+  - Documented verified coach identity and mandatory copywriting guidelines for all future phases in `docs/PROJECT_OVERVIEW.md`.
+- **Header & Navigation (`src/components/layout/Header.jsx`)**:
+  - Implemented fixed top-left floating pill header (`182×44px` closed, `12px` radius, `padding: 6px 6px 6px 16px`, `16px` gap) matching the verified `https://trainer-sgs.framer.website/` layout across desktop (`x=40, y=40`), tablet (`768px`, `x=16, y=10`), and mobile (`390px`/`375px`, `x=16, y=10`).
+  - Implemented uppercase `JOEL VASSOS` text wordmark (`Oswald 700 20px`) linking to `/` and `44×32px` morphing pill toggle button (`#212727` ↔ `#ffffff` inversion with `4px` horizontal pill indicator).
+  - Implemented expandable dark charcoal (`#212727`, `16px` radius, `12px` padding) dropdown card with all 8 reference navigation destinations in exact order (`Home`, `Programs`, `Results`, `Process`, `About`, `FAQs`, `Insights`, `Contact`), `Geist 400` (`16px` mobile/tablet, `20px` desktop), hover/focus color transitions, and `aria-current="page"`.
+  - Added reduced-motion-safe `.animate-nav-menu` dropdown entrance animation in `src/app/globals.css`.
+  - Added full accessibility enhancements beyond the reference site: semantic `<header>` + `<nav aria-label="Primary">`, skip-to-main-content link, `aria-expanded` / `aria-controls` / dynamic `aria-label`, `Escape`-to-close with focus restoration to trigger button, click-outside dismissal (dimmed mobile backdrop preventing unwanted background taps; transparent on `tablet:`+), and close-on-link-click / route change.
+  - Mounted `<Header />` globally in `src/app/layout.jsx` and added `id="main-content"` + temporary top padding offset on the Phase 2 preview `<Section>` in `src/app/page.jsx`.
+  - Added `prefetch={false}` on dropdown `<Link>` items to avoid premature `404` RSC prefetch requests for `/insights` before Phase 7 is built.
+- Updated `docs/PROJECT_OVERVIEW.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/homepage/README.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Live browser inspection of `https://trainer-sgs.framer.website/` header & navigation across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Verified zero `.ts`/`.tsx` files in `src/`.
+- Verified Next.js production build (`next build --turbopack`) exited with code `0` (`/` `120 kB` First Load JS).
+- Verified live browser render at `http://localhost:3000` across `1440×900`, `768×900`, `390×844`, and `375×812`: exact reference pill & dropdown dimensions, fixed scroll behavior, hover states, click-outside/backdrop dismissal, hash link closing & URL update (`/#programs`, `/`), keyboard Tab/Enter/Space/`Escape` with focus restoration, zero clipping/overlap, zero horizontal overflow, `0` console errors, and `0` failed network requests (`27/27` OK after `prefetch={false}` fix).
+
 ## [0.2.5] — 2026-12-12 — Phase 2 (Design System & Shared Components) + Phase 2.5 (Coach Media Preparation)
 ### Added
 - **Phase 2 — Reference Design System & Shared UI**:

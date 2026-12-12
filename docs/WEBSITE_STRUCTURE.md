@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Phase 1 — Technical Foundation)
+## Current Repository Structure (Through Phase 3 — Header & Navigation)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -12,10 +12,7 @@ coach-rise-trainer/
 ├── assets/
 │   └── source/                        # Untouched original user-supplied masters (not served publicly)
 │       ├── images/
-│       │   ├── transformation-comparison-01-original.jpg
-│       │   └── transformation-comparison-02-original.jpg
-│       └── videos/
-│           └── trainer-video-02-clean.mp4
+│       └── videos/                    # Original coach video masters (untouched)
 ├── content/
 │   └── insights/                      # Local MDX blog articles
 │       └── welcome-foundation-sample.mdx
@@ -37,29 +34,33 @@ coach-rise-trainer/
 ├── public/
 │   ├── images/
 │   │   ├── coach/
-│   │   │   └── coach-training-cable-pushdown-poster.jpg
 │   │   ├── general/
 │   │   ├── programs/
-│   │   └── results/
-│   │       ├── transformation-comparison-01.jpg
-│   │       └── transformation-comparison-02.jpg
-│   └── videos/
-│       └── coach-training-cable-pushdown.mp4
+│   │   ├── results/
+│   │   └── video-posters/             # Phase 2.5 poster frames for web videos
+│   └── videos/                        # Phase 2.5 web-optimized muted H.264 MP4s
 └── src/
     ├── app/
-    │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens
-    │   ├── layout.jsx                 # Root layout & default metadata
-    │   └── page.jsx                   # Phase 1 foundation verification shell
+    │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
+    │   ├── icon.svg
+    │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
+    │   └── page.jsx                   # Temporary Phase 2 verification preview (Hero starts Phase 4)
     ├── components/
     │   ├── insights/                  # Planned Phase 7
-    │   ├── layout/                    # Planned Phase 3 & 5
+    │   ├── layout/
+    │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
     │   ├── programs/                  # Planned Phase 6
     │   ├── sections/                  # Planned Phase 4 & 5
-    │   └── ui/                        # Planned Phase 2
+    │   └── ui/                        # Phase 2 shared UI primitives
+    │       ├── Button.jsx
+    │       ├── Container.jsx
+    │       ├── Eyebrow.jsx
+    │       ├── Section.jsx
+    │       └── SectionHeader.jsx
     ├── config/
     │   ├── forms.js                   # Approved inquiry & newsletter form schemas
     │   ├── media.js                   # Centralized media asset registry
-    │   └── site.js                    # Coach identity, Coach Rise attribution, nav, contact, booking
+    │   └── site.js                    # Joel Vassos identity, Coach Rise attribution, nav, contact, booking
     ├── data/
     │   ├── faqs.js                    # FAQ items
     │   ├── process.js                 # 4-step coaching process items
@@ -68,6 +69,17 @@ coach-rise-trainer/
     └── lib/
         └── mdx.js                     # Local MDX reader (fs + gray-matter)
 ```
+
+## Primary Navigation Map (Implemented in Phase 3 — `src/components/layout/Header.jsx`)
+Matches `https://trainer-sgs.framer.website/` exact order and destinations (`siteConfig.navigation.primary`):
+1. `Home` → `/`
+2. `Programs` → `/#programs`
+3. `Results` → `/#results`
+4. `Process` → `/#process`
+5. `About` → `/#author`
+6. `FAQs` → `/#faq`
+7. `Insights` → `/insights`
+8. `Contact` → `/#contact`
 
 ## Route Map (From Reference Site Audit)
 

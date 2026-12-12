@@ -8,8 +8,8 @@ Tracks what interactive features and integrations are **actually implemented and
 | :--- | :--- | :--- | :---: | :--- |
 | Base Next.js App Router + Tailwind CSS v4 Shell | Global | **Implemented & Verified** | **Yes** | Verified on `1440×900` & `390×844` with 0 console/network errors (Phase 1) |
 | Local MDX Loader (`src/lib/mdx.js`) | `/insights` foundation | **Implemented** | N/A (Node/SSR verified) | Parses `content/insights/*.mdx` frontmatter & content cleanly; UI routes in Phase 7 |
-| Responsive Header & Menu Drawer | Global | Not Implemented | No | Planned for Phase 3 |
-| Smooth Anchor Navigation (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) | Homepage | Not Implemented | No | Planned for Phase 3–5 |
+| Responsive Header & Menu Drawer | Global | **Implemented & Verified** | **Yes** | Floating pill header + expandable dark dropdown (`src/components/layout/Header.jsx`) verified on `1440×900`, `768×900`, `390×844`, `375×812` with keyboard/Escape focus restoration, backdrop dismissal, 0 console & 0 network errors (Phase 3) |
+| Smooth Anchor Navigation (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) | Homepage | **Wired in Header (Targets Pending)** | Partial | Header links emit verified anchor hashes and close menu on click (tested `/#programs` on `768×900`); target sections will be built in Phases 4–5 |
 | Programs Slideshow (`Previous` / `Next`) | Homepage `#programs` | Not Implemented | No | Planned for Phase 5 |
 | Before/After Transformation Display | Homepage `#results` | Not Implemented | No | Planned for Phase 5 |
 | FAQ Accordion | Homepage `#faq` | Not Implemented | No | Planned for Phase 5 |

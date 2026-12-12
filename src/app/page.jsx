@@ -24,8 +24,8 @@ const COLOR_SWATCHES = [
  */
 export default function DesignSystemPreviewPage() {
   return (
-    <main>
-      <Section surface="light">
+    <main id="main-content">
+      <Section surface="light" className="pt-20 tablet:pt-28 desktop:pt-32">
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3 border-b border-border pb-6">
             <Eyebrow tone="muted">
