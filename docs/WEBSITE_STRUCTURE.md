@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 4 — Homepage Hero)
+## Current Repository Structure (Through Phase 5 — First Post-Hero Section)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -14,7 +14,7 @@ coach-rise-trainer/
 │       ├── images/
 │       └── videos/                    # Original coach video masters (untouched)
 ├── content/
-│   └── insights/                      # Local MDX blog articles
+│   └── insights/                      # Local MDX template capability (unused in Joel's single-page site)
 │       └── welcome-foundation-sample.mdx
 ├── docs/
 │   ├── ASSET_INVENTORY.md
@@ -44,15 +44,16 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Homepage (Phase 4 <Hero />; remaining sections added in Phase 5)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker />)
     ├── components/
-    │   ├── insights/                  # Planned Phase 7
+    │   ├── insights/                  # Optional template folder (no separate route in single-page site)
     │   ├── layout/
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
-    │   ├── programs/                  # Planned Phase 6
-    │   ├── sections/                  # Homepage sections (Phase 4 & 5)
+    │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4 & 5+)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
-    │   │   └── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
+    │   │   ├── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
+    │   │   └── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
     │   └── ui/                        # Phase 2 shared UI primitives
     │       ├── Button.jsx
     │       ├── Container.jsx
@@ -62,40 +63,40 @@ coach-rise-trainer/
     ├── config/
     │   ├── forms.js                   # Approved inquiry & newsletter form schemas
     │   ├── media.js                   # Centralized media asset registry
-    │   └── site.js                    # Joel Vassos identity, Coach Rise attribution, nav, contact, booking
+    │   └── site.js                    # Joel Vassos identity, Hero & Ticker copy, Coach Rise attribution, nav
     ├── data/
     │   ├── faqs.js                    # FAQ items
     │   ├── process.js                 # 4-step coaching process items
-    │   ├── programs.js                # 6 program definitions
+    │   ├── programs.js                # Program definitions
     │   └── testimonials.js            # Rating, featured testimonial, transformation comparisons
     └── lib/
-        └── mdx.js                     # Local MDX reader (fs + gray-matter)
+        └── mdx.js                     # Local MDX reader (template capability; unused on single-page site)
 ```
 
-## Primary Navigation Map (Implemented in Phase 3 — `src/components/layout/Header.jsx`)
-Matches `https://trainer-sgs.framer.website/` exact order and destinations (`siteConfig.navigation.primary`):
+## Single-Page Website Architecture & Navigation Map
+**Mandatory Architecture (D-14)**: The final website for Joel Vassos is a **single-page website** on `/`, composed of vertically stacked sections navigated via anchor links.
+
+### Current Homepage Section Stack (`src/app/page.jsx`)
+1. `<Hero />` — Full-viewport dark editorial banner (`min-h-dvh`) — **Complete & Verified (Phase 4)**
+2. `<HighlightsTicker />` (`#social-proof`) — Full-bleed white (`#ffffff`, `84px`) scrolling coaching highlights strip — **Complete & Verified (Phase 5)**
+3. *(Remaining single-page sections — Coach Bio / About, Programs, Coaching Differentiators, Results, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
+
+### Primary Navigation Map (`src/components/layout/Header.jsx`)
+Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`):
 1. `Home` → `/`
 2. `Programs` → `/#programs`
 3. `Results` → `/#results`
 4. `Process` → `/#process`
 5. `About` → `/#author`
 6. `FAQs` → `/#faq`
-7. `Insights` → `/insights`
+7. `Insights` → `/insights` *(Pending reconciliation with single-page architecture — do not create a separate `/insights` page; update nav links once final homepage sections are locked)*
 8. `Contact` → `/#contact`
 
-## Route Map (From Reference Site Audit)
+## Route Map (Updated for Single-Page Architecture)
 
 | Route | Purpose | Implementation Status |
 | :--- | :--- | :--- |
-| `/` | Homepage (Phase 4 Hero complete; remaining sections in Phase 5) | In Progress (Phase 4 Hero Complete) |
-| `/programs/1-on-1-personal-training` | Program detail page | Planned (Phase 6) |
-| `/programs/online-coaching` | Program detail page | Planned (Phase 6) |
-| `/programs/12-week-strength-build` | Program detail page | Planned (Phase 6) |
-| `/programs/body-recomposition-program` | Program detail page | Planned (Phase 6) |
-| `/programs/athletic-conditioning` | Program detail page | Planned (Phase 6) |
-| `/programs/transformation-program` | Program detail page | Planned (Phase 6) |
-| `/insights` | Blog / Insights index | Planned (Phase 7) |
-| `/insights/[slug]` | Individual MDX article + newsletter signup | Planned (Phase 7) |
-| `/legal/privacy-policy` | Privacy policy page | Planned (Phase 8) |
-| `/legal/terms-of-service` | Terms of service page | Planned (Phase 8) |
-| `/not-found` (`404`) | Custom 404 page | Planned (Phase 8) |
+| `/` | Single-page homepage (Hero + `#social-proof` Ticker complete; remaining sections added one at a time) | In Progress |
+| Dedicated Application Page *(Optional — Undecided)* | Only if chosen over an embedded homepage `#contact` application form (see `DECISIONS_LOG.md` Q-05) | Pending Decision |
+| `/legal/privacy-policy`, `/legal/terms-of-service`, `404` | Optional legal/utility routes if needed before launch | Deferred |
+| `/programs/[slug]`, `/insights`, `/insights/[slug]` | Not planned for Joel Vassos's single-page website (retained only as optional template architecture) | Superseded by Single-Page Decision (D-14) |

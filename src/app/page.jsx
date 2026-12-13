@@ -1,17 +1,18 @@
 import Hero from '@/components/sections/Hero';
+import HighlightsTicker from '@/components/sections/HighlightsTicker';
 
 /**
- * Homepage (`/`)
+ * Homepage (`/`) — Single-Page Website Architecture
  *
  * Phase 4: Homepage Hero section implemented.
- * Remaining homepage sections (Stats Ticker, Rating, Coach Bio, Programs,
- * Differentiators, Results, Process, FAQs, Contact, Footer) will be added
- * section-by-section in Phase 5.
+ * Phase 5 (First Post-Hero Section): Full-bleed Coaching Highlights Ticker (`#social-proof`).
+ * Remaining homepage sections will be added one standalone section at a time.
  */
 export default function HomePage() {
   return (
     <main id="main-content">
       <Hero />
+      <HighlightsTicker />
     </main>
   );
 }

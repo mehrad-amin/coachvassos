@@ -8,8 +8,8 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 | :-: | :--- | :--- | :--- | :--- | :---: |
 | 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown (`Home`, `Programs`, `Results`, `Process`, `About`, `FAQs`, `Insights`, `Contact`) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
 | 2 | **Hero / Banner** | — | Full-viewport dark editorial Hero (`min-h-dvh`), responsive coach video + SSR `<picture>` poster + reduced-motion fallback, indented positioning eyebrow, `Build Muscle. Lose Fat. Get Stronger.` H1, `©20/26` stamp, value prop, primary CTA (`Apply for 1:1 Coaching` → `/#contact`), edge-to-edge `JOEL VASSOS` wordmark (`src/components/sections/Hero.jsx`, `HeroBackgroundVideo.jsx`) | **Complete** | **Yes** |
-| 3 | **Stats Ticker** | — | Scrolling strip of 7 proof metrics (clients coached, rating, results timeframe, retention, online & in-person, sessions, certified) | Not Started | No |
-| 4 | **Rating & Featured Testimonial** | — | `4.9 / 5` rating summary + featured client quote with measurable outcome | Not Started | No |
+| 3 | **Coaching Highlights Ticker** | `#social-proof` | Full-bleed pure white (`#ffffff`, `84px`) scrolling strip of 6 verified Joel Vassos 1:1 coaching highlights, CSS compositor marquee, hover/focus pause + WCAG 2.2.2 Pause/Play toggle, reduced-motion static wrap (`src/components/sections/HighlightsTicker.jsx`) | **Complete** | **Yes** |
+| 4 | **Rating & Featured Testimonial** *(Optional — Pending Verified Proof)* | `#stats` | Reference `4.9 / 5` rating + client quote — omitted until verified Joel Vassos rating/testimonial data exists (see `DECISIONS_LOG.md` Q-06) | Pending Decision | No |
 | 5 | **Your Coach** | `#author` | Coach portrait, credentials, philosophy headline, bio copy | Not Started | No |
 | 6 | **Programs Slideshow** | `#programs` | `"Programs built around your goal"` + `Previous`/`Next` carousel linking to the 6 `/programs/[slug]` pages | Not Started | No |
 | 7 | **Coaching Differentiators** | — | 4 value cards (`Programs built for you`, `Support that sticks`, `Coaching that adjusts`, `No fluff. Just results`) | Not Started | No |
@@ -37,6 +37,26 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 - **Responsive Behavior**:
   - Desktop (`1440×900`): 3-column middle editorial row (offer left, `©20/26` center, value prop + fit-width CTA right) above edge-to-edge `JOEL VASSOS`.
   - Tablet (`768×900`) & Mobile (`390×844`, `375×812`): Vertical stacked editorial flow matching Framer's `<=809.98px` breakpoint (indented eyebrow below fixed Header pill, left offer, right-aligned `©20/26`, left value prop + full-width `max-w-[340px]` CTA, edge-to-edge `JOEL VASSOS`).
+
+## Phase 5 — First Post-Hero Section (`#social-proof` Coaching Highlights Ticker)
+- **Structural Finding**: Reference inspection confirmed that `#social-proof` (white ticker strip), `#stats` (rating + quote), and `#author` (coach bio) are **three separate standalone sections**. Per Phase 5 scope rules, only `#social-proof` was implemented in this phase.
+- **Component**: `src/components/sections/HighlightsTicker.jsx` (minimal Client Component solely for the WCAG 2.2.2 Pause/Play state toggle; zero animation libraries).
+- **Content & Truthfulness (`siteConfig.highlightsTicker` in `src/config/site.js`)**:
+  - Replaced the reference's 7 unverified numerical metrics (`200+ men coached`, `4.9/5`, `8 weeks`, `90% retention`, `10,000+ sessions`, `certified & insured`, `in-person`) with 6 truthful, verified Joel Vassos 1:1 online coaching highlights:
+    1. `1:1 Online Coaching`
+    2. `Muscle & Strength Focused`
+    3. `Sustainable Fat Loss`
+    4. `Tailored Training & Nutrition`
+    5. `Direct Coach Support`
+    6. `Coached by Joel Vassos`
+- **Visual & Responsive Spec**:
+  - Full-bleed pure white (`bg-surface`, `#ffffff`), `py-6` (`24px` top/bottom), `84px` total height across `1440×900`, `768×900`, `390×844`, and `375×812` with `0px` gap from the Hero.
+  - `Geist 600` (`font-semibold`), uppercase, `leading-[1.4]`, `tracking-[-0.02em]`, `20px` on desktop (`>=1440px`) and `16px` on `<=1439px`, separated by `*` delimiters.
+- **Interaction & Accessibility**:
+  - Compositor-only CSS `translate3d(-50%, 0, 0)` loop (`32s linear infinite`) enabled exclusively inside `@media (prefers-reduced-motion: no-preference)`.
+  - Pauses on hover, `focus-within`, or clicking the unobtrusive keyboard-accessible Pause/Play toggle at the right edge (`data-paused="true"`).
+  - Duplicate track uses `aria-hidden="true"` so screen readers announce the 6 items once.
+  - Under `prefers-reduced-motion: reduce`, hides the duplicate track and toggle button and wraps the 6 primary items statically so all content remains visible without clipping.
 
 ## Updating This Folder
 As each section is implemented in Phases 4–5, add detailed component notes here (or in dedicated `docs/homepage/<section>.md` files when a section has complex interactive state like the comparison slider or contact form) and update the status table above only after browser verification.

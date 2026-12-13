@@ -32,18 +32,23 @@ All website copy across Hero, About, Programs, Results, Testimonials, Process, F
 - **Audience**: Prospective 1-on-1 personal training and online coaching clients looking for structured strength, body recomposition, athletic conditioning, or transformation coaching.
 - **Conversion Model**: Consultative lead generation via an inquiry form (with optional Cal.com booking to be connected in Phase 9).
 
+## Website Architecture Direction — Single-Page Website (Mandatory)
+- **Single-Page Architecture**: The final website for **Joel Vassos** must be a **single-page website**, not a conventional multi-page marketing site. All primary website content lives on the homepage (`/`) as vertically stacked sections.
+- **Navigation**: Primary navigation should ultimately link to homepage sections via in-page anchors (e.g., `/#programs`, `/#results`, `/#about`, `/#faq`, `/#contact`) rather than creating separate routes for sections. Existing Phase 3 Header links (including `/insights`) are preserved unchanged for now and recorded as a pending navigation reconciliation item.
+- **Flexible Reference Usage**: `https://trainer-sgs.framer.website/` is a visual and structural design reference, not a fixed specification. Sections may be added, removed, reordered, adapted, or rewritten to serve Joel Vassos's real coaching offer, verified facts, and conversion goals.
+- **Application Form Destination (Undecided)**: The final application flow has not yet been decided — it may be either (1) an embedded application form at the bottom of the homepage or (2) a dedicated application page opened from the primary CTA. Until decided, the Hero CTA remains pointed to `/#contact` with no external service connected.
+
 ## Technical Architecture (Implemented in Phase 1)
 - **Framework**: Next.js 15 (App Router)
 - **Language**: JavaScript & JSX only (zero TypeScript)
 - **Styling**: Tailwind CSS v4 exclusively (`@tailwindcss/postcss`, minimal global CSS for `@theme` tokens & base rules)
-- **Blog / Insights**: Local MDX files (`content/insights/*.mdx`) parsed via `src/lib/mdx.js` (`gray-matter` + `next-mdx-remote`)
-- **Configuration & Data**: Modular client-swappable files in `src/config/` (`site.js`, `media.js`, `forms.js`) and `src/data/` (`programs.js`, `testimonials.js`, `faqs.js`, `process.js`)
-- **Backend / Integrations**: Deferred until Phase 9 (no database, no custom admin panel, no paid CMS, no live external form/booking integrations yet)
+- **Content & Data**: Modular client-swappable files in `src/config/` (`site.js`, `media.js`, `forms.js`) and `src/data/` (`programs.js`, `testimonials.js`, `faqs.js`, `process.js`); local MDX loader (`src/lib/mdx.js`) remains available as an unused template capability (no separate Insights/blog route is planned for Joel's single-page site)
+- **Backend / Integrations**: Deferred (no database, no custom admin panel, no paid CMS, no live external form/booking integrations yet)
 
 ## Current Codebase State
 - Active workspace: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`
-- **Completed & Verified**: Phase 1 (Technical Foundation), Phase 2 (Design System & Shared Components), Phase 2.5 (Coach Media Preparation), and **Phase 3 (Header & Navigation)**.
-- **Next Up**: Homepage Hero (Phase 4), remaining homepage sections (Phase 5), Program pages (Phase 6), Insights MDX blog (Phase 7), Legal/404 (Phase 8), Lead Gen/Booking (Phase 9), and Full QA (Phase 10).
+- **Completed & Verified**: Phase 1 (Technical Foundation), Phase 2 (Design System & Shared Components), Phase 2.5 (Coach Media Preparation), Phase 3 (Header & Navigation), Phase 4 (Homepage Hero), and **Phase 5 — First Post-Hero Section (`#social-proof` Coaching Highlights Ticker)**.
+- **Next Up**: Remaining single-page homepage sections (implemented one standalone section at a time with user approval).
 
 ## Reference Site Attribution & Boundaries
 - Reference layout & UX source: `https://trainer-sgs.framer.website/`

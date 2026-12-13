@@ -92,7 +92,7 @@ Self-hosted local SIL OFL font packages (`@fontsource/oswald`, `@fontsource/geis
 ## 5. Motion Utilities & Estimated Easing
 
 - **Signature Button Bar-Swap Hover** (`.btn-ref-bar`, `.btn-ref-padding` in `src/app/globals.css`): Recreates the reference's `4px × 24px` left vertical indicator pill expanding into the full background while the background collapses into a `4px` right-side bar, inverting text and surface colors. *(Estimated: `280ms cubic-bezier(0.22, 1, 0.36, 1)` approximates Framer's spring physics without adding an animation library.)*
-- **Stats Ticker Marquee** (`.animate-marquee`, `@keyframes marquee-scroll`): Continuous horizontal scroll pausing on hover. *(Estimated: `28s linear infinite` speed — tune in Phase 5 once final stats items are populated.)*
+- **Coaching Highlights / Stats Ticker Marquee** (`.marquee-track`, `.marquee-duplicate`, `.marquee-toggle`, `@keyframes marquee-scroll` in `src/app/globals.css`): Compositor-only `translate3d(-50%, 0, 0)` horizontal scroll (`32s linear infinite`), enabled strictly inside `@media (prefers-reduced-motion: no-preference)`. Pauses on hover, focus-within, or `data-paused="true"` (via keyboard-accessible Pause/Play toggle). Under `prefers-reduced-motion: reduce`, renders as a clean wrapped static list with the duplicate track and toggle hidden.
 - **Floating Nav Dropdown Entrance** (`.animate-nav-menu`, `@keyframes nav-menu-in`): `200ms cubic-bezier(0.22, 1, 0.36, 1)` subtle vertical + scale entrance from `top center`, disabled under `prefers-reduced-motion: reduce`.
 - **Accessibility**: `@media (prefers-reduced-motion: reduce)` disables smooth scroll, marquee motion, dropdown entrance, and bar-swap transitions.
 

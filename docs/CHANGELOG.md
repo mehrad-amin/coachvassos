@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.5.1] — 2026-12-13 — Phase 5 (First Post-Hero Section): Coaching Highlights Ticker
+### Added
+- **First Post-Hero Section (`src/components/sections/HighlightsTicker.jsx`)**:
+  - Inspected `https://trainer-sgs.framer.website/` immediately below the Hero and confirmed `#social-proof` (white scrolling ticker), `#stats` (rating & quote), and `#author` (coach bio) are three separate standalone sibling sections.
+  - Implemented `#social-proof` as a full-bleed pure white (`#ffffff`, `84px` height, `24px 0` padding) scrolling strip directly below `<Hero />` in `src/app/page.jsx`, using `Geist 600` uppercase (`20px` desktop `>=1440px`, `16px` `<=1439px`) with `*` delimiters.
+  - Added reusable `siteConfig.highlightsTicker` in `src/config/site.js` populated exclusively with 6 verified Joel Vassos 1:1 online coaching highlights (`1:1 Online Coaching`, `Muscle & Strength Focused`, `Sustainable Fat Loss`, `Tailored Training & Nutrition`, `Direct Coach Support`, `Coached by Joel Vassos`) — zero fabricated numbers, ratings, client counts, or credentials.
+  - Refined marquee motion utilities in `src/app/globals.css` (`.marquee-track`, `.marquee-duplicate`, `.marquee-toggle`) to use compositor-only `translate3d(-50%, 0, 0)` gated strictly under `@media (prefers-reduced-motion: no-preference)`, hover/focus/toggle pause (`data-paused="true"`), `aria-hidden="true"` on the duplicate loop list, an unobtrusive keyboard-accessible WCAG 2.2.2 Pause/Play control, and a clean static wrapped layout under `prefers-reduced-motion: reduce`.
+- **Single-Page Website Architecture Documentation**:
+  - Recorded the mandatory single-page architecture decision (`D-14`), truthful ticker decision (`D-15`), pending application form decision (`Q-05`), and unverified `#stats` note (`Q-06`) across `docs/PROJECT_OVERVIEW.md`, `docs/DECISIONS_LOG.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DESIGN_SYSTEM.md`, `docs/homepage/README.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Production build (`npm run build`) exited with code `0` (`/` static prerendered, `2.81 kB` route size, `109 kB` First Load JS).
+- Live production-server browser QA (`http://localhost:3000/`) across `1440×900`, `768×900`, `390×844`, and `375×812`:
+  - Verified `84px` strip height, `24px` vertical padding, pure white surface (`#ffffff`), `0px` gap/zero overlap below Hero, exact 6 verified items in primary `<ul>`, `aria-hidden="true"` on duplicate `<ul>`, and zero horizontal overflow on all 4 viewports.
+  - Verified active CSS marquee translation and Pause/Play button state toggling (`data-paused` and dynamic `aria-label`) on `1440×900` and `390×844`.
+  - Verified `prefers-reduced-motion: reduce` static fallback rules in the compiled production CSS bundle (runtime `emulateMedia` unsupported in `webview_browser`).
+  - Verified basic Hero (`h1` + `/#contact` CTA) and Header floating pill dropdown open/close regression on `1440×900`, `0` console errors, and `0` failed network requests (`36/36` OK).
+
 ## [0.4.0] — 2026-12-12 — Phase 4: Homepage Hero
 ### Added
 - **Homepage Hero (`src/components/sections/Hero.jsx`, `src/components/sections/HeroBackgroundVideo.jsx`)**:

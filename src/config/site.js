@@ -47,6 +47,21 @@ export const siteConfig = {
     },
   },
 
+  // Post-Hero Coaching Highlights Ticker (#social-proof)
+  // Uses verified Joel Vassos 1:1 online coaching facts (no unverified stats, ratings, or credentials).
+  // Reusable template slot: swap with verified stats or coaching highlights per client.
+  highlightsTicker: {
+    ariaLabel: 'Coaching highlights',
+    items: [
+      '1:1 Online Coaching',
+      'Muscle & Strength Focused',
+      'Sustainable Fat Loss',
+      'Tailored Training & Nutrition',
+      'Direct Coach Support',
+      'Coached by Joel Vassos',
+    ],
+  },
+
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',

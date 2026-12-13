@@ -4,11 +4,13 @@ Tracks active limitations/notes in the codebase and known quirks/gaps observed o
 
 ## Current Codebase Notes & Phase Limitations
 1. **Text-based Coach Wordmark (Pending Final Logo)**: No custom logo asset or separate business name has been supplied for Joel Vassos yet. `Header.jsx` renders a clean uppercase `JOEL VASSOS` text wordmark using our Phase 2 `Oswald 700` display token (`font-display`) instead of adding the reference site's separate `Clash Display` font. Can be swapped via `siteConfig.coach.brandName` or an optional logo asset once provided.
-2. **Unbuilt Target Routes & Anchor Sections**:
-   - `/insights` is scheduled for Phase 7. Dropdown `<Link>` items set `prefetch={false}` so opening the navigation menu does not trigger a premature `404` RSC prefetch request.
-   - Homepage anchor targets (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) will resolve as sections are implemented in Phases 4–5.
-3. **Hero Primary CTA Destination Pending Verified Application URL**: The Hero CTA (`Apply for 1:1 Coaching`) currently targets `/#contact` (matching the reference site's `./#contact` flow). No verified external coaching application or Cal.com URL has been supplied yet; `#contact` will be built in Phase 5 and connected to a live submission/booking flow in Phase 9.
-4. **Slow Windows Filesystem Warning on `next build`**: Turbopack/Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
+2. **Pending Single-Page Navigation Reconciliation & Unbuilt Targets**:
+   - The website follows a **single-page architecture** (`D-14`). The Phase 3 Header currently still contains an `/insights` link from the initial reference audit; it is intentionally left unchanged for now (with `prefetch={false}` preventing premature `404` requests) until final homepage sections are locked and the Header links are reconciled to in-page anchors.
+   - Homepage anchor targets (`#programs`, `#results`, `#process`, `#author`, `#faq`, `#contact`) will resolve as each standalone section is implemented.
+3. **Application Form Destination Undecided (`Q-05`)**: The Hero CTA (`Apply for 1:1 Coaching`) remains pointed to `/#contact` until the final application flow is chosen (embedded homepage form vs. dedicated application page opened from the primary CTA).
+4. **Unverified Social Proof (`#stats`)**: The reference site's `#stats` section (`4.9/5` rating + `"Rated by 150+ clients"` + Michael Torres quote) has no verified equivalent for Joel Vassos yet and was intentionally not fabricated in Phase 5.
+5. **Webview Browser Emulation Note**: During Phase 5 QA, `page.emulateMedia()` was unsupported in the sandboxed `webview_browser`, so the `prefers-reduced-motion: reduce` static-wrap fallback for `#social-proof` was verified directly against the compiled production CSS bundle (`@media (prefers-reduced-motion:no-preference)` gating + base static flex-wrap rules).
+6. **Slow Windows Filesystem Warning on `next build`**: Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
 
 ## Reference Site Quirks to Avoid Copying
 1. **Stray leading whitespace in `<select>` option values**: Reference form had `" Body Recomp"` and `" Improve Performance"` with leading spaces. Use clean strings in our data layer.

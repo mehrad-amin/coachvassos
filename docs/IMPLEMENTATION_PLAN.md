@@ -34,34 +34,21 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Implemented responsive Homepage Hero (`src/components/sections/Hero.jsx`, `src/components/sections/HeroBackgroundVideo.jsx`) with verified Joel Vassos online coaching copy (`siteConfig.hero`), single-source responsive video (`coach-front-raises-hero.mp4` desktop / `coach-triceps-pushdown.mp4` mobile) + SSR `<picture>` poster + `prefers-reduced-motion` fallback, and `Apply for 1:1 Coaching` CTA (`/#contact`).
 - Verified production build, live browser render across all 4 viewports, beginning/middle/end video playback framing, reduced-motion fallback, Header regression, and zero console/network errors.
 
-## Phase 5 — Remaining Homepage Sections (Next — Pending User Approval, One Section at a Time)
-Inspect, implement, browser-verify, and report each section independently in reference order:
-1. Stats Ticker, Rating & Coach Bio (`#social-proof`, `#stats`, `#author`)
-2. Programs (`#programs`) & Coaching Differentiators (`#benefits`)
-3. Process (`#process` — coherent 4-step coaching process matching reference visual language)
-4. Results (`#results` — including supplied before/after comparison images)
-5. FAQs (`#faq`)
-6. Contact (`#contact` — UI + client validation, external backend deferred to Phase 9)
-7. Footer
+## Phase 5 — First Post-Hero Section: Coaching Highlights Ticker (Completed & Verified)
+- Recorded mandatory **Single-Page Website Architecture** decision (`D-14`) across project documentation.
+- Inspected `https://trainer-sgs.framer.website/` post-Hero area and confirmed `#social-proof` (white ticker strip), `#stats` (rating & quote), and `#author` (coach bio) are **three separate standalone sections**.
+- Implemented the first standalone post-Hero section (`#social-proof`) as `src/components/sections/HighlightsTicker.jsx`, populated from `siteConfig.highlightsTicker` (`src/config/site.js`) with 6 verified Joel Vassos 1:1 online coaching highlights (zero fabricated stats, ratings, or credentials).
+- Refined `.marquee-track` in `src/app/globals.css` with compositor-only `translate3d` animation inside `@media (prefers-reduced-motion: no-preference)`, hover/focus/toggle pause support (WCAG 2.2.2), and clean static wrapping under `prefers-reduced-motion: reduce`.
+- Verified production build (`npm run build`), live multi-viewport render (`1440×900`, `768×900`, `390×844`, `375×812`), Pause/Play interaction, Hero/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 
-## Phase 6 — Six Program Pages
-- Reusable dynamic template (`src/app/programs/[slug]/page.jsx`) covering all 6 routes:
-  - `/programs/1-on-1-personal-training`
-  - `/programs/online-coaching`
-  - `/programs/12-week-strength-build`
-  - `/programs/body-recomposition-program`
-  - `/programs/athletic-conditioning`
-  - `/programs/transformation-program`
-
-## Phase 7 — Insights / Blog
-- `/insights` listing page and `/insights/[slug]` MDX article renderer backed by `content/insights/*.mdx`.
-- Article newsletter signup UI (`"Fitness notes, in your inbox"`).
-
-## Phase 8 — Legal Pages and 404
-- `/legal/privacy-policy`, `/legal/terms-of-service`, and `src/app/not-found.jsx`.
-
-## Phase 9 — Lead Generation & Booking
-- Connect approved inquiry form submission, lead storage, email notifications, and optional Cal.com booking (only after credentials and destinations are verified).
-
-## Phase 10 — Full Website QA
-- Full desktop (`1440×900`), tablet (`768×900`), and mobile (`390×844`, `375×812`) visual comparison against reference, routes, forms, media, accessibility, SEO, performance, console, and production build verification.
+## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
+All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
+1. **Next Logical Section — Coach Bio / About (`#author`)** *(or `#stats` Rating & Featured Quote only if verified rating/testimonial data is supplied — currently none exists for Joel Vassos)*
+2. **Coaching Offer / Programs (`#programs`) & Coaching Differentiators**
+3. **Results & Transformations (`#results` — including supplied before/after comparison images)**
+4. **Coaching Process (`#process` — coherent 4-step coaching process)**
+5. **FAQs (`#faq`)**
+6. **Contact / Application Flow (`#contact` or dedicated application page — pending architecture decision Q-05)**
+7. **Footer & Header Single-Page Navigation Reconciliation**
+8. **Lead Generation & Booking Integration** *(only after credentials and destinations are verified)*
+9. **Full Single-Page Website QA** *(desktop `1440×900`, tablet `768×900`, mobile `390×844` & `375×812`, accessibility, performance, console, and production build)*
