@@ -119,7 +119,16 @@ export const mediaAssets = {
   coach: {
     heroDesktopVideo: 'frontRaisesHero',
     heroMobileVideo: 'tricepsPushdown',
-    aboutPortrait: null, // Final assignment in Phase 5 after reference About inspection
+    aboutPortrait: {
+      src: '/images/coach/joel-vassos-about.jpg',
+      width: 1200,
+      height: 1144,
+      aspectRatio: '1200/1144',
+      objectPosition: '46% 24%',
+      sourceMaster: 'assets/source/videos/Trice push down.mp4',
+      sourceTimestamp: '00:00:14.5',
+      alt: 'Online fitness coach Joel Vassos performing standing cable tricep pushdowns in the gym',
+    },
   },
 
   programs: {

@@ -10,7 +10,7 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 | 2 | **Hero / Banner** | — | Full-viewport dark editorial Hero (`min-h-dvh`), responsive coach video + SSR `<picture>` poster + reduced-motion fallback, indented positioning eyebrow, `Build Muscle. Lose Fat. Get Stronger.` H1, `©20/26` stamp, value prop, primary CTA (`Apply for 1:1 Coaching` → `/#contact`), edge-to-edge `JOEL VASSOS` wordmark (`src/components/sections/Hero.jsx`, `HeroBackgroundVideo.jsx`) | **Complete** | **Yes** |
 | 3 | **Coaching Highlights Ticker** | `#social-proof` | Full-bleed pure white (`#ffffff`, `84px`) scrolling strip of 6 verified Joel Vassos 1:1 coaching highlights, CSS compositor marquee, hover/focus pause + WCAG 2.2.2 Pause/Play toggle, reduced-motion static wrap (`src/components/sections/HighlightsTicker.jsx`) | **Complete** | **Yes** |
 | 4 | **Rating & Featured Testimonial** *(Optional — Pending Verified Proof)* | `#stats` | Reference `4.9 / 5` rating + client quote — omitted until verified Joel Vassos rating/testimonial data exists (see `DECISIONS_LOG.md` Q-06) | Pending Decision | No |
-| 5 | **Your Coach** | `#author` | Coach portrait, credentials, philosophy headline, bio copy | Not Started | No |
+| 5 | **Your Coach (About)** | `#about` | Warm stone (`#eff0e9`) 2-column editorial bio (`src/components/sections/About.jsx`): authentic Joel Vassos portrait (`joel-vassos-about.jpg`), `YOUR COACH` H2, personalized animated `Joel Vassos` monoline SVG signature (`CoachSignature.jsx`), provisional coaching philosophy copy (`siteConfig.about`) | **Complete** | **Yes** |
 | 6 | **Programs Slideshow** | `#programs` | `"Programs built around your goal"` + `Previous`/`Next` carousel linking to the 6 `/programs/[slug]` pages | Not Started | No |
 | 7 | **Coaching Differentiators** | — | 4 value cards (`Programs built for you`, `Support that sticks`, `Coaching that adjusts`, `No fluff. Just results`) | Not Started | No |
 | 8 | **Results & Transformations** | `#results` | Client quotes + interactive `Before`/`After` image comparison sliders | Not Started | No |
@@ -57,6 +57,27 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
   - Pauses on hover, `focus-within`, or clicking the unobtrusive keyboard-accessible Pause/Play toggle at the right edge (`data-paused="true"`).
   - Duplicate track uses `aria-hidden="true"` so screen readers announce the 6 items once.
   - Under `prefers-reduced-motion: reduce`, hides the duplicate track and toggle button and wraps the 6 primary items statically so all content remains visible without clipping.
+
+## Phase 6 — Personalized Coach Bio / About Section (`#about`)
+- **Components**:
+  - `src/components/sections/About.jsx` (Server Component): Uses shared `<Section id="about" surface="light" containerSize="default">` (`#eff0e9` warm stone surface) transitioning cleanly from the pure white `#social-proof` ticker.
+  - `src/components/sections/CoachSignature.jsx` (Client Component): Lightweight monoline SVG signature-style treatment of `Joel Vassos` (`12` sequential `pathLength="1"` strokes), triggered once on viewport entry via `IntersectionObserver` (`threshold: 0.25`, non-looping). Exposed to assistive technology via `role="img"` and `aria-label="Joel Vassos"`.
+- **Content & Copy (`siteConfig.about` in `src/config/site.js`)**:
+  - **Status**: Provisional portfolio-demo copy (Direction C — Balanced Coaching Philosophy) pending Joel Vassos's review and approval. Zero fabricated personal history, years of experience, credentials, or client statistics.
+  - Heading: `Your Coach` (`YOUR COACH` in `Oswald 700`)
+  - Animated signature-style name: `Joel Vassos` (decorative brand lettering, not a claim of Joel's handwritten signature)
+  - Identity lockup: `JOEL VASSOS` (`Oswald 700` `<h3>`) + `Online Fitness Coach · 1:1 Training & Nutrition · @coachvasso`
+  - Lead: `Structure beats guesswork. Consistency beats motivation.`
+  - 3 concise paragraphs covering purposeful training + practical nutrition, hands-on 1:1 adjustments vs. generic templates, and long-term accountability/habits.
+- **Image Selection (`mediaAssets.coach.aboutPortrait` in `src/config/media.js`)**:
+  - `public/images/coach/joel-vassos-about.jpg` (`1200×1144`, `177 KB`, `aspect-[1200/1144]`, `object-position: 46% 24%`, `rounded-[16px]`).
+  - Extracted from untouched master `assets/source/videos/Trice push down.mp4` (`00:00:14.5`) for clean lighting, zero bystanders, and natural forward-right gaze toward the copy column on desktop.
+- **Animation & Reduced Motion (`src/app/globals.css`)**:
+  - Base `.signature-path` renders static (`stroke-dashoffset: 0; opacity: 1`) so SSR and `prefers-reduced-motion: reduce` display the complete name immediately.
+  - Draw animation (`@keyframes signature-draw`, staggered `0ms–2620ms`, `~3.0s` total) is enabled exclusively inside `@media (prefers-reduced-motion: no-preference)`.
+- **Responsive Behavior**:
+  - Desktop (`1440×900`) & Tablet (`>=810px`): 2-column horizontal split (`gap-12 desktop:gap-20`), portrait on left (`flex-1`), copy column on right (`max-w-[600px]`).
+  - `768×900`, Mobile (`390×844`), and Small Mobile (`375×812`) (`<=809.98px`): Vertical stack (`gap-12`), text column first (`order-1`), full-width portrait second (`order-2`), signature scaled cleanly (`212px` → `236px` → `254px`).
 
 ## Updating This Folder
 As each section is implemented in Phases 4–5, add detailed component notes here (or in dedicated `docs/homepage/<section>.md` files when a section has complex interactive state like the comparison slider or contact form) and update the status table above only after browser verification.

@@ -159,6 +159,41 @@ body {
   transform-origin: top center;
 }
 
+/* Personalized Coach Signature Draw Animation (#about) */
+@keyframes signature-draw {
+  0% {
+    stroke-dashoffset: 1.02;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.signature-path {
+  stroke-dasharray: 1.02;
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-svg[data-state='idle'] .signature-path {
+    stroke-dashoffset: 1.02;
+    opacity: 0;
+  }
+
+  .signature-svg[data-state='drawn'] .signature-path {
+    stroke-dashoffset: 1.02;
+    opacity: 0;
+    animation: signature-draw var(--stroke-duration, 650ms)
+      cubic-bezier(0.22, 1, 0.36, 1) var(--stroke-delay, 0ms) forwards;
+  }
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   html {

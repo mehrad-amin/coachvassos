@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.6.0] — 2026-12-13 — Phase 6: Personalized Joel Vassos About Section (`#about`)
+### Added
+- **Personalized Coach Bio / About Section (`src/components/sections/About.jsx`, `src/components/sections/CoachSignature.jsx`)**:
+  - Inspected `https://trainer-sgs.framer.website/` `#author` section across `1440×900`, `768×900`, and `390×844` (including its scroll-triggered SVG `stroke-dashoffset` signature draw).
+  - Extracted a crisp portrait-framed still of Joel Vassos (`public/images/coach/joel-vassos-about.jpg`, `1200×1144`, `177 KB`) from untouched master `assets/source/videos/Trice push down.mp4` (`00:00:14.5`) and registered it in `mediaAssets.coach.aboutPortrait` (`src/config/media.js`).
+  - Added provisional portfolio-demo coaching philosophy copy (`siteConfig.about`, Direction C — Balanced Coaching Philosophy, zero fabricated personal history/credentials) in `src/config/site.js`, and updated Header's `About` link to `/#about`.
+  - Built `CoachSignature.jsx` rendering a custom 12-stroke monoline SVG signature-style treatment of `Joel Vassos` (`role="img"`, `aria-label="Joel Vassos"`), triggered once on viewport entry via `IntersectionObserver` (`data-state="idle"` → `"drawn"`), non-looping, with CSS `@media (prefers-reduced-motion: no-preference)` gating in `src/app/globals.css` so reduced-motion renders the complete static name immediately.
+  - Mounted `<About />` directly below `<HighlightsTicker />` in `src/app/page.jsx` on the warm stone (`#eff0e9`) surface with 2-column desktop/tablet (`>=810px`, portrait left / copy right) and stacked mobile/768px (`<=809.98px`, copy first / portrait second) responsive layout.
+- Updated `docs/homepage/README.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DECISIONS_LOG.md`, `docs/DESIGN_SYSTEM.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified zero reference coach identity leaks (`Julian`, `Vance`, `NASM`, `samuelgsumo`, `samgosah`) and zero `.ts`/`.tsx` files in `src/`.
+- Production build (`npm run build`) exited with code `0` (`/` static prerendered, `4.33 kB` route size, `111 kB` First Load JS) and confirmed `.signature-svg` reduced-motion gating in the compiled production CSS bundle.
+- Live production-server browser QA (`http://localhost:3000/`) across `1440×900`, `768×900`, `390×844`, and `375×812`:
+  - Verified Header `About` navigation updates URL to `/#about`, closes menu, and scrolls cleanly to `#about` directly below `#social-proof` with `0px` overlap.
+  - Verified `joel-vassos-about.jpg` loaded HTTP `200`, crisp `1200×1144` aspect ratio, desktop 2-column and mobile/tablet stacked layouts, and readable typography.
+  - Verified `Joel Vassos` signature transitions `data-state="idle"` → `"drawn"`, completes cleanly without looping, and fits cleanly at all 4 viewports without clipping or overlap.
+  - Verified Hero/Ticker/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests (`37/37` OK).
+
 ## [0.5.1] — 2026-12-13 — Phase 5 (First Post-Hero Section): Coaching Highlights Ticker
 ### Added
 - **First Post-Hero Section (`src/components/sections/HighlightsTicker.jsx`)**:

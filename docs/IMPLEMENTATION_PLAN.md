@@ -41,9 +41,16 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Refined `.marquee-track` in `src/app/globals.css` with compositor-only `translate3d` animation inside `@media (prefers-reduced-motion: no-preference)`, hover/focus/toggle pause support (WCAG 2.2.2), and clean static wrapping under `prefers-reduced-motion: reduce`.
 - Verified production build (`npm run build`), live multi-viewport render (`1440×900`, `768×900`, `390×844`, `375×812`), Pause/Play interaction, Hero/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 
+## Phase 6 — Personalized Coach Bio / About Section (`#about`) (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/` `#author` section across `1440×900`, `768×900`, and `390×844` (including its scroll-triggered SVG `stroke-dashoffset` signature animation).
+- Extracted a crisp portrait-framed still of Joel Vassos (`public/images/coach/joel-vassos-about.jpg`, `1200×1144`, `177 KB`) from untouched master `assets/source/videos/Trice push down.mp4` (`00:00:14.5`) and registered it in `mediaAssets.coach.aboutPortrait`.
+- Authored provisional portfolio-demo coaching philosophy copy (Direction C — Balanced Coaching Philosophy, zero fabricated history/credentials) in `siteConfig.about` and updated Header's `About` link to `/#about`.
+- Implemented `src/components/sections/About.jsx` (`#about`) and `src/components/sections/CoachSignature.jsx` (custom monoline `Joel Vassos` SVG draw animation triggered once on viewport entry, static under `prefers-reduced-motion: reduce`), mounted directly below `<HighlightsTicker />` in `src/app/page.jsx`.
+- Verified production build (`npm run build`), live multi-viewport render (`1440×900`, `768×900`, `390×844`, `375×812`), `#about` anchor scroll, signature draw completion, Hero/Ticker/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+
 ## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
 All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
-1. **Next Logical Section — Coach Bio / About (`#author`)** *(or `#stats` Rating & Featured Quote only if verified rating/testimonial data is supplied — currently none exists for Joel Vassos)*
+1. **Next Logical Section — Phase 7: Testimonials / Client Feedback** *(awaiting explicit user approval before starting)*
 2. **Coaching Offer / Programs (`#programs`) & Coaching Differentiators**
 3. **Results & Transformations (`#results` — including supplied before/after comparison images)**
 4. **Coaching Process (`#process` — coherent 4-step coaching process)**

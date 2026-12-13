@@ -62,6 +62,22 @@ export const siteConfig = {
     ],
   },
 
+  // Coach Bio / About Section (#about)
+  // PROVISIONAL PORTFOLIO-DEMO COPY: Proposed coaching philosophy & brand positioning
+  // pending Joel Vassos's review and approval. Contains zero fabricated history or credentials.
+  about: {
+    heading: 'Your Coach',
+    signatureName: 'Joel Vassos',
+    coachName: 'Joel Vassos',
+    subtitle: 'Online Fitness Coach · 1:1 Training & Nutrition · @coachvasso',
+    lead: 'Structure beats guesswork. Consistency beats motivation.',
+    paragraphs: [
+      'Building muscle, losing fat, and getting stronger should not require extreme routines you cannot maintain. My 1:1 online coaching is built around clear, purposeful training and practical nutrition that work together — tailored to your goals, your schedule, and how you actually live.',
+      'Instead of handing you a generic template and leaving you to figure it out, we work closely through every phase. You get structured programming, straightforward nutrition guidance, and ongoing adjustments as your body responds and your life moves forward.',
+      'My goal is not just to tell you what to do — it is to help you understand why it works, stay accountable when motivation dips, and build strength and habits that last.',
+    ],
+  },
+
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',
@@ -108,7 +124,7 @@ export const siteConfig = {
       { label: 'Programs', href: '/#programs' },
       { label: 'Results', href: '/#results' },
       { label: 'Process', href: '/#process' },
-      { label: 'About', href: '/#author' },
+      { label: 'About', href: '/#about' },
       { label: 'FAQs', href: '/#faq' },
       { label: 'Insights', href: '/insights' },
       { label: 'Contact', href: '/#contact' },
