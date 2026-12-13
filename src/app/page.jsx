@@ -1,6 +1,7 @@
 import Hero from '@/components/sections/Hero';
 import HighlightsTicker from '@/components/sections/HighlightsTicker';
 import About from '@/components/sections/About';
+import Testimonials from '@/components/sections/Testimonials';
 
 /**
  * Homepage (`/`) — Single-Page Website Architecture
@@ -8,6 +9,7 @@ import About from '@/components/sections/About';
  * Phase 4: Homepage Hero section implemented.
  * Phase 5: Full-bleed Coaching Highlights Ticker (`#social-proof`).
  * Phase 6: Personalized Joel Vassos About / Coach Bio section (`#about`).
+ * Phase 7: Personalized Client Testimonials / Feedback section (`#testimonials`).
  * Remaining homepage sections will be added one standalone section at a time.
  */
 export default function HomePage() {
@@ -16,6 +18,7 @@ export default function HomePage() {
       <Hero />
       <HighlightsTicker />
       <About />
+      <Testimonials />
     </main>
   );
 }

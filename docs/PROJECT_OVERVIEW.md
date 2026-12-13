@@ -47,7 +47,7 @@ All website copy across Hero, About, Programs, Results, Testimonials, Process, F
 
 ## Current Codebase State
 - Active workspace: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`
-- **Completed & Verified**: Phase 1 (Technical Foundation), Phase 2 (Design System & Shared Components), Phase 2.5 (Coach Media Preparation), Phase 3 (Header & Navigation), Phase 4 (Homepage Hero), and **Phase 5 — First Post-Hero Section (`#social-proof` Coaching Highlights Ticker)**.
+- **Completed & Verified**: Phase 1 (Technical Foundation), Phase 2 (Design System & Shared Components), Phase 2.5 (Coach Media Preparation), Phase 3 (Header & Navigation), Phase 4 (Homepage Hero), Phase 5 (First Post-Hero Section — `#social-proof` Coaching Highlights Ticker), Phase 6 (Personalized Coach Bio / About — `#about`), and **Phase 7 — Personalized Client Testimonials / Feedback (`#testimonials`)**.
 - **Next Up**: Remaining single-page homepage sections (implemented one standalone section at a time with user approval).
 
 ## Reference Site Attribution & Boundaries

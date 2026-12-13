@@ -48,14 +48,20 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Implemented `src/components/sections/About.jsx` (`#about`) and `src/components/sections/CoachSignature.jsx` (custom monoline `Joel Vassos` SVG draw animation triggered once on viewport entry, static under `prefers-reduced-motion: reduce`), mounted directly below `<HighlightsTicker />` in `src/app/page.jsx`.
 - Verified production build (`npm run build`), live multi-viewport render (`1440×900`, `768×900`, `390×844`, `375×812`), `#about` anchor scroll, signature draw completion, Hero/Ticker/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 
+## Phase 7 — Personalized Testimonials / Client Feedback Section (`#testimonials`) (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/` `#stats` section and `#author` → `#programs` (`#eff0e9` → `#364e4f`) flat surface transition across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Structured all four supplied real client messages from Joel Vassos's Instagram Testimonials highlight in `siteConfig.testimonials` (`src/config/site.js`) while preserving full verbatim source records, keeping all client identities strictly anonymous, omitting unverified ratings/casual joke (`"10/10 yelp review lol"`) and unclear text (`"Pt is worth is so far"`), and marking publication permission provisional pending Joel's confirmation.
+- Implemented Server Component `src/components/sections/Testimonials.jsx` (`#testimonials`) on `surface="dark"` (`#364e4f`) directly below `<About />` in `src/app/page.jsx`, pairing a prominent warm-stone (`#eff0e9`) featured testimonial (`Confidence & Independence`, `Oswald 700` uppercase display quote + anonymous attribution rail) with a 3-column dark-charcoal supporting grid (`Strength & Programming`, stacked DM-inspired `Motivation & Accountability`, and `Coaching Experience`).
+- Added `Testimonials` (`/#testimonials`) to `siteConfig.navigation.primary` right after `About`.
+- Verified `npm run build` (exit `0`), zero `.ts`/`.tsx` files, live multi-viewport QA across `1440×900`, `768×900`, `390×844`, and `375×812`, Header anchor scroll clearance, Hero/Ticker/About/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+
 ## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
 All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
-1. **Next Logical Section — Phase 7: Testimonials / Client Feedback** *(awaiting explicit user approval before starting)*
-2. **Coaching Offer / Programs (`#programs`) & Coaching Differentiators**
-3. **Results & Transformations (`#results` — including supplied before/after comparison images)**
-4. **Coaching Process (`#process` — coherent 4-step coaching process)**
-5. **FAQs (`#faq`)**
-6. **Contact / Application Flow (`#contact` or dedicated application page — pending architecture decision Q-05)**
-7. **Footer & Header Single-Page Navigation Reconciliation**
-8. **Lead Generation & Booking Integration** *(only after credentials and destinations are verified)*
-9. **Full Single-Page Website QA** *(desktop `1440×900`, tablet `768×900`, mobile `390×844` & `375×812`, accessibility, performance, console, and production build)*
+1. **Next Logical Section — Phase 8: Coaching Offer / Programs (`#programs`) & Coaching Differentiators** *(awaiting explicit user approval before starting)*
+2. **Results & Transformations (`#results` — including supplied before/after comparison images)**
+3. **Coaching Process (`#process` — coherent 4-step coaching process)**
+4. **FAQs (`#faq`)**
+5. **Contact / Application Flow (`#contact` or dedicated application page — pending architecture decision Q-05)**
+6. **Footer & Header Single-Page Navigation Reconciliation**
+7. **Lead Generation & Booking Integration** *(only after credentials and destinations are verified)*
+8. **Full Single-Page Website QA** *(desktop `1440×900`, tablet `768×900`, mobile `390×844` & `375×812`, accessibility, performance, console, and production build)*

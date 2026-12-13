@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.7.0] — 2026-12-13 — Phase 7: Personalized Testimonials / Client Feedback Section (`#testimonials`)
+### Added
+- **Personalized Client Testimonials / Feedback Section (`src/components/sections/Testimonials.jsx`)**:
+  - Inspected `https://trainer-sgs.framer.website/` `#stats` section and `#author` → `#programs` (`#eff0e9` → `#364e4f`) flat surface transition across `1440×900`, `768×900`, `390×844`, and `375×812`.
+  - Added `siteConfig.testimonials` (`src/config/site.js`) populated with the four supplied real client messages from Joel Vassos's Instagram `Testimonials` highlight (`@coachvasso`), preserving verbatim `fullSourceText` records, keeping all client identities strictly anonymous, omitting unverified ratings/casual joke (`"10/10 yelp review lol"`) and unclear text (`"Pt is worth is so far"`), and documenting provisional publication permission pending Joel's confirmation.
+  - Built pure Server Component `src/components/sections/Testimonials.jsx` (`#testimonials`) on the deep slate-teal (`#364e4f`) surface directly below `<About />` in `src/app/page.jsx`, combining a warm-stone (`#eff0e9`) featured quote (`Confidence & Independence`, `Oswald 700` display quote + geometric quote mark + anonymous attribution rail) with a 3-column dark-charcoal (`bg-ink/45`) supporting grid (`Strength & Programming`, stacked DM-inspired `Motivation & Accountability`, and `Coaching Experience`).
+  - Added `Testimonials` (`/#testimonials`) to `siteConfig.navigation.primary` right after `About` and aligned `src/data/testimonials.js` with `siteConfig.testimonials`.
+- Updated `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DECISIONS_LOG.md`, `docs/DESIGN_SYSTEM.md`, `docs/homepage/README.md`, `docs/PROJECT_OVERVIEW.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified zero `.ts`/`.tsx` files in `src/`.
+- Production build (`npm run build`) exited with code `0` (`/` static prerendered, `5.38 kB` route size, `112 kB` First Load JS).
+- Live production-server browser QA (`http://localhost:3000/`) across `1440×900`, `768×900`, `390×844`, and `375×812`:
+  - Verified Header `Testimonials` link updates URL to `/#testimonials`, closes dropdown, and scrolls cleanly with `44.33px` desktop / `25.86px–26.41px` tablet & mobile clearance below the fixed floating Header pill.
+  - Verified `0px` seam gap below `#about`, balanced equal-height 3-column desktop cards (`420.70px`), clean single-column mobile/tablet stack, high-contrast legibility, and zero fabricated names, star ratings, or scores.
+  - Verified Hero/HighlightsTicker/About/Header regression at `1440×900`, `0` horizontal overflow across all four viewports, `0` console errors, and `0` failed network requests (`50/50` OK).
+
 ## [0.6.0] — 2026-12-13 — Phase 6: Personalized Joel Vassos About Section (`#about`)
 ### Added
 - **Personalized Coach Bio / About Section (`src/components/sections/About.jsx`, `src/components/sections/CoachSignature.jsx`)**:

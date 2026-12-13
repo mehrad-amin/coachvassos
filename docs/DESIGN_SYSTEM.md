@@ -86,6 +86,8 @@ Self-hosted local SIL OFL font packages (`@fontsource/oswald`, `@fontsource/geis
   - Desktop (`>=1440px`): `112px 40px` (`desktop:py-28 desktop:px-10`)
 - **Border Radii**: `--radius-pill-bar: 2px`, `--radius-input: 6px` (top corners only on underline inputs), `--radius-button: 8px`, `--radius-card: 16px`, `--radius-container: 24px`.
 - **Shadow**: Flat surfaces by default; `--shadow-control` (`0 2px 4px rgba(0,0,0,0.1), 0 1px 0 rgba(0,0,0,0.05), 0 0 0 1px rgba(255,255,255,0.15)`) for floating interactive controls.
+- **Dark-Surface Editorial Card Pattern (Phase 7)**: On `surface="dark"` (`#364e4f`) sections, pair a high-contrast warm-stone (`bg-background` `#eff0e9`) featured block with subtle charcoal-tinted supporting cards (`bg-ink/45 border border-ink-on-dark/12 rounded-[16px]`) and `4px` vertical accent pill bars (`bg-accent` on light / `bg-accent-soft` on dark, `--radius-pill-bar: 2px`) to echo the reference button indicator without heavy shadows or glassmorphism. Multi-message client threads use left-accented stacked blocks (`border-l-2 border-accent-soft/45 bg-ink-on-dark/[0.04]`).
+- **Text Wrapping**: Apply `text-balance` (`text-wrap: balance`) selectively on short multi-line display headings (`<h2>`) and `text-pretty` (`text-wrap: pretty`) on multi-line body paragraphs and blockquotes to avoid orphaned words.
 
 ---
 

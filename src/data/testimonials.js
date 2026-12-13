@@ -3,23 +3,20 @@
  *
  * Integrity Rule:
  * Do NOT fabricate client names, quotes, credentials, or transformation claims.
- * Replace placeholders only with verified testimonials supplied by the coach.
+ * Active client feedback for Joel Vassos lives in `siteConfig.testimonials`
+ * (`src/config/site.js`, sourced from Joel's Instagram Testimonials highlight,
+ * kept strictly anonymous, publication permission provisional pending confirmation).
  */
 
 import { mediaAssets } from '@/config/media';
+import { siteConfig } from '@/config/site';
+
+export const clientTestimonials = siteConfig.testimonials;
 
 export const ratingSummary = {
-  score: '[4.9]',
-  outOf: '5',
-  label: '[VERIFIED CLIENT RATING PLACEHOLDER]',
-  verified: false,
-};
-
-export const featuredTestimonial = {
-  quote:
-    '[FEATURED CLIENT TESTIMONIAL PLACEHOLDER — Replace with a verified client quote and outcome.]',
-  author: '[Client Name]',
-  outcome: '[Verified Outcome]',
+  score: null,
+  outOf: null,
+  label: null,
   verified: false,
 };
 

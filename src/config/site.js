@@ -78,6 +78,91 @@ export const siteConfig = {
     ],
   },
 
+  // Client Testimonials / Feedback Section (#testimonials)
+  // SOURCE: Real client messages from Joel Vassos's Instagram "Testimonials" highlight (@coachvasso).
+  // PRIVACY & STATUS: All client identities remain strictly anonymous. Publication and reproduction
+  // permission are provisional pending Joel Vassos's confirmation for final live launch.
+  testimonials: {
+    eyebrow: 'Client Feedback · @coachvasso',
+    heading: 'Real Words. Real Progress.',
+    description:
+      'Coaching is about more than following a workout plan — it is about building confidence in the gym, staying consistent when life gets busy, and enjoying the process of getting stronger.',
+    footnote:
+      'Real client messages from Joel’s coaching community, shared anonymously.',
+    publicationStatus: 'provisional-pending-coach-confirmation',
+    featured: {
+      id: 'confidence-and-independence',
+      badge: 'Featured Feedback',
+      theme: 'Confidence & Independence',
+      messages: [
+        "I really loved this week's session. You have really boosted my confidence to do the right things at the gym, and soon I will be more confident to work on my own. Glad to have you.",
+        'And I feel like I finally found the right person to train me.',
+      ],
+      fullSourceText: [
+        "I really loved this week's session. You have really boosted my confidence to do the right things at the gym, and soon I will be more confident to work on my own. Glad to have you.",
+        'And I feel like I finally found the right person to train me.',
+      ],
+      shortened: false,
+      editorialNote: 'Verbatim client message formatted into its original two paragraphs.',
+      attribution: '1:1 Coaching Client',
+      context: 'Anonymous · Client Message',
+    },
+    supporting: [
+      {
+        id: 'strength-and-programming',
+        theme: 'Strength & Programming',
+        messages: [
+          "Hey bro, new program is unreal. Love how strong I'm getting in my chest training too. Thanks again for everything.",
+        ],
+        fullSourceText: [
+          "Hey bro, new program is unreal. Love how strong I'm getting in my chest training too. Thanks again for everything",
+        ],
+        shortened: false,
+        editorialNote: 'Added final period for readability; exact client wording preserved.',
+        attribution: '1:1 Coaching Client',
+        context: 'Anonymous',
+      },
+      {
+        id: 'motivation-and-accountability',
+        theme: 'Motivation & Accountability',
+        messages: [
+          'Yeah thanks for today. I need you for this kind of push.',
+          'Would say one of the best PTs I have.',
+          'Should advertise yourself as well for people who is busy and lack motivation who need help with gym.',
+          'Def pushed my motivation tbh.',
+        ],
+        fullSourceText: [
+          'Yeah thanks for today. I need you for this kind of push',
+          'Would say one of the best PTs I have',
+          'No joke',
+          '10/10 yelp review lol',
+          'Should advertise yourself as well for people who is busy and lack motivation who need help with gym',
+          'Def pushed my motivation tbh',
+        ],
+        shortened: true,
+        editorialNote:
+          'Selected 4 clear excerpts from consecutive client messages; omitted casual joke ("10/10 yelp review lol"), filler ("No joke"), and unclear phrase ("Pt is worth is so far"). Added terminal periods for readability.',
+        attribution: '1:1 Coaching Client',
+        context: 'Anonymous · Direct Messages',
+      },
+      {
+        id: 'coaching-experience',
+        theme: 'Coaching Experience',
+        messages: [
+          "Also mate the push workout is unreal, had so much fun in there yesterday. Just wanted to give you another reminder on how far you've come with these programs and everything you're doing for your career. I'm really proud of you mate.",
+        ],
+        fullSourceText: [
+          "Also mate the push workout is unreal had so much fun in there yesterday. Just wanted to give you another reminder on how far you've come with these programs and everything you're doing for your career. I'm really proud of you mate",
+        ],
+        shortened: false,
+        editorialNote:
+          'Added one comma and final period for readability; exact client wording preserved.',
+        attribution: '1:1 Coaching Client',
+        context: 'Anonymous',
+      },
+    ],
+  },
+
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',
@@ -125,6 +210,7 @@ export const siteConfig = {
       { label: 'Results', href: '/#results' },
       { label: 'Process', href: '/#process' },
       { label: 'About', href: '/#about' },
+      { label: 'Testimonials', href: '/#testimonials' },
       { label: 'FAQs', href: '/#faq' },
       { label: 'Insights', href: '/insights' },
       { label: 'Contact', href: '/#contact' },

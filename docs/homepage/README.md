@@ -6,11 +6,11 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 
 | # | Section | Anchor ID | Key Elements (From Reference Audit) | Status | Verified |
 | :-: | :--- | :--- | :--- | :--- | :---: |
-| 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown (`Home`, `Programs`, `Results`, `Process`, `About`, `FAQs`, `Insights`, `Contact`) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
+| 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown (`Home`, `Programs`, `Results`, `Process`, `About`, `Testimonials`, `FAQs`, `Insights`, `Contact`) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
 | 2 | **Hero / Banner** | — | Full-viewport dark editorial Hero (`min-h-dvh`), responsive coach video + SSR `<picture>` poster + reduced-motion fallback, indented positioning eyebrow, `Build Muscle. Lose Fat. Get Stronger.` H1, `©20/26` stamp, value prop, primary CTA (`Apply for 1:1 Coaching` → `/#contact`), edge-to-edge `JOEL VASSOS` wordmark (`src/components/sections/Hero.jsx`, `HeroBackgroundVideo.jsx`) | **Complete** | **Yes** |
 | 3 | **Coaching Highlights Ticker** | `#social-proof` | Full-bleed pure white (`#ffffff`, `84px`) scrolling strip of 6 verified Joel Vassos 1:1 coaching highlights, CSS compositor marquee, hover/focus pause + WCAG 2.2.2 Pause/Play toggle, reduced-motion static wrap (`src/components/sections/HighlightsTicker.jsx`) | **Complete** | **Yes** |
-| 4 | **Rating & Featured Testimonial** *(Optional — Pending Verified Proof)* | `#stats` | Reference `4.9 / 5` rating + client quote — omitted until verified Joel Vassos rating/testimonial data exists (see `DECISIONS_LOG.md` Q-06) | Pending Decision | No |
-| 5 | **Your Coach (About)** | `#about` | Warm stone (`#eff0e9`) 2-column editorial bio (`src/components/sections/About.jsx`): authentic Joel Vassos portrait (`joel-vassos-about.jpg`), `YOUR COACH` H2, personalized animated `Joel Vassos` monoline SVG signature (`CoachSignature.jsx`), provisional coaching philosophy copy (`siteConfig.about`) | **Complete** | **Yes** |
+| 4 | **Your Coach (About)** | `#about` | Warm stone (`#eff0e9`) 2-column editorial bio (`src/components/sections/About.jsx`): authentic Joel Vassos portrait (`joel-vassos-about.jpg`), `YOUR COACH` H2, personalized animated `Joel Vassos` monoline SVG signature (`CoachSignature.jsx`), provisional coaching philosophy copy (`siteConfig.about`) | **Complete** | **Yes** |
+| 5 | **Client Testimonials / Feedback** | `#testimonials` | Deep slate-teal (`#364e4f`) Server Component (`src/components/sections/Testimonials.jsx`): `REAL WORDS. REAL PROGRESS.` editorial header, warm-stone (`#eff0e9`) featured quote (`Confidence & Independence`), and 3-column anonymous supporting grid (`Strength & Programming`, stacked DM-thread `Motivation & Accountability`, `Coaching Experience`) sourced from Joel's Instagram Testimonials highlight (`siteConfig.testimonials`) | **Complete** | **Yes** |
 | 6 | **Programs Slideshow** | `#programs` | `"Programs built around your goal"` + `Previous`/`Next` carousel linking to the 6 `/programs/[slug]` pages | Not Started | No |
 | 7 | **Coaching Differentiators** | — | 4 value cards (`Programs built for you`, `Support that sticks`, `Coaching that adjusts`, `No fluff. Just results`) | Not Started | No |
 | 8 | **Results & Transformations** | `#results` | Client quotes + interactive `Before`/`After` image comparison sliders | Not Started | No |
@@ -78,6 +78,24 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 - **Responsive Behavior**:
   - Desktop (`1440×900`) & Tablet (`>=810px`): 2-column horizontal split (`gap-12 desktop:gap-20`), portrait on left (`flex-1`), copy column on right (`max-w-[600px]`).
   - `768×900`, Mobile (`390×844`), and Small Mobile (`375×812`) (`<=809.98px`): Vertical stack (`gap-12`), text column first (`order-1`), full-width portrait second (`order-2`), signature scaled cleanly (`212px` → `236px` → `254px`).
+
+## Phase 7 — Personalized Client Testimonials / Feedback Section (`#testimonials`)
+- **Component**: `src/components/sections/Testimonials.jsx` (pure Server Component — zero client JS, full reduced-motion safety by default). Uses `<Section id="testimonials" surface="dark" containerSize="default" className="scroll-mt-4">`.
+- **Visual Direction & Placement**:
+  - Placed immediately below `<About />` (`#eff0e9`) on the deep slate-teal (`#364e4f`) surface, recreating the reference site's signature `#eff0e9` → `#364e4f` flat horizontal color transition without reproducing the reference's unverified `4.9/5` rating counter.
+  - Combines a commanding warm-stone (`#eff0e9`) featured editorial testimonial (`Oswald 700` uppercase quote + geometric double-quote mark + anonymous attribution rail with `4px` electric-blue accent bar) with a balanced 3-column dark-charcoal (`bg-ink/45`, `border-ink-on-dark/12`, `rounded-[16px]`) supporting grid.
+  - Multi-message client thread (Testimonial A) uses stacked left-accented blocks to evoke authentic direct messages without fabricating chat screenshots.
+- **Content & Privacy (`siteConfig.testimonials` in `src/config/site.js`)**:
+  - **Source**: Four real client-message excerpts from Joel Vassos's Instagram `Testimonials` highlight (`@coachvasso`).
+  - **Anonymity & Integrity**: Zero invented names, avatars, star ratings, aggregate scores, or numerical transformation claims.
+  - **Provisional Status**: Portfolio demonstration — final publication and reproduction permission await Joel Vassos's confirmation.
+  - **Selected Hierarchy & Light Edits**:
+    1. *Featured — Testimonial B (`Confidence & Independence`)*: Verbatim original 2-paragraph message.
+    2. *Supporting 1 — Testimonial C (`Strength & Programming`)*: Verbatim wording + final period.
+    3. *Supporting 2 — Testimonial A (`Motivation & Accountability`)*: Shortened to 4 clear consecutive excerpts with terminal periods; omitted casual joke (`"10/10 yelp review lol"`), filler (`"No joke"`), and unclear phrase (`"Pt is worth is so far"`). Full verbatim source text preserved in `siteConfig.testimonials`.
+    4. *Supporting 3 — Testimonial D (`Coaching Experience`)*: Verbatim client wording + one comma and final period for readability.
+- **Responsive & Anchor QA**:
+  - Verified on `1440×900`, `768×900`, `390×844`, and `375×812`: `0px` seam gap below `#about`, `0` horizontal overflow, balanced equal-height 3-column desktop cards (`420.70px`), clean single-column stack on `<=809.98px`, and Header `/#testimonials` anchor scroll with generous clearance below the fixed floating pill (`44.33px` desktop / `25.86px–26.41px` tablet & mobile).
 
 ## Updating This Folder
 As each section is implemented in Phases 4–5, add detailed component notes here (or in dedicated `docs/homepage/<section>.md` files when a section has complex interactive state like the comparison slider or contact form) and update the status table above only after browser verification.

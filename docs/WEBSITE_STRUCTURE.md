@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 6 — Personalized Coach Bio / About)
+## Current Repository Structure (Through Phase 7 — Personalized Testimonials / Client Feedback)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -44,18 +44,19 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials />)
     ├── components/
     │   ├── insights/                  # Optional template folder (no separate route in single-page site)
     │   ├── layout/
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
-    │   ├── sections/                  # Single-page homepage sections (Phase 4–6+)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4–7+)
     │   │   ├── About.jsx              # Phase 6 personalized Joel Vassos Coach Bio / About (`#about`)
     │   │   ├── CoachSignature.jsx     # Phase 6 animated monoline `Joel Vassos` SVG signature (Client Component)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
     │   │   ├── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
-    │   │   └── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
+    │   │   ├── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
+    │   │   └── Testimonials.jsx       # Phase 7 personalized anonymous Client Feedback section (`#testimonials`)
     │   └── ui/                        # Phase 2 shared UI primitives
     │       ├── Button.jsx
     │       ├── Container.jsx
@@ -82,18 +83,20 @@ coach-rise-trainer/
 1. `<Hero />` — Full-viewport dark editorial banner (`min-h-dvh`) — **Complete & Verified (Phase 4)**
 2. `<HighlightsTicker />` (`#social-proof`) — Full-bleed white (`#ffffff`, `84px`) scrolling coaching highlights strip — **Complete & Verified (Phase 5)**
 3. `<About />` (`#about`) — Warm stone (`#eff0e9`) personalized Joel Vassos coach bio with authentic portrait & animated `Joel Vassos` signature — **Complete & Verified (Phase 6)**
-4. *(Remaining single-page sections — Testimonials, Programs, Coaching Differentiators, Results, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
+4. `<Testimonials />` (`#testimonials`) — Deep slate-teal (`#364e4f`) personalized client feedback section with warm-stone featured quote + 3 anonymous supporting cards — **Complete & Verified (Phase 7)**
+5. *(Remaining single-page sections — Programs, Coaching Differentiators, Results, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
-Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `About` updated to `/#about`:
+Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `About` (`/#about`) and `Testimonials` (`/#testimonials`) live:
 1. `Home` → `/`
 2. `Programs` → `/#programs`
 3. `Results` → `/#results`
 4. `Process` → `/#process`
 5. `About` → `/#about` *(Live target verified in Phase 6)*
-6. `FAQs` → `/#faq`
-7. `Insights` → `/insights` *(Pending reconciliation with single-page architecture — do not create a separate `/insights` page; update nav links once final homepage sections are locked)*
-8. `Contact` → `/#contact`
+6. `Testimonials` → `/#testimonials` *(Live target verified in Phase 7)*
+7. `FAQs` → `/#faq`
+8. `Insights` → `/insights` *(Pending reconciliation with single-page architecture — do not create a separate `/insights` page; update nav links once final homepage sections are locked)*
+9. `Contact` → `/#contact`
 
 ## Route Map (Updated for Single-Page Architecture)
 
