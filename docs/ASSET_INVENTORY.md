@@ -52,7 +52,18 @@ All five expected files were located in `assets/source/videos/` (noting `Front r
 
 ---
 
-## 4. Missing / Needed Coach Assets & Verified Copy
+## 4. Program Package Imagery (`public/images/programs/` & `public/images/video-posters/`)
+
+| Package | Local Asset Path | Source / Author | License | Visual Fit & Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **01 — 1:1 Online Coaching** | `public/images/video-posters/coach-cable-bicep-curl-poster.jpg` (`720×960`, `142 KB`) | Coach Original (`assets/source/videos/Cable bicep curl.mp4`) | Coach-supplied | Authentic Joel Vassos training visual with clean gym backdrop and zero competing gym wall branding (`object-position: 38% 22%`). |
+| **02 — 1:1 Personal Training** | `public/images/programs/personal-training.jpg` (`1200×675`, `117 KB`) | Vitaly Gariev — [Unsplash Photo](https://unsplash.com/photos/woman-lifting-weights-with-trainer-watching-rD0poLlu57M) | Unsplash License (Free) | Genuine 1-on-1 barbell coaching scene in a modern gym; zero watermarks or competing gym logos (`object-position: 50% 25%`). |
+| **03 — Custom Training Programme** | `public/images/programs/custom-training-programme.jpg` (`1200×798`, `98 KB`) | Jason Grant — [Unsplash Photo](https://unsplash.com/photos/a-row-of-dumbs-in-a-gym-m4Jqyv5VwqY) | Unsplash License (Free) | Dark slate-teal progressive dumbbell rack communicating structured programming without stock-model face confusion (`object-position: 50% 50%`). |
+| **04 — Hybrid Coaching** | `public/images/programs/hybrid-coaching.jpg` (`1200×800`, `274 KB`) | Marco Angelo — [Unsplash Photo](https://unsplash.com/photos/tablet-displays-a-timer-with-workout-equipment-in-background-HgREhsw_bZU) | Unsplash License (Free) | Tablet displaying an active interval workout timer on a gym floor beside a kettlebell & conditioning equipment — communicates online programming + in-gym training with zero model confusion (`object-position: 50% 60%`). |
+
+---
+
+## 5. Missing / Needed Coach Assets & Verified Copy
 - [ ] Coach full name, brand name, verified credentials, and bio copy
 - [ ] Coach portrait photo(s) for Hero / About (`#author`) if static portraits are preferred over video
 - [ ] Verified contact details (email, phone, studio/city address, social links)

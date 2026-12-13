@@ -11,7 +11,7 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 | 3 | **Coaching Highlights Ticker** | `#social-proof` | Full-bleed pure white (`#ffffff`, `84px`) scrolling strip of 6 verified Joel Vassos 1:1 coaching highlights, CSS compositor marquee, hover/focus pause + WCAG 2.2.2 Pause/Play toggle, reduced-motion static wrap (`src/components/sections/HighlightsTicker.jsx`) | **Complete** | **Yes** |
 | 4 | **Your Coach (About)** | `#about` | Warm stone (`#eff0e9`) 2-column editorial bio (`src/components/sections/About.jsx`): authentic Joel Vassos portrait (`joel-vassos-about.jpg`), `YOUR COACH` H2, personalized animated `Joel Vassos` monoline SVG signature (`CoachSignature.jsx`), provisional coaching philosophy copy (`siteConfig.about`) | **Complete** | **Yes** |
 | 5 | **Client Testimonials / Feedback** | `#testimonials` | Deep slate-teal (`#364e4f`) Server Component (`src/components/sections/Testimonials.jsx`): `REAL WORDS. REAL PROGRESS.` editorial header, warm-stone (`#eff0e9`) featured quote (`Confidence & Independence`), and 3-column anonymous supporting grid (`Strength & Programming`, stacked DM-thread `Motivation & Accountability`, `Coaching Experience`) sourced from Joel's Instagram Testimonials highlight (`siteConfig.testimonials`) | **Complete** | **Yes** |
-| 6 | **Programs & Coaching Packages** | `#programs` | Deep slate-teal (`#364e4f`) interactive single-page coaching carousel (`src/components/sections/Programs.jsx`, `ProgramsCarousel.jsx`): `COACHING PROGRAMS BUILT AROUND YOU`, 2 offers (`1:1 Online Coaching` core verified service + `1:1 Personal Training` proposed demo service), `40×40px` Prev/Next controls + slide markers, WAI-ARIA `radiogroup` package selectors, live provisional AUD (`A$`) total + effective unit pricing, CTA handoff summary (`src/lib/selectedPackage.js`), and illustrative pricing disclosure | **Complete** | **Yes** |
+| 6 | **Programs & Coaching Packages** | `#programs` | Deep slate-teal (`#364e4f`) interactive single-page 4-package carousel (`src/components/sections/Programs.jsx`, `ProgramsCarousel.jsx`): `COACHING PROGRAMS BUILT AROUND YOU`, 4 distinct offers (`1:1 Online Coaching` verified core service + `1:1 Personal Training`, `Custom Training Programme`, `Hybrid Coaching` proposed demo offers), real horizontal scroll-snap carousel (`01–02 / 04` → `03–04 / 04` desktop, `01 / 04` → `04 / 04` tablet/mobile), `40×40px` Prev/Next controls + 4 slide markers, WAI-ARIA `radiogroup` package selectors, live indicative AUD (`A$`) pricing, CTA handoff summary (`src/lib/selectedPackage.js`), and illustrative pricing disclosure | **Complete** | **Yes** |
 | 7 | **Coaching Differentiators** | — | 4 value cards (`Programs built for you`, `Support that sticks`, `Coaching that adjusts`, `No fluff. Just results`) | Not Started | No |
 | 8 | **Results & Transformations** | `#results` | Client quotes + interactive `Before`/`After` image comparison sliders | Not Started | No |
 | 9 | **Process** | `#process` | Present in nav/DOM on reference site (rendered empty during audit — see `DECISIONS_LOG.md` Q-04) | Pending Decision | No |
@@ -97,30 +97,39 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 - **Responsive & Anchor QA**:
   - Verified on `1440×900`, `768×900`, `390×844`, and `375×812`: `0px` seam gap below `#about`, `0` horizontal overflow, balanced equal-height 3-column desktop cards (`420.70px`), clean single-column stack on `<=809.98px`, and Header `/#testimonials` anchor scroll with generous clearance below the fixed floating pill (`44.33px` desktop / `25.86px–26.41px` tablet & mobile).
 
-## Phase 8 — Personalized Programs & Coaching Packages Section (`#programs`)
+## Phase 8 / 8.5 — Personalized Programs & Coaching Packages Section (`#programs`)
 - **Components & Modules**:
   - `src/components/sections/Programs.jsx` (Server Component): Uses `<Section id="programs" surface="dark" containerSize="default" className="border-t border-ink-on-dark/12 scroll-mt-4">` directly below `<Testimonials />` in `src/app/page.jsx`.
-  - `src/components/sections/ProgramsCarousel.jsx` (Client Component): Native horizontal scroll-snap carousel (`.programs-carousel-track`), `40×40px` `#212727` Prev/Next buttons with focus redirection when an end button disables, pill slide markers, WAI-ARIA `radiogroup` package selectors with arrow-key navigation, live `tabular-nums` AUD (`A$`) pricing readout, CTA selection summary bar, and polite screen-reader live region.
-  - `src/data/programs.js`: Centralized single source of truth for all coaching offers, package tiers, provisional AUD (`A$`) prices, effective unit prices, savings calculations, inclusions, disclosures, and `formatAud()` helper.
+  - `src/components/sections/ProgramsCarousel.jsx` (Client Component): True 4-card native horizontal scroll-snap carousel (`.programs-carousel-track`) showing 2 complete cards simultaneously on desktop (`>=1024px`, advancing 1 card at a time across `01–02 / 04` → `02–03 / 04` → `03–04 / 04` with zero empty trailing slide) and 1 primary card + peek of next card on tablet/mobile (`<=1023px`, `01 / 04` → `04 / 04`). Includes `40×40px` `#212727` Prev/Next buttons with focus redirection when an end button disables, 4 pill slide markers, WAI-ARIA `radiogroup` package selectors with arrow-key navigation, live `tabular-nums` indicative AUD (`A$`) pricing readout, CTA selection summary bar, and polite screen-reader live region.
+  - `src/data/programs.js`: Centralized single source of truth for all 4 coaching offers, `idealFor` customer positioning, package tiers, indicative AUD (`A$`) prices, effective unit prices, savings calculations, inclusions, disclosures, and `formatAud()` helper.
   - `src/lib/selectedPackage.js`: Reusable client-side handoff store (`sessionStorage` + `coach-rise:package-selected` custom event) prepared for the future `#contact` application form without inventing a route or fake submission.
-- **Services & Provisional AUD Pricing**:
+- **Four Distinct Coaching Packages & Provisional AUD Pricing**:
   - **01 — 1:1 Online Coaching** *(Verified core service; provisional demo pricing)*:
     - `1 Month`: `A$199` (`A$199/month`)
-    - `3 Months` *(Popular Choice, default)*: `A$549` (`A$183/month`, Save A$48 vs 1-month rate)
-    - `6 Months` *(Longer-Term)*: `A$999` (`A$166.50/month`, Save A$195 vs 1-month rate)
-    - `12 Months`: `A$1,799` (`A$149.92/month`, Save A$589 vs 1-month rate)
+    - `3 Months` *(Popular Choice, default)*: `A$549` (`A$183/month`, Save `A$48` vs 1-month rate)
+    - `6 Months` *(Longer-Term)*: `A$999` (`A$166.50/month`, Save `A$195` vs 1-month rate)
+    - `12 Months`: `A$1,799` (`A$149.92/month`, Save `A$589` vs 1-month rate)
   - **02 — 1:1 Personal Training** *(Proposed demo service awaiting Joel's confirmation of availability, location, and 60-minute session duration; provisional demo pricing)*:
     - `Single Session`: `A$90` (`A$90/session`)
-    - `4 Sessions` *(default)*: `A$340` (`A$85/session`, Save A$20 vs single sessions)
-    - `8 Sessions`: `A$640` (`A$80/session`, Save A$80 vs single sessions)
-    - `12 Sessions`: `A$900` (`A$75/session`, Save A$180 vs single sessions)
-  - **Hybrid Coaching**: Intentionally omitted rather than fabricating an unverified third offer.
-  - **Disclosure**: `"Illustrative pricing for demonstration. Final packages and rates are subject to coach confirmation."`
-- **Authentic Media (`mediaAssets.programs` in `src/config/media.js`)**:
-  - `1:1 Online Coaching`: `/images/video-posters/coach-chest-fly-poster.jpg` (`720×960`, `object-position: 50% 42%`, lazy-loaded).
-  - `1:1 Personal Training`: `/images/video-posters/coach-cable-bicep-curl-poster.jpg` (`720×960`, `object-position: 38% 22%`, lazy-loaded).
-- **Responsive & Interactive QA**:
-  - Verified on `1440×900` (2 cards side-by-side, `656.5px` each), `768×900` (Card 1 `605.6px` + Card 2 peeking), `390×844` (Card 1 `301.8px` + Card 2 peeking, Prev/Next scroll verified), and `375×812` (Card 1 `288.6px` + Card 2 peeking), with `0` horizontal overflow, Header `/#programs` scroll clearance (`45.19px` below floating pill on desktop), all 8 package tiers + `ArrowRight` keyboard navigation + `Choose This Package` / `Clear selection` verified, `0` console errors, and `0` failed network requests.
+    - `4 Sessions` *(default)*: `A$340` (`A$85/session`, Save `A$20` vs single sessions)
+    - `8 Sessions`: `A$640` (`A$80/session`, Save `A$80` vs single sessions)
+    - `12 Sessions`: `A$900` (`A$75/session`, Save `A$180` vs single sessions)
+  - **03 — Custom Training Programme** *(Proposed standalone demo programme — no ongoing nutrition coaching or continuous 1:1 messaging; provisional demo pricing)*:
+    - `4 Weeks`: `A$99` (`A$24.75/week`)
+    - `8 Weeks` *(default)*: `A$179` (`A$22.38/week`, Save `A$19` vs 4-week rate)
+    - `12 Weeks`: `A$249` (`A$20.75/week`, Save `A$48` vs 4-week rate)
+  - **04 — Hybrid Coaching** *(Proposed combined online + in-person demo service awaiting Joel's confirmation of session frequency, location, and availability; provisional demo pricing)*:
+    - `1 Month`: `A$399` (`A$399/month`)
+    - `3 Months` *(default)*: `A$1,099` (`A$366.33/month`, Save `A$98` vs 1-month rate)
+    - `6 Months`: `A$2,049` (`A$341.50/month`, Save `A$345` vs 1-month rate)
+  - **Disclosure**: `"Illustrative pricing for demonstration. Final packages, availability and rates are subject to coach confirmation."`
+- **Service-Matched Local Media (`mediaAssets.programs` in `src/config/media.js`, full credits in `docs/ASSET_INVENTORY.md`)**:
+  - `1:1 Online Coaching`: `/images/video-posters/coach-cable-bicep-curl-poster.jpg` (authentic Joel Vassos gym photo, zero competing wall branding).
+  - `1:1 Personal Training`: `/images/programs/personal-training.jpg` (Vitaly Gariev, Unsplash License — 1-on-1 barbell coaching scene).
+  - `Custom Training Programme`: `/images/programs/custom-training-programme.jpg` (Jason Grant, Unsplash License — dark slate-teal progressive dumbbell rack).
+  - `Hybrid Coaching`: `/images/programs/hybrid-coaching.jpg` (Marco Angelo, Unsplash License — workout timer tablet on gym floor with kettlebell & conditioning equipment).
+- **Responsive & Interactive QA (5 Viewports)**:
+  - Verified on `1440×900` (2 cards `657px` each; `Next` scrolls `01–02 / 04` → `02–03 / 04` → `03–04 / 04` with `Next` disabled at end; `Previous` returns cleanly), `1024×768` (2 cards `453px` each; `01–02 / 04` → `02–03 / 04`), `768×900` (Card 1 `591px` + peek; `01 / 04` → `02 / 04`), `390×844` (Card 1 `302px` + peek; `01 / 04` → `04 / 04` → `03 / 04`), and `375×812` (Card 1 `289px` + peek, clean `2×2` option grid), with `0` horizontal overflow, all 4 images HTTP `200`, keyboard `ArrowRight` + `Choose This Package` / `Clear selection` verified, `0` console errors, and `0` failed network requests (`46/46` OK).
 
 ## Updating This Folder
 As each section is implemented in Phases 4–5, add detailed component notes here (or in dedicated `docs/homepage/<section>.md` files when a section has complex interactive state like the comparison slider or contact form) and update the status table above only after browser verification.

@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.8.5] — 2026-12-13 — Phase 8.5: Programs Section Refinement (Real 4-Package Carousel & Relevant Visuals)
+### Changed & Added
+- **Four Distinct Personalized Coaching Packages (`src/data/programs.js`)**:
+  - Expanded `#programs` from 2 to 4 distinct coaching offers with clear `idealFor` customer positioning, tailored inclusions, and mathematically verified indicative AUD (`A$`) pricing:
+    1. **1:1 Online Coaching** *(Verified Core Service)*: `1/3/6/12 Months` (`A$199`, `A$549`, `A$999`, `A$1,799`).
+    2. **1:1 Personal Training** *(Proposed Demo — Subject to Location & Scheduling)*: `Single/4/8/12 Sessions` (`A$90`, `A$340`, `A$640`, `A$900`).
+    3. **Custom Training Programme** *(Proposed Standalone Demo — No Ongoing Nutrition/1:1 Support)*: `4/8/12 Weeks` (`A$99`, `A$179`, `A$249`; `A$24.75` / `A$22.38` / `A$20.75/week`).
+    4. **Hybrid Coaching** *(Proposed Combined Online + In-Person Demo)*: `1/3/6 Months` (`A$399`, `A$1,099`, `A$2,049`; `A$399` / `A$366.33` / `A$341.50/month`).
+- **True 4-Card Horizontal Carousel (`src/components/sections/ProgramsCarousel.jsx`)**:
+  - Refactored desktop (`>=1024px`) layout so all 4 cards live in one horizontal scroll-snap track displaying 2 complete cards at a time and advancing 1 card per click (`01–02 / 04` → `02–03 / 04` → `03–04 / 04`) with bounded endpoints preventing any empty trailing slide.
+  - Preserved 1 primary card + peek of the next card across tablet (`768px`) and mobile (`390px`, `375px`) (`01 / 04` → `04 / 04`) with native touch swipe, keyboard-accessible `radiogroup` selectors (`grid-cols-3` for 3-option cards, `grid-cols-2 sm:grid-cols-4` for 4-option cards), and client-side selection handoff (`src/lib/selectedPackage.js`).
+- **Service-Matched Local Imagery (`public/images/programs/`, `src/config/media.js`, `docs/ASSET_INVENTORY.md`)**:
+  - Assigned Joel's clean gym photo (`coach-cable-bicep-curl-poster.jpg`, zero competing wall branding) to `1:1 Online Coaching`, and downloaded 3 verified free Unsplash License photos locally (`personal-training.jpg` by Vitaly Gariev, `custom-training-programme.jpg` by Jason Grant, `hybrid-coaching.jpg` by Marco Angelo) with full source URL, author, and license attribution recorded in `src/config/media.js` and `docs/ASSET_INVENTORY.md`.
+- Updated `docs/ASSET_INVENTORY.md`, `docs/homepage/README.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DECISIONS_LOG.md`, `docs/DESIGN_SYSTEM.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified zero `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, `/` static prerendered, `10.4 kB` route size, `117 kB` First Load JS).
+- Live production-server browser QA (`http://localhost:3005/`) across all 5 viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`):
+  - Verified desktop (`1440×900` & `1024×768`) 2-card view visibly scrolls horizontally across `01–02 / 04` → `02–03 / 04` → `03–04 / 04` with exact boundary disable states and zero empty slides.
+  - Verified tablet (`768×900`) and mobile (`390×844`, `375×812`) 1-card + peek layout, `01 / 04` → `04 / 04` navigation, and `0` horizontal page overflow across all 5 viewports.
+  - Verified all 4 package images HTTP `200`, all pricing/unit/savings updates, `ArrowRight` keyboard radio navigation, `Choose This Package` → `Package Selected` summary bar + `Clear selection`, Header/Hero/Ticker/About/Testimonials regression, `0` console errors, and `0` failed network requests (`46/46` OK).
+
 ## [0.8.0] — 2026-12-13 — Phase 8: Personalized Programs & Coaching Packages Section (`#programs`)
 ### Added
 - **Centralized Coaching Packages Data & Selection Handoff (`src/data/programs.js`, `src/lib/selectedPackage.js`, `src/config/media.js`)**:

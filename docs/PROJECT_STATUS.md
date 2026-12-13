@@ -1,6 +1,6 @@
 # Project Status
 
-**Current Phase**: Phase 8 — Personalized Programs & Coaching Packages Section (`#programs`)  
+**Current Phase**: Phase 8.5 — Programs Section Refinement: Real 4-Package Carousel & Relevant Visuals (`#programs`)  
 **Phase Status**: Complete & Verified (awaiting user approval to proceed to next section)  
 **Architecture**: Single-Page Website (`/` — mandatory decision `D-14`)  
 **Active Workspace Path**: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`  
@@ -15,7 +15,7 @@
 - **Phase 5 — First Post-Hero Section (`#social-proof`)**: Complete & verified (`d85377a`).
 - **Phase 6 — Personalized Coach Bio / About (`#about`)**: Complete & verified (`675a85b`).
 - **Phase 7 — Personalized Testimonials / Client Feedback (`#testimonials`)**: Complete & verified (`19ab611`).
-- **Phase 8 — Personalized Programs & Coaching Packages (`#programs`)**: Complete & browser-verified. Inspected reference `#programs` section across `1440×900`, `768×900`, `390×844`, and `375×812`; centralized Joel Vassos's two single-page coaching offers (`1:1 Online Coaching` verified core service + `1:1 Personal Training` proposed demo service awaiting coach confirmation) with provisional AUD (`A$`) pricing and inclusions in `src/data/programs.js`, authentic Joel poster imagery in `src/config/media.js`, and reusable client-side handoff state (`src/lib/selectedPackage.js`) for the future `#contact` application form. Implemented `src/components/sections/Programs.jsx` and `ProgramsCarousel.jsx` with native scroll-snap horizontal carousel, reference-style Prev/Next controls, WAI-ARIA `radiogroup` package selectors, live AUD total + effective unit price updates, CTA selection summary, and understated provisional pricing disclosure. Verified `npm run build` (exit `0`, `/` `10.1 kB` / `116 kB` First Load JS), zero TypeScript files, live browser QA across all four viewports, Header `/#programs` anchor scroll clearance, Hero/Ticker/About/Testimonials/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+- **Phase 8 & 8.5 — Personalized Programs & Coaching Packages (`#programs`)**: Complete & browser-verified (`ab35f58` + refinement). Expanded `#programs` into a true 4-package horizontal scroll-snap carousel (`1:1 Online Coaching` verified core service + `1:1 Personal Training`, `Custom Training Programme`, and `Hybrid Coaching` proposed demo packages awaiting coach confirmation) with indicative AUD (`A$`) pricing in `src/data/programs.js`, service-matched local imagery in `public/images/programs/` and `src/config/media.js` (authentic Joel photo + 3 free Unsplash License images with attribution in `docs/ASSET_INVENTORY.md`), responsive 2-card desktop (`01–02 / 04` → `03–04 / 04`) and 1-card + peek tablet/mobile (`01 / 04` → `04 / 04`) transitions, and reusable handoff state (`src/lib/selectedPackage.js`). Verified `npm run build` (exit `0`, `/` `10.4 kB` / `117 kB` First Load JS), zero TypeScript files, live 5-viewport QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 - **External Integrations**: None connected.
 
 ## Completion Snapshot

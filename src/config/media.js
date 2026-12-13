@@ -133,22 +133,53 @@ export const mediaAssets = {
 
   programs: {
     'online-coaching': {
-      src: '/images/video-posters/coach-chest-fly-poster.jpg',
-      width: 720,
-      height: 960,
-      aspectRatio: '3/4',
-      objectPosition: '50% 42%',
-      sourceVideo: 'chestFly',
-      alt: 'Online fitness coach Joel Vassos performing seated machine chest flies during a structured training session',
-    },
-    '1-on-1-personal-training': {
       src: '/images/video-posters/coach-cable-bicep-curl-poster.jpg',
       width: 720,
       height: 960,
       aspectRatio: '3/4',
       objectPosition: '38% 22%',
+      sourceType: 'coach-original',
       sourceVideo: 'cableBicepCurl',
-      alt: 'Coach Joel Vassos demonstrating standing cable bicep curls with controlled technique in the gym',
+      alt: 'Online fitness coach Joel Vassos performing standing cable bicep curls in the gym',
+    },
+    '1-on-1-personal-training': {
+      src: '/images/programs/personal-training.jpg',
+      width: 1200,
+      height: 675,
+      aspectRatio: '16/9',
+      objectPosition: '50% 25%',
+      sourceType: 'unsplash',
+      author: 'Vitaly Gariev',
+      sourceUrl:
+        'https://unsplash.com/photos/woman-lifting-weights-with-trainer-watching-rD0poLlu57M',
+      license: 'Unsplash License (Free)',
+      alt: 'Personal trainer observing and coaching a client setting up a barbell lift in a modern gym',
+    },
+    'custom-training-programme': {
+      src: '/images/programs/custom-training-programme.jpg',
+      width: 1200,
+      height: 798,
+      aspectRatio: '3/2',
+      objectPosition: '50% 50%',
+      sourceType: 'unsplash',
+      author: 'Jason Grant',
+      sourceUrl:
+        'https://unsplash.com/photos/a-row-of-dumbs-in-a-gym-m4Jqyv5VwqY',
+      license: 'Unsplash License (Free)',
+      alt: 'Neatly aligned rack of progressive knurled steel dumbbells in a strength training gym',
+    },
+    'hybrid-coaching': {
+      src: '/images/programs/hybrid-coaching.jpg',
+      width: 1200,
+      height: 800,
+      aspectRatio: '3/2',
+      objectPosition: '50% 60%',
+      sourceType: 'unsplash',
+      author: 'Marco Angelo',
+      sourceUrl:
+        'https://unsplash.com/photos/tablet-displays-a-timer-with-workout-equipment-in-background-HgREhsw_bZU',
+      license: 'Unsplash License (Free)',
+      alt: 'Tablet displaying a structured workout timer on a gym floor beside a kettlebell and conditioning equipment',
     },
   },
 };

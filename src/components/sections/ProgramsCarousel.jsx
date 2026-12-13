@@ -57,18 +57,20 @@ function CheckTickIcon() {
 }
 
 /**
- * Interactive Programs & Coaching Packages Carousel (`#programs`).
+ * Interactive 4-Package Coaching Carousel (`#programs`).
  *
- * Implements:
- * - Native horizontal scroll-snap track (`overscroll-behavior-x: contain`)
- *   with touch swipe on mobile/tablet and clean 2-card editorial view on desktop.
- * - Working Previous/Next buttons (`40x40px`, `#212727`, `8px` radius matching
- *   reference controls) with focus redirection when an end button disables.
- * - Direct slide marker buttons with non-color-only active affordance.
- * - Keyboard-accessible WAI-ARIA `radiogroup` per service for package options
- *   with live AUD (`A$`) total + effective unit price updates.
- * - Reusable client-side handoff state (`src/lib/selectedPackage.js`) prepared
- *   for the future `#contact` application form without inventing a fake route.
+ * - Desktop (`>=1024px`, 2 complete cards visible at once): all 4 cards live in
+ *   one horizontal scroll-snap track; Next/Previous advance 1 card at a time
+ *   (`01–02 / 04` -> `02–03 / 04` -> `03–04 / 04`), preventing any empty slide.
+ * - Tablet (`768–1023px`) & Mobile (`<=767px`, 1 primary card + peek of next):
+ *   native touch swipe + scroll-snap + Previous/Next across all 4 cards
+ *   (`01 / 04` -> `04 / 04`).
+ * - Reference-faithful `40x40px` `#212727` arrow buttons with focus redirection
+ *   when a boundary control disables, plus direct marker buttons.
+ * - Semantic WAI-ARIA `radiogroup` per card for package durations/sessions with
+ *   live `tabular-nums` AUD (`A$`) total & unit price updates.
+ * - Client-side selection handoff (`src/lib/selectedPackage.js`) prepared for
+ *   the upcoming `#contact` application form.
  */
 export default function ProgramsCarousel({
   services = [],
@@ -84,12 +86,18 @@ export default function ProgramsCarousel({
   const settleTimerRef = useRef(null);
   const hasInteractedRef = useRef(false);
 
-  // Active slide index (0-based)
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  // Polite screen-reader status announcement (silent on initial mount)
+  const totalSlides = services.length;
+
+  // Responsive visible card count: 2 on desktop (>=1024px), 1 on tablet/mobile
+  const [visibleCount, setVisibleCount] = useState(1);
+  // First visible slide index (0 .. maxStartIndex)
+  const [startIndex, setStartIndex] = useState(0);
+  // Highlighted/focused package index (0 .. totalSlides - 1)
+  const [focusedSlideIndex, setFocusedSlideIndex] = useState(0);
+  // Polite screen-reader announcement (silent on initial mount)
   const [statusMessage, setStatusMessage] = useState('');
 
-  // Per-service selected package IDs (initialized from centralized defaults)
+  // Per-service selected package IDs (from centralized defaults)
   const [selectedPackagesByService, setSelectedPackagesByService] = useState(
     () => {
       const initial = {};
@@ -104,17 +112,39 @@ export default function ProgramsCarousel({
   // Confirmed package selection payload prepared for the future application form
   const [chosenSelection, setChosenSelection] = useState(null);
 
+  // Sync visibleCount with the `lg` (1024px) two-card breakpoint
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+
+    function updateVisibleCount(matches) {
+      const nextVisible = matches ? 2 : 1;
+      setVisibleCount(nextVisible);
+      setStartIndex((prev) =>
+        Math.min(prev, Math.max(0, totalSlides - nextVisible))
+      );
+    }
+
+    updateVisibleCount(mediaQuery.matches);
+
+    function handleChange(event) {
+      updateVisibleCount(event.matches);
+    }
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, [totalSlides]);
+
   // Hydrate previously saved selection from sessionStorage (if any)
   useEffect(() => {
     const saved = readSelectedPackage();
     if (!saved) return;
 
-    const matchingServiceIndex = services.findIndex(
+    const matchingService = services.find(
       (item) => item.id === saved.serviceId
     );
-    if (matchingServiceIndex === -1) return;
+    if (!matchingService) return;
 
-    const matchingService = services[matchingServiceIndex];
     const matchingPkg = matchingService.packages?.find(
       (pkg) => pkg.id === saved.packageId
     );
@@ -127,96 +157,103 @@ export default function ProgramsCarousel({
     setChosenSelection(saved);
   }, [services]);
 
-  const totalSlides = services.length;
-  const isAtStart = activeSlideIndex <= 0;
-  const isAtEnd = activeSlideIndex >= totalSlides - 1;
+  const maxStartIndex = Math.max(0, totalSlides - visibleCount);
+  const isAtStart = startIndex <= 0;
+  const isAtEnd = startIndex >= maxStartIndex;
 
-  const getNearestSlideIndex = useCallback(() => {
+  const getNearestStartIndex = useCallback(() => {
     const track = trackRef.current;
     if (!track || slideRefs.current.length === 0) return 0;
-
-    // If track does not overflow horizontally (e.g., 2 cards fit at >=1440px),
-    // keep current index driven by explicit clicks/arrows.
-    if (track.scrollWidth <= track.clientWidth + 4) {
-      return null;
-    }
 
     const trackRect = track.getBoundingClientRect();
     let bestIndex = 0;
     let bestDistance = Infinity;
 
-    slideRefs.current.forEach((node, index) => {
-      if (!node) return;
+    const upperBound = Math.max(0, totalSlides - visibleCount);
+    for (let i = 0; i <= upperBound; i += 1) {
+      const node = slideRefs.current[i];
+      if (!node) continue;
       const rect = node.getBoundingClientRect();
       const distance = Math.abs(rect.left - trackRect.left);
       if (distance < bestDistance) {
         bestDistance = distance;
-        bestIndex = index;
+        bestIndex = i;
       }
-    });
+    }
 
     return bestIndex;
-  }, []);
+  }, [totalSlides, visibleCount]);
 
-  const announceSlide = useCallback(
-    (index) => {
-      const target = services[index];
-      if (!target) return;
-      setStatusMessage(
-        `Showing coaching service ${index + 1} of ${totalSlides}: ${target.title}.`
-      );
+  const announceRange = useCallback(
+    (nextStart, highlightIndex) => {
+      if (visibleCount > 1) {
+        const end = Math.min(totalSlides, nextStart + visibleCount);
+        const firstTitle = services[nextStart]?.title || '';
+        const lastTitle = services[end - 1]?.title || '';
+        setStatusMessage(
+          `Showing packages ${nextStart + 1} to ${end} of ${totalSlides}: ${firstTitle} and ${lastTitle}.`
+        );
+      } else {
+        const target = services[highlightIndex ?? nextStart];
+        if (!target) return;
+        setStatusMessage(
+          `Showing package ${nextStart + 1} of ${totalSlides}: ${target.title}.`
+        );
+      }
     },
-    [services, totalSlides]
+    [services, totalSlides, visibleCount]
   );
 
-  const navigateToSlide = useCallback(
-    (targetIndex, { redirectFocusFrom } = {}) => {
-      const clamped = Math.max(0, Math.min(totalSlides - 1, targetIndex));
+  const scrollToStartIndex = useCallback(
+    (targetStart, { highlightIndex, redirectFocusFrom } = {}) => {
+      const clampedStart = Math.max(0, Math.min(maxStartIndex, targetStart));
+      const nextHighlight =
+        typeof highlightIndex === 'number' ? highlightIndex : clampedStart;
+
       hasInteractedRef.current = true;
-      setActiveSlideIndex(clamped);
-      announceSlide(clamped);
+      setStartIndex(clampedStart);
+      setFocusedSlideIndex(nextHighlight);
+      announceRange(clampedStart, nextHighlight);
 
       const track = trackRef.current;
-      const targetNode = slideRefs.current[clamped];
+      const targetNode = slideRefs.current[clampedStart];
 
-      if (track && targetNode && track.scrollWidth > track.clientWidth + 4) {
-        const trackRect = track.getBoundingClientRect();
-        const nodeRect = targetNode.getBoundingClientRect();
-        const deltaX = nodeRect.left - trackRect.left;
+      if (track && targetNode) {
+        const targetLeft = targetNode.offsetLeft - track.offsetLeft;
         const prefersReducedMotion =
           typeof window !== 'undefined' &&
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        track.scrollBy({
-          left: deltaX,
+        track.scrollTo({
+          left: Math.max(0, targetLeft),
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       }
 
       // Redirect focus when a Previous/Next button becomes disabled while focused
-      if (redirectFocusFrom === 'previous' && clamped === 0) {
+      if (redirectFocusFrom === 'previous' && clampedStart === 0) {
         nextBtnRef.current?.focus();
       } else if (
         redirectFocusFrom === 'next' &&
-        clamped === totalSlides - 1
+        clampedStart === maxStartIndex
       ) {
         prevBtnRef.current?.focus();
       }
     },
-    [announceSlide, totalSlides]
+    [announceRange, maxStartIndex]
   );
 
-  // Sync active slide when user swipes or scrolls the track directly
+  // Sync active index when user swipes or scrolls the track natively
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
     function handleSettled() {
-      const nearest = getNearestSlideIndex();
-      if (nearest === null) return;
-      setActiveSlideIndex((prev) => {
+      const nearest = getNearestStartIndex();
+      setStartIndex((prev) => {
         if (prev !== nearest && hasInteractedRef.current) {
-          announceSlide(nearest);
+          setFocusedSlideIndex(nearest);
+          announceRange(nearest, nearest);
         }
         return nearest;
       });
@@ -228,10 +265,8 @@ export default function ProgramsCarousel({
 
       rafRef.current = window.requestAnimationFrame(() => {
         rafRef.current = null;
-        const nearest = getNearestSlideIndex();
-        if (nearest !== null) {
-          setActiveSlideIndex(nearest);
-        }
+        const nearest = getNearestStartIndex();
+        setStartIndex(nearest);
       });
 
       if (!('onscrollend' in window)) {
@@ -256,10 +291,10 @@ export default function ProgramsCarousel({
       }
       window.clearTimeout(settleTimerRef.current);
     };
-  }, [announceSlide, getNearestSlideIndex]);
+  }, [announceRange, getNearestStartIndex]);
 
   function handleSelectPackageOption(serviceIndex, service, pkg) {
-    setActiveSlideIndex(serviceIndex);
+    setFocusedSlideIndex(serviceIndex);
     setSelectedPackagesByService((prev) => ({
       ...prev,
       [service.id]: pkg.id,
@@ -268,7 +303,6 @@ export default function ProgramsCarousel({
       `${service.title}: ${pkg.label} selected — ${formatAud(pkg.totalPrice)} (${formatAud(pkg.effectivePrice)}${pkg.unitLabel}).`
     );
 
-    // If this service is already the visitor's chosen application package, keep handoff payload in sync
     if (chosenSelection && chosenSelection.serviceId === service.id) {
       const updatedPayload = getPackageSelectionPayload(service, pkg);
       setChosenSelection(updatedPayload);
@@ -304,7 +338,7 @@ export default function ProgramsCarousel({
   }
 
   function handleChoosePackage(serviceIndex, service, pkg) {
-    setActiveSlideIndex(serviceIndex);
+    setFocusedSlideIndex(serviceIndex);
     const payload = getPackageSelectionPayload(service, pkg);
     if (!payload) return;
 
@@ -314,7 +348,6 @@ export default function ProgramsCarousel({
       `Saved ${payload.serviceTitle} — ${payload.packageLabel} (${payload.formattedTotalPrice}) for your coaching application.`
     );
 
-    // Connect smoothly to the future `#contact` section only when it exists in the DOM
     if (typeof document !== 'undefined') {
       const contactSection = document.getElementById('contact');
       if (contactSection) {
@@ -339,6 +372,12 @@ export default function ProgramsCarousel({
     return null;
   }
 
+  const visibleEndNumber = Math.min(totalSlides, startIndex + visibleCount);
+  const counterLabel =
+    visibleCount > 1
+      ? `${String(startIndex + 1).padStart(2, '0')}–${String(visibleEndNumber).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`
+      : `${String(startIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+
   return (
     <div
       role="region"
@@ -346,37 +385,51 @@ export default function ProgramsCarousel({
       aria-label={content.carouselAriaLabel || 'Coaching services and packages'}
       className="mt-8 tablet:mt-10 desktop:mt-12"
     >
-      {/* Carousel Controls Bar — Top-left on mobile/tablet, top-right on desktop */}
+      {/* Carousel Controls Bar */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 tablet:mb-8">
-        {/* Direct Slide Markers & Active Counter */}
+        {/* Active Position Indicator & Direct Slide Markers */}
         <div className="flex items-center gap-4">
-          <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-on-dark/75 tabular-nums">
-            {String(activeSlideIndex + 1).padStart(2, '0')} /{' '}
-            {String(totalSlides).padStart(2, '0')}
+          <span
+            data-testid="carousel-counter"
+            className="font-mono text-[12px] uppercase tracking-[0.06em] text-ink-on-dark/80 tabular-nums"
+          >
+            {counterLabel}
           </span>
 
           <nav
-            aria-label="Choose a coaching service"
-            className="flex items-center gap-1.5"
+            aria-label="Choose a coaching package"
+            className="flex items-center gap-1"
           >
             {services.map((service, index) => {
-              const isCurrent = index === activeSlideIndex;
+              const isVisibleInWindow =
+                index >= startIndex && index < startIndex + visibleCount;
+              const isPrimaryActive =
+                visibleCount > 1
+                  ? index === focusedSlideIndex && isVisibleInWindow
+                  : index === startIndex;
+
               return (
                 <button
                   key={service.id}
                   type="button"
-                  onClick={() => navigateToSlide(index)}
-                  aria-current={isCurrent ? 'true' : undefined}
+                  onClick={() =>
+                    scrollToStartIndex(Math.min(index, maxStartIndex), {
+                      highlightIndex: index,
+                    })
+                  }
+                  aria-current={isPrimaryActive ? 'true' : undefined}
                   aria-label={`View ${service.title} (${index + 1} of ${totalSlides})`}
-                  className="group inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center justify-center rounded-[6px] px-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                  className="group inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center justify-center rounded-[6px] px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                 >
                   <span
                     aria-hidden="true"
                     className={[
                       'block h-1.5 rounded-[var(--radius-pill-bar)] transition-all duration-200 motion-reduce:transition-none',
-                      isCurrent
+                      isPrimaryActive
                         ? 'w-7 bg-background'
-                        : 'w-2.5 bg-ink-on-dark/35 group-hover:bg-ink-on-dark/65',
+                        : isVisibleInWindow
+                          ? 'w-4 bg-ink-on-dark/65'
+                          : 'w-2.5 bg-ink-on-dark/30 group-hover:bg-ink-on-dark/55',
                     ].join(' ')}
                   />
                 </button>
@@ -392,11 +445,11 @@ export default function ProgramsCarousel({
             type="button"
             disabled={isAtStart}
             onClick={() =>
-              navigateToSlide(activeSlideIndex - 1, {
+              scrollToStartIndex(startIndex - 1, {
                 redirectFocusFrom: 'previous',
               })
             }
-            aria-label="Previous coaching service"
+            aria-label="Previous coaching package"
             className={[
               'inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-button)] bg-ink text-ink-on-dark',
               'transition-colors duration-200 motion-reduce:transition-none touch-manipulation',
@@ -414,11 +467,11 @@ export default function ProgramsCarousel({
             type="button"
             disabled={isAtEnd}
             onClick={() =>
-              navigateToSlide(activeSlideIndex + 1, {
+              scrollToStartIndex(startIndex + 1, {
                 redirectFocusFrom: 'next',
               })
             }
-            aria-label="Next coaching service"
+            aria-label="Next coaching package"
             className={[
               'inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-button)] bg-ink text-ink-on-dark',
               'transition-colors duration-200 motion-reduce:transition-none touch-manipulation',
@@ -433,15 +486,15 @@ export default function ProgramsCarousel({
         </div>
       </div>
 
-      {/* Horizontal Scroll-Snap Carousel Track */}
+      {/* Horizontal Scroll-Snap Carousel Track (4 Cards) */}
       <div
         ref={trackRef}
         role="group"
-        aria-label="Coaching services"
+        aria-label="Coaching packages"
         className="programs-carousel-track flex gap-4 sm:gap-6 xl:gap-8"
       >
         {services.map((service, serviceIndex) => {
-          const isSlideActive = serviceIndex === activeSlideIndex;
+          const isSlideHighlighted = serviceIndex === focusedSlideIndex;
           const media = mediaByKey[service.mediaKey] || null;
           const selectedPkgId =
             selectedPackagesByService[service.id] || service.defaultPackageId;
@@ -453,6 +506,11 @@ export default function ProgramsCarousel({
             chosenSelection?.serviceId === service.id &&
             chosenSelection?.packageId === activePkg.id;
 
+          const optionGridClass =
+            service.packages.length === 3
+              ? 'mt-2.5 grid grid-cols-3 gap-2'
+              : 'mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4';
+
           return (
             <article
               key={service.id}
@@ -462,18 +520,18 @@ export default function ProgramsCarousel({
               role="group"
               aria-roledescription="slide"
               aria-label={`${serviceIndex + 1} of ${totalSlides}: ${service.title}`}
-              onClick={() => setActiveSlideIndex(serviceIndex)}
+              onClick={() => setFocusedSlideIndex(serviceIndex)}
               className={[
                 'flex shrink-0 snap-start flex-col justify-between rounded-[var(--radius-card)] border p-5 tablet:p-7 desktop:p-8',
-                'basis-[88%] sm:basis-[84%] tablet:basis-[76%] xl:basis-[calc(50%-16px)]',
+                'basis-[88%] sm:basis-[82%] lg:basis-[calc(50%-12px)] xl:basis-[calc(50%-16px)]',
                 'transition-colors duration-200 motion-reduce:transition-none',
-                isSlideActive
+                isSlideHighlighted
                   ? 'border-ink-on-dark/28 bg-ink/55'
-                  : 'border-ink-on-dark/12 bg-ink/38 hover:border-ink-on-dark/22',
+                  : 'border-ink-on-dark/14 bg-ink/42 hover:border-ink-on-dark/24',
               ].join(' ')}
             >
               <div>
-                {/* Authentic Coach Media Frame */}
+                {/* 1. Relevant Package Image (Consistent 16:10 / 4:3 Ratio) */}
                 {media ? (
                   <div className="relative overflow-hidden rounded-[12px] bg-ink-deep aspect-[4/3] tablet:aspect-[16/10]">
                     <img
@@ -483,13 +541,14 @@ export default function ProgramsCarousel({
                       height={media.height}
                       loading="lazy"
                       decoding="async"
-                      style={{ objectPosition: media.objectPosition || '50% 30%' }}
+                      style={{ objectPosition: media.objectPosition || '50% 35%' }}
                       className="h-full w-full object-cover"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-deep/80 via-ink-deep/30 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-deep/85 via-ink-deep/30 to-transparent"
                     />
+                    {/* 2. Package Category / Status Label */}
                     <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 rounded-[6px] bg-ink/85 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.04em] text-ink-on-dark backdrop-blur-[2px]">
                         <span
@@ -510,17 +569,22 @@ export default function ProgramsCarousel({
                   </div>
                 ) : null}
 
-                {/* Service Title & Positioning */}
+                {/* 3. Package Name & 4. Compelling Description + Intended Customer */}
                 <div className="mt-6">
                   <h3 className="font-display text-[26px] tablet:text-[30px] desktop:text-[32px] font-bold uppercase leading-[1.15] tracking-[-0.02em] text-ink-on-dark">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 font-sans text-[14px] desktop:text-[16px] font-normal leading-[1.5] tracking-[-0.015em] text-ink-on-dark/82 text-pretty">
+                  <p className="mt-2.5 font-sans text-[14px] desktop:text-[16px] font-normal leading-[1.5] tracking-[-0.015em] text-ink-on-dark/85 text-pretty">
                     {service.shortSummary}
                   </p>
+                  {service.idealFor ? (
+                    <p className="mt-2 font-sans text-[13px] leading-[1.45] tracking-[-0.01em] text-ink-on-dark/65 text-pretty">
+                      {service.idealFor}
+                    </p>
+                  ) : null}
                 </div>
 
-                {/* Interactive Package Option Selector (WAI-ARIA Radiogroup) */}
+                {/* 5. Selectable Commitment / Session / Duration Options */}
                 <div className="mt-6">
                   <div className="flex items-center justify-between gap-2">
                     <span
@@ -539,7 +603,7 @@ export default function ProgramsCarousel({
                   <div
                     role="radiogroup"
                     aria-labelledby={`${carouselId}-${service.id}-selector-label`}
-                    className="mt-2.5 grid grid-cols-2 gap-2 tablet:grid-cols-4"
+                    className={optionGridClass}
                   >
                     {service.packages.map((pkg, pkgIndex) => {
                       const isSelected = pkg.id === activePkg.id;
@@ -568,7 +632,7 @@ export default function ProgramsCarousel({
                             )
                           }
                           className={[
-                            'relative flex min-h-[48px] cursor-pointer flex-col items-start justify-center rounded-[8px] border px-3 py-2 text-left',
+                            'relative flex min-h-[48px] cursor-pointer flex-col items-start justify-center rounded-[8px] border px-2.5 py-2 text-left',
                             'transition-colors duration-150 motion-reduce:transition-none touch-manipulation',
                             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft',
                             isSelected
@@ -606,15 +670,15 @@ export default function ProgramsCarousel({
                   </div>
                 </div>
 
-                {/* Dynamic Price Readout */}
+                {/* 6. Prominent Selected Price & 7. Price Context */}
                 <div className="mt-5 rounded-[12px] border border-ink-on-dark/12 bg-ink-deep/45 px-4 py-4 tablet:px-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <div className="flex items-baseline gap-2.5">
                       <span className="font-display text-[38px] desktop:text-[44px] font-bold leading-none tracking-[-0.03em] text-ink-on-dark tabular-nums">
                         {formatAud(activePkg.totalPrice)}
                       </span>
-                      <span className="font-mono text-[12px] uppercase tracking-[0.04em] text-ink-on-dark/65">
-                        AUD total
+                      <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-ink-on-dark/65">
+                        AUD indicative
                       </span>
                     </div>
 
@@ -636,7 +700,7 @@ export default function ProgramsCarousel({
                   </div>
                 </div>
 
-                {/* Package Inclusions */}
+                {/* 8. Included Features */}
                 <div className="mt-6">
                   <p className="font-mono text-[11px] uppercase tracking-[0.05em] text-ink-on-dark/70">
                     {service.includedHeading}
@@ -655,7 +719,7 @@ export default function ProgramsCarousel({
                 </div>
               </div>
 
-              {/* Card Footer: Availability Note + Primary CTA */}
+              {/* 9. Availability/Scope Note & 10. Primary CTA */}
               <div className="mt-7 border-t border-ink-on-dark/12 pt-5">
                 {service.availabilityNote ? (
                   <p className="mb-4 font-mono text-[11px] leading-[1.5] text-ink-on-dark/70">

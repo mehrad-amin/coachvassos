@@ -35,7 +35,10 @@ coach-rise-trainer/
 │   ├── images/
 │   │   ├── coach/
 │   │   ├── general/
-│   │   ├── programs/
+│   │   ├── programs/                  # Local service-matched package imagery (Unsplash License, downloaded locally)
+│   │   │   ├── custom-training-programme.jpg
+│   │   │   ├── hybrid-coaching.jpg
+│   │   │   └── personal-training.jpg
 │   │   ├── results/
 │   │   └── video-posters/             # Phase 2.5 poster frames for web videos
 │   └── videos/                        # Phase 2.5 web-optimized muted H.264 MP4s
