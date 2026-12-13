@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.8.0] — 2026-12-13 — Phase 8: Personalized Programs & Coaching Packages Section (`#programs`)
+### Added
+- **Centralized Coaching Packages Data & Selection Handoff (`src/data/programs.js`, `src/lib/selectedPackage.js`, `src/config/media.js`)**:
+  - Inspected `https://trainer-sgs.framer.website/` `#programs` section across `1440×900`, `768×900`, `390×844`, and `375×812`.
+  - Replaced the Phase 1 multi-route stub in `src/data/programs.js` with a centralized single-page coaching data module for Joel Vassos featuring two substantial offers: **1:1 Online Coaching** (verified core service; provisional AUD demo tiers `1/3/6/12 Months`: `A$199`, `A$549`, `A$999`, `A$1,799`) and **1:1 Personal Training** (proposed demo service awaiting coach confirmation of location, scheduling, and 60-minute session duration; provisional AUD demo packs `Single/4/8/12 Sessions`: `A$90`, `A$340`, `A$640`, `A$900`), plus `formatAud()` and `getPackageSelectionPayload()`.
+  - Mapped authentic Phase 2.5 Joel Vassos posters in `mediaAssets.programs` (`coach-chest-fly-poster.jpg` and `coach-cable-bicep-curl-poster.jpg`) with zero stock photos or autoplaying card videos.
+  - Added `src/lib/selectedPackage.js` (`sessionStorage` + `coach-rise:package-selected` event) to hand off the chosen service/package cleanly to the upcoming `#contact` application form without inventing a route or fake submission.
+- **Interactive Programs Section (`src/components/sections/Programs.jsx`, `src/components/sections/ProgramsCarousel.jsx`, `src/app/globals.css`, `src/app/page.jsx`)**:
+  - Built Server Component `Programs.jsx` (`#programs`) on `surface="dark"` (`#364e4f`) with a subtle `border-t border-ink-on-dark/12` divider directly below `<Testimonials />`.
+  - Built Client Component `ProgramsCarousel.jsx` with native horizontal scroll-snap (`.programs-carousel-track`, `overscroll-behavior-x: contain`, `scroll-behavior: smooth` gated under `prefers-reduced-motion: no-preference`), reference-style `40×40px` `#212727` Prev/Next controls with focus redirection on disable, pill slide markers, WAI-ARIA `radiogroup` package selectors (click + arrow keys), live `tabular-nums` AUD total + effective unit price updates, `Choose This Package` → `Package Selected` summary bar with `Clear selection`, and understated illustrative pricing disclosure.
+- Updated `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DECISIONS_LOG.md`, `docs/homepage/README.md`, `docs/PROJECT_OVERVIEW.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified zero `.ts`/`.tsx` files in `src/`.
+- Production build (`npm run build`) exited with code `0` (`/` static prerendered, `10.1 kB` route size, `116 kB` First Load JS) and confirmed `.programs-carousel-track` reduced-motion CSS gating in the compiled bundle.
+- Live production-server browser QA (`http://localhost:3005/`) across `1440×900`, `768×900`, `390×844`, and `375×812`:
+  - Verified Header `Programs` link updates URL to `/#programs`, closes dropdown, and scrolls cleanly below `#testimonials` with `45.19px` clearance below the fixed floating Header pill on desktop.
+  - Verified 2-card side-by-side desktop layout (`656.5px` each) and 1-card + peeking second card layout across `768×900`, `390×844`, and `375×812`, with `0` horizontal page overflow and both Joel poster images rendered cleanly.
+  - Verified all 8 package options and exact `A$` totals/effective unit prices, `ArrowRight` keyboard radio navigation, `Choose This Package` → `Package Selected` summary bar + `Clear selection`, and Prev/Next carousel navigation (`01 / 02` ↔ `02 / 02`, including live horizontal scroll on `390×844`).
+  - Verified Hero/HighlightsTicker/About/Testimonials/Header regression, `0` console errors, and `0` failed network requests (`21/21` OK).
+
 ## [0.7.0] — 2026-12-13 — Phase 7: Personalized Testimonials / Client Feedback Section (`#testimonials`)
 ### Added
 - **Personalized Client Testimonials / Feedback Section (`src/components/sections/Testimonials.jsx`)**:

@@ -55,13 +55,21 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Added `Testimonials` (`/#testimonials`) to `siteConfig.navigation.primary` right after `About`.
 - Verified `npm run build` (exit `0`), zero `.ts`/`.tsx` files, live multi-viewport QA across `1440×900`, `768×900`, `390×844`, and `375×812`, Header anchor scroll clearance, Hero/Ticker/About/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 
+## Phase 8 — Personalized Programs & Coaching Packages Section (`#programs`) (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/` `#programs` section across `1440×900`, `768×900`, `390×844`, and `375×812`.
+- Centralized Joel Vassos's two single-page coaching offers in `src/data/programs.js` (`1:1 Online Coaching` verified core service + `1:1 Personal Training` proposed demo service awaiting coach confirmation, omitting an unverified Hybrid offer to avoid artificial overlap), with exact provisional AUD (`A$`) pricing, effective unit prices, savings calculations, inclusions, and disclosure text.
+- Mapped authentic Joel Vassos Phase 2.5 video posters in `src/config/media.js` (`coach-chest-fly-poster.jpg` for Online Coaching, `coach-cable-bicep-curl-poster.jpg` for Personal Training) — zero stock photos, zero reference imagery, zero autoplaying card videos.
+- Created reusable client-side handoff utility `src/lib/selectedPackage.js` (`sessionStorage` + custom event) prepared for the future `#contact` application form without inventing a route or fake submission.
+- Implemented `src/components/sections/Programs.jsx` and `src/components/sections/ProgramsCarousel.jsx` (native horizontal scroll-snap carousel, `40×40px` reference-style Prev/Next buttons, slide markers, WAI-ARIA `radiogroup` package selectors, live AUD total + effective unit price readout, CTA selection summary bar) mounted directly below `<Testimonials />` in `src/app/page.jsx`.
+- Verified `npm run build` (exit `0`), zero `.ts`/`.tsx` files, reduced-motion CSS gating in production bundle, live browser QA across `1440×900`, `768×900`, `390×844`, and `375×812`, Header `/#programs` anchor scroll clearance, Hero/Ticker/About/Testimonials/Header regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+
 ## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
 All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
-1. **Next Logical Section — Phase 8: Coaching Offer / Programs (`#programs`) & Coaching Differentiators** *(awaiting explicit user approval before starting)*
-2. **Results & Transformations (`#results` — including supplied before/after comparison images)**
+1. **Next Logical Section — Phase 9: Results & Transformations (`#results` — including supplied before/after comparison images)** *(awaiting explicit user approval before starting)*
+2. **Coaching Differentiators (optional value section)**
 3. **Coaching Process (`#process` — coherent 4-step coaching process)**
 4. **FAQs (`#faq`)**
-5. **Contact / Application Flow (`#contact` or dedicated application page — pending architecture decision Q-05)**
+5. **Contact / Application Flow (`#contact` wired to `src/lib/selectedPackage.js` — pending architecture decision Q-05)**
 6. **Footer & Header Single-Page Navigation Reconciliation**
 7. **Lead Generation & Booking Integration** *(only after credentials and destinations are verified)*
 8. **Full Single-Page Website QA** *(desktop `1440×900`, tablet `768×900`, mobile `390×844` & `375×812`, accessibility, performance, console, and production build)*

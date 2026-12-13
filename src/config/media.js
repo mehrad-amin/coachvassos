@@ -132,11 +132,23 @@ export const mediaAssets = {
   },
 
   programs: {
-    '1-on-1-personal-training': null,
-    'online-coaching': null,
-    '12-week-strength-build': null,
-    'body-recomposition-program': null,
-    'athletic-conditioning': null,
-    'transformation-program': null,
+    'online-coaching': {
+      src: '/images/video-posters/coach-chest-fly-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      objectPosition: '50% 42%',
+      sourceVideo: 'chestFly',
+      alt: 'Online fitness coach Joel Vassos performing seated machine chest flies during a structured training session',
+    },
+    '1-on-1-personal-training': {
+      src: '/images/video-posters/coach-cable-bicep-curl-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      objectPosition: '38% 22%',
+      sourceVideo: 'cableBicepCurl',
+      alt: 'Coach Joel Vassos demonstrating standing cable bicep curls with controlled technique in the gym',
+    },
   },
 };

@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 7 — Personalized Testimonials / Client Feedback)
+## Current Repository Structure (Through Phase 8 — Personalized Programs & Coaching Packages)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -44,18 +44,20 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs />)
     ├── components/
     │   ├── insights/                  # Optional template folder (no separate route in single-page site)
     │   ├── layout/
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
-    │   ├── sections/                  # Single-page homepage sections (Phase 4–7+)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4–8+)
     │   │   ├── About.jsx              # Phase 6 personalized Joel Vassos Coach Bio / About (`#about`)
     │   │   ├── CoachSignature.jsx     # Phase 6 animated monoline `Joel Vassos` SVG signature (Client Component)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
     │   │   ├── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
     │   │   ├── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
+    │   │   ├── Programs.jsx           # Phase 8 personalized Coaching Packages section (`#programs`, Server Component)
+    │   │   ├── ProgramsCarousel.jsx   # Phase 8 interactive scroll-snap carousel & AUD package selector (Client Component)
     │   │   └── Testimonials.jsx       # Phase 7 personalized anonymous Client Feedback section (`#testimonials`)
     │   └── ui/                        # Phase 2 shared UI primitives
     │       ├── Button.jsx
@@ -66,14 +68,15 @@ coach-rise-trainer/
     ├── config/
     │   ├── forms.js                   # Approved inquiry & newsletter form schemas
     │   ├── media.js                   # Centralized media asset registry
-    │   └── site.js                    # Joel Vassos identity, Hero & Ticker copy, Coach Rise attribution, nav
+    │   └── site.js                    # Joel Vassos identity, Hero, Ticker, About & Testimonials copy, nav
     ├── data/
     │   ├── faqs.js                    # FAQ items
     │   ├── process.js                 # 4-step coaching process items
-    │   ├── programs.js                # Program definitions
+    │   ├── programs.js                # Centralized coaching services, package tiers, provisional AUD prices & inclusions
     │   └── testimonials.js            # Rating, featured testimonial, transformation comparisons
     └── lib/
-        └── mdx.js                     # Local MDX reader (template capability; unused on single-page site)
+        ├── mdx.js                     # Local MDX reader (template capability; unused on single-page site)
+        └── selectedPackage.js         # Client-side package selection handoff store for future `#contact` form
 ```
 
 ## Single-Page Website Architecture & Navigation Map
@@ -84,12 +87,13 @@ coach-rise-trainer/
 2. `<HighlightsTicker />` (`#social-proof`) — Full-bleed white (`#ffffff`, `84px`) scrolling coaching highlights strip — **Complete & Verified (Phase 5)**
 3. `<About />` (`#about`) — Warm stone (`#eff0e9`) personalized Joel Vassos coach bio with authentic portrait & animated `Joel Vassos` signature — **Complete & Verified (Phase 6)**
 4. `<Testimonials />` (`#testimonials`) — Deep slate-teal (`#364e4f`) personalized client feedback section with warm-stone featured quote + 3 anonymous supporting cards — **Complete & Verified (Phase 7)**
-5. *(Remaining single-page sections — Programs, Coaching Differentiators, Results, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
+5. `<Programs />` (`#programs`) — Deep slate-teal (`#364e4f`, separated by subtle `border-t border-ink-on-dark/12`) interactive coaching services carousel & provisional AUD (`A$`) package selector with reusable handoff state (`src/lib/selectedPackage.js`) — **Complete & Verified (Phase 8)**
+6. *(Remaining single-page sections — Results, Coaching Differentiators, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
-Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `About` (`/#about`) and `Testimonials` (`/#testimonials`) live:
+Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `Programs` (`/#programs`), `About` (`/#about`), and `Testimonials` (`/#testimonials`) live:
 1. `Home` → `/`
-2. `Programs` → `/#programs`
+2. `Programs` → `/#programs` *(Live target verified in Phase 8)*
 3. `Results` → `/#results`
 4. `Process` → `/#process`
 5. `About` → `/#about` *(Live target verified in Phase 6)*
