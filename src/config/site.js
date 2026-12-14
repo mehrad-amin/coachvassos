@@ -163,6 +163,44 @@ export const siteConfig = {
     ],
   },
 
+  // Coaching Benefits / Why Work With Joel Section (#benefits)
+  // PROVISIONAL PORTFOLIO-DEMO COPY: Focuses on practical 1:1 coaching value without
+  // fabricating unverified service deliverables, check-in frequencies, or guarantees.
+  benefits: {
+    eyebrow: 'Why Work With Joel',
+    heading: 'Training With Direction Beats Guessing Alone',
+    items: [
+      {
+        id: 'tailored-to-your-goals',
+        title: 'Tailored To Your Goals',
+        description:
+          'Your training and nutrition are built around your body, schedule, and starting point — not a recycled template made for someone else.',
+        tone: 'dark',
+      },
+      {
+        id: 'clear-weekly-direction',
+        title: 'Clear Weekly Direction',
+        description:
+          'Walk into every session knowing what to train and why it matters, without second-guessing your split, exercises, or priorities.',
+        tone: 'warm',
+      },
+      {
+        id: 'real-accountability',
+        title: 'Real Accountability',
+        description:
+          'When work gets busy or motivation drops, having a coach in your corner helps you stay consistent instead of starting over.',
+        tone: 'warm',
+      },
+      {
+        id: 'coaching-that-evolves-with-you',
+        title: 'Coaching That Evolves With You',
+        description:
+          'As your strength improves and your routine shifts, your plan adapts with practical adjustments so you keep progressing long term.',
+        tone: 'dark',
+      },
+    ],
+  },
+
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',

@@ -2,7 +2,7 @@
 
 Tracks all real fitness-coach media assets, preserved untouched source masters, web-optimized production copies, poster frames, editing timecodes, placement evaluations, and remaining asset needs.
 
-**Last Updated**: 2026-12-11 (Phase 2.5 — Coach Media Preparation)
+**Last Updated**: 2026-12-14 (Phase 8 — Coaching Benefits Video Preparation)
 
 ---
 
@@ -32,6 +32,23 @@ All five expected files were located in `assets/source/videos/` (noting `Front r
 - **Desktop Hero Candidate**: `public/videos/coach-front-raises-hero.mp4` (`1280×738`, ~1.73:1 landscape, `2.06 MB`). It is the only genuine horizontal widescreen clip, has zero bystanders in the `00:00:08–00:00:24` cut, strong centered subject visibility, and clean overhead architectural lines. Final Hero placement will still be confirmed against the reference Hero layout during Phase 4.
 - **Mobile Hero Candidate** (if mobile Hero uses a portrait video): `public/videos/coach-triceps-pushdown.mp4` (`720×960`, 3:4 portrait, `1.25 MB`) — crisp full-body profile, zero bystanders, and clean gym backdrop.
 - **Performance Rule**: Do **not** embed all five videos as autoplaying elements simultaneously. Use at most one decorative Hero video (with `muted`, `playsInline`, `poster`, and `prefers-reduced-motion` fallback) and use posters or selective lazy-loaded clips for secondary sections.
+
+---
+
+## 1B. Phase 8 — Coaching Benefits Video (`assets/source/videos/IMG_0690.mp4`)
+
+Prepared exclusively for the central vertical visual in the Coaching Benefits section (`#benefits` / `#process` reference equivalent). Original source master preserved untouched with its original audio.
+
+| Field | Details |
+| :--- | :--- |
+| **Source Master (Untouched)** | `assets/source/videos/IMG_0690.mp4` |
+| **Source Specs** | `1440×1920` (3:4 portrait), `30 fps`, `71.57 s`, `31.71 MB` (`33,246,741` bytes), H.264 High L5.0 (`yuvj420p`) + AAC mono (`44.1 kHz`, `128 kbps`) |
+| **Selected Segment** | `00:00:42` – `00:00:54` (`12.0 s`) — chosen after inspecting the full-duration and 1-fps `39s–55s` contact sheets for Joel's direct camera-facing presence, warm natural expression, centered upper-body framing, clean gym background, and matching resting-arm posture at start and end for a smooth loop. |
+| **Production Video** | `public/videos/coach-joel-benefits.mp4` (`1.16 MB` / `1,215,359` bytes — **-96.34%** vs source) |
+| **Output Specs** | `720×960` (3:4 portrait), `30 fps`, H.264 High L4.0 (`yuv420p`, `tv` color range, `+faststart`), `~810 kbps`, **0 audio streams** (`-an`, verified via `ffprobe`) |
+| **Poster Image** | `public/images/video-posters/coach-joel-benefits-poster.jpg` (`720×960`, `105 KB` / `107,762` bytes, extracted at `00:00:11.0` of production clip / `00:00:53.0` source — sharp, zero motion blur, zero bystanders, direct camera gaze) |
+| **Media Registry Key** | `mediaAssets.videos.benefitsCoach` / `mediaAssets.coach.benefitsVideo` (`src/config/media.js`) |
+| **Placement** | Central vertical portrait visual in the Coaching Benefits section (`src/components/sections/CoachingBenefits.jsx`) |
 
 ---
 

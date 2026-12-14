@@ -69,11 +69,15 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Refactored `src/components/sections/ProgramsCarousel.jsx` into a true 4-card horizontal scroll-snap carousel showing 2 complete cards at once on desktop (`>=1024px`, advancing 1 card at a time across `01–02 / 04` → `02–03 / 04` → `03–04 / 04` with zero empty trailing slide) and 1 primary card + peek on tablet/mobile (`<=1023px`, `01 / 04` → `04 / 04`).
 - Verified `npm run build` (exit `0`, `/` `10.4 kB` / `117 kB` First Load JS), zero `.ts`/`.tsx` files, live 5-viewport QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), all pricing/keyboard/CTA interactions, Header/Hero/Ticker/About/Testimonials regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests (`46/46` OK).
 
+## Phase 8 (Coaching Benefits) — Why Work With Joel (`#benefits`) & New Video Preparation (Completed & Verified)
+- Inspected untouched `assets/source/videos/IMG_0690.mp4` (`1440×1920`, `71.57 s`, `31.71 MB`) via `ffprobe` and contact sheets, selected `00:00:42–00:00:54` (`12.0 s`), encoded muted `public/videos/coach-joel-benefits.mp4` (`720×960`, H.264 `yuv420p`, `+faststart`, `0` audio streams, `1.16 MB`, `-96.34%`) + poster `public/images/video-posters/coach-joel-benefits-poster.jpg` (`105 KB`), and registered it in `src/config/media.js` & `docs/ASSET_INVENTORY.md`.
+- Implemented `src/components/sections/CoachingBenefits.jsx` and `src/components/sections/BenefitsCoachVideo.jsx` (`#benefits`) directly below `#programs` in `src/app/page.jsx`, recreating the reference `#process` visual composition with original provisional copy (`siteConfig.benefits`) and viewport-aware, reduced-motion-safe portrait video playback.
+- Verified `npm run build` (exit `0`, `/` `11.3 kB` / `118 kB` First Load JS), zero `.ts`/`.tsx` files, live 5-viewport QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), desktop card symmetry, single video fetch (`HTTP 206`), Hero/About/Testimonials/Programs regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+
 ## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
 All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
 1. **Next Logical Section — Phase 9: Results & Transformations (`#results` — including supplied before/after comparison images)** *(awaiting explicit user approval before starting)*
-2. **Coaching Differentiators (optional value section)**
-3. **Coaching Process (`#process` — coherent 4-step coaching process)**
+2. **Coaching Process (`#process` — optional 4-step coaching process, or reconcile Header `Process` anchor)**
 4. **FAQs (`#faq`)**
 5. **Contact / Application Flow (`#contact` wired to `src/lib/selectedPackage.js` — pending architecture decision Q-05)**
 6. **Footer & Header Single-Page Navigation Reconciliation**

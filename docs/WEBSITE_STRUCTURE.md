@@ -91,7 +91,8 @@ coach-rise-trainer/
 3. `<About />` (`#about`) — Warm stone (`#eff0e9`) personalized Joel Vassos coach bio with authentic portrait & animated `Joel Vassos` signature — **Complete & Verified (Phase 6)**
 4. `<Testimonials />` (`#testimonials`) — Deep slate-teal (`#364e4f`) personalized client feedback section with warm-stone featured quote + 3 anonymous supporting cards — **Complete & Verified (Phase 7)**
 5. `<Programs />` (`#programs`) — Deep slate-teal (`#364e4f`, separated by subtle `border-t border-ink-on-dark/12`) interactive coaching services carousel & provisional AUD (`A$`) package selector with reusable handoff state (`src/lib/selectedPackage.js`) — **Complete & Verified (Phase 8)**
-6. *(Remaining single-page sections — Results, Coaching Differentiators, Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
+6. `<CoachingBenefits />` (`#benefits`) — Warm stone (`#eff0e9`) Why Work With Joel section with centered `Oswald 700` headline, white rounded container (`max-w-[1080px]`), central muted looping portrait video (`coach-joel-benefits.mp4` + poster), and 4 alternating dark-teal/warm-neutral benefit cards — **Complete & Verified (Phase 8)**
+7. *(Remaining single-page sections — Results & Transformations, optional 4-step Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
 Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `Programs` (`/#programs`), `About` (`/#about`), and `Testimonials` (`/#testimonials`) live:

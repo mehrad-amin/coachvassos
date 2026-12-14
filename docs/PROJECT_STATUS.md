@@ -1,7 +1,7 @@
 # Project Status
 
-**Current Phase**: Phase 8.5 / 4.1 — Programs Carousel Mobile Refinement & Navigation Bug Fix (`#programs`)  
-**Phase Status**: Complete & Verified (awaiting user approval to proceed to next section)  
+**Current Phase**: Phase 8 — Coaching Benefits / Why Work With Joel (`#benefits`) & New Video Asset Preparation (`IMG_0690.mp4`)  
+**Phase Status**: Complete & Verified (awaiting user review and approval to proceed to next section)  
 **Architecture**: Single-Page Website (`/` — mandatory decision `D-14`)  
 **Active Workspace Path**: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`  
 **Last Updated**: 2026-12-14
@@ -15,7 +15,8 @@
 - **Phase 5 — First Post-Hero Section (`#social-proof`)**: Complete & verified (`d85377a`).
 - **Phase 6 — Personalized Coach Bio / About (`#about`)**: Complete & verified (`675a85b`).
 - **Phase 7 — Personalized Testimonials / Client Feedback (`#testimonials`)**: Complete & verified (`19ab611`).
-- **Phase 8, 8.5 & 4.1 — Personalized Programs & Coaching Packages (`#programs`)**: Complete & browser-verified (`ab35f58`, `27de265`, + mobile refinement & navigation fix). Refined mobile (`<640px`) cards to `92%` carousel width (`basis-[92%]`, `12px` gap, subtle `~14–15px` next-card peek) while preserving tablet/desktop layouts, and fixed mobile slide-skipping synchronization via live clamped `getBoundingClientRect()` scroll targets, programmatic scroll locking (`programmaticTargetRef` + `activeIndexRef`), and `snap-always`. Verified across all 5 viewports (`375×812`, `390×844`, `768×900`, `1024×768`, `1440×900`) with full 4-slide Next/Previous sequences, slide indicators, horizontal swipe/scroll, pricing/CTA regression, `0` horizontal overflow, and `0` console errors. *(External Open Mobile View not accessible in sandbox; pending user spot-check.)*
+- **Phase 8, 8.5 & 4.1 — Personalized Programs & Coaching Packages (`#programs`)**: Complete & browser-verified (`ab35f58`, `27de265`, `3513af4`).
+- **Phase 8 — Coaching Benefits / Why Work With Joel (`#benefits`) & New Video Preparation**: Complete & browser-verified. Prepared `assets/source/videos/IMG_0690.mp4` (`1440×1920`, `71.57 s`, `31.71 MB`) into web-optimized muted `public/videos/coach-joel-benefits.mp4` (`720×960`, `12.0 s`, `00:00:42–00:00:54`, H.264 `yuv420p`, `+faststart`, `0` audio streams, `1.16 MB`, `-96.34%`) + poster `public/images/video-posters/coach-joel-benefits-poster.jpg` (`105 KB`). Implemented `CoachingBenefits.jsx` + `BenefitsCoachVideo.jsx` (`#benefits`) below `#programs` with centered `Oswald 700` headline, protruding central portrait video inside a white rounded container, and 4 alternating dark-teal/warm-neutral benefit cards. Verified `npm run build` (exit `0`), 5-viewport responsive QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), `0` horizontal overflow, `0` console errors, and `0` failed requests.
 - **External Integrations**: None connected.
 
 ## Completion Snapshot
@@ -31,7 +32,8 @@
 | Phase 6 | Personalized Coach Bio / About (`#about` + Animated `Joel Vassos` Signature) | **Complete** | **Yes** |
 | Phase 7 | Personalized Testimonials / Client Feedback (`#testimonials`) | **Complete** | **Yes** |
 | Phase 8 | Personalized Programs & Coaching Packages (`#programs`) | **Complete** | **Yes** |
-| Upcoming | Remaining Single-Page Homepage Sections (Results, Process, FAQs, Contact/Application, Footer) | Not Started | No |
+| Phase 8 (Benefits) | Coaching Benefits / Why Work With Joel (`#benefits`) + `IMG_0690.mp4` Video Prep | **Complete** | **Yes** |
+| Upcoming | Remaining Single-Page Homepage Sections (Results & Transformations, FAQs, Contact/Application, Footer) | Not Started | No |
 
 ## Open Inputs Needed for Upcoming Phases
 1. **About Copy, Testimonials Permission & Coaching Packages Confirmation (`D-16`, `D-18`, `D-19`, `Q-01`, `Q-07`)**: Provisional portfolio-demo About copy (`siteConfig.about`), publication permission for the four anonymous client messages (`siteConfig.testimonials`), provisional AUD (`A$`) rates for both coaching services, and in-person `1:1 Personal Training` availability/location/session duration all await Joel Vassos's confirmation prior to live launch.

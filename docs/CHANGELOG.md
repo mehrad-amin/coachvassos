@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.8.7] — 2026-12-14 — Phase 8: Coaching Benefits / Why Work With Joel (`#benefits`) & New Video Preparation
+### Added
+- **New Video Asset Preparation (`assets/source/videos/IMG_0690.mp4` → `public/videos/coach-joel-benefits.mp4`)**:
+  - Inspected untouched source master `assets/source/videos/IMG_0690.mp4` (`1440×1920`, `30 fps`, `71.57 s`, `31.71 MB` / `33,246,741` bytes, H.264 + AAC mono) via `ffprobe` and full-duration + 1-fps `39s–55s` contact sheets.
+  - Selected `00:00:42`–`00:00:54` (`12.0 s`) for Joel's direct camera-facing presence, warm expression, clean background, and matching resting-arm loop boundary.
+  - Encoded `public/videos/coach-joel-benefits.mp4` (`720×960`, 3:4 portrait, `30 fps`, H.264 High L4.0, `yuv420p`, `tv` range, `+faststart`, `~810 kbps`, **0 audio streams** via `-an`, `1.16 MB` / `1,215,359` bytes, **-96.34%** vs source) and extracted crisp poster `public/images/video-posters/coach-joel-benefits-poster.jpg` (`720×960`, `105 KB` / `107,762` bytes at `00:00:11.0` of production clip).
+  - Registered `mediaAssets.videos.benefitsCoach` and `mediaAssets.coach.benefitsVideo` in `src/config/media.js` and documented full specs in `docs/ASSET_INVENTORY.md`.
+- **Coaching Benefits / Why Work With Joel Section (`#benefits`)**:
+  - Added centralized provisional copy in `siteConfig.benefits` (`src/config/site.js`): eyebrow `Why Work With Joel`, headline `Training With Direction Beats Guessing Alone`, and 4 distinct benefit cards (`Tailored To Your Goals`, `Clear Weekly Direction`, `Real Accountability`, `Coaching That Evolves With You`) with zero fabricated deliverables or guarantees.
+  - Built `src/components/sections/BenefitsCoachVideo.jsx` (viewport-aware `IntersectionObserver` lazy loading & visibility pause/resume, muted looping `playsInline` playback, always-present portrait poster fallback, and `prefers-reduced-motion: reduce` video skip) and `src/components/sections/CoachingBenefits.jsx` (warm-stone `#eff0e9` section, white rounded container `max-w-[1080px]`, protruding central portrait video flanked by equal-height alternating dark-teal `#364e4f` and warm-neutral `#e8e2df` cards on desktop, 2×2 grid on tablet, and `Card 1 → Card 2 → Video → Card 3 → Card 4` single-column stack on mobile).
+  - Mounted `<CoachingBenefits />` directly below `<Programs />` in `src/app/page.jsx`.
+- Updated `docs/ASSET_INVENTORY.md`, `docs/homepage/README.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DECISIONS_LOG.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified `0` `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, `/` `11.3 kB` / `118 kB` First Load JS).
+- Verified `ffprobe` on `public/videos/coach-joel-benefits.mp4` (`h264`, `720×960`, `yuv420p`, `30 fps`, `12.0 s`, `nb_streams: 1` / zero audio).
+- Live production-server browser QA (`http://localhost:3005/`) across all 5 viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`):
+  - `1440×900` & `1024×768`: Exact card symmetry (`294×228.75` and `258.5×192` identical across all 4 cards), all cards cleanly inside the white container, only the central portrait video protruding above the white container, `0px` seam gap below `#programs`, `0` horizontal overflow.
+  - `768×900`, `390×844`, `375×812`: Clean tablet 2×2 and mobile stacked layouts, exact `3:4` video aspect ratio (`0.750`), `0` horizontal overflow.
+  - Single video request (`HTTP 206`) + poster (`HTTP 200`), lightweight regression confirmed Hero, `#about`, `#testimonials`, and `#programs` intact, `0` console errors, `0` failed network requests.
+  - *Limitation*: `prefers-reduced-motion: reduce` runtime emulation and `page.evaluate` are unsupported in the sandboxed `webview_browser`; reduced-motion behavior verified via code and production build.
+
 ## [0.8.6] — 2026-12-14 — Phase 4.1: Programs Carousel Mobile Refinement & Navigation Bug Fix
 ### Changed & Fixed
 - **Mobile Card Width & Next-Card Preview (`src/components/sections/ProgramsCarousel.jsx`)**:

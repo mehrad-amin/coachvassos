@@ -79,6 +79,21 @@ export const mediaAssets = {
       alt: 'Fitness coach performing chest-supported incline dumbbell lateral raises',
     },
 
+    // Phase 8 — Coaching Benefits central visual from assets/source/videos/IMG_0690.mp4
+    benefitsCoach: {
+      src: '/videos/coach-joel-benefits.mp4',
+      poster: '/images/video-posters/coach-joel-benefits-poster.jpg',
+      width: 720,
+      height: 960,
+      aspectRatio: '3/4',
+      durationSeconds: 12.0,
+      muted: true,
+      sourceMaster: 'assets/source/videos/IMG_0690.mp4',
+      sourceTimeRange: '00:00:42–00:00:54',
+      recommendedPlacement: 'Coaching Benefits section central vertical visual',
+      alt: 'Online fitness coach Joel Vassos facing the camera in the gym during a controlled cable raise set',
+    },
+
     // Phase 1 — Previously prepared cleaned clip (preserved untouched)
     coachCablePushdown: {
       src: '/videos/coach-training-cable-pushdown.mp4',
@@ -119,6 +134,7 @@ export const mediaAssets = {
   coach: {
     heroDesktopVideo: 'frontRaisesHero',
     heroMobileVideo: 'tricepsPushdown',
+    benefitsVideo: 'benefitsCoach',
     aboutPortrait: {
       src: '/images/coach/joel-vassos-about.jpg',
       width: 1200,
