@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.8.6] — 2026-12-14 — Phase 4.1: Programs Carousel Mobile Refinement & Navigation Bug Fix
+### Changed & Fixed
+- **Mobile Card Width & Next-Card Preview (`src/components/sections/ProgramsCarousel.jsx`)**:
+  - Updated mobile (`<640px`) card width from `basis-[88%]` to `basis-[92%]` and track gap from `gap-4` (`16px`) to `gap-3` (`12px`), giving the primary card `92%` of the carousel viewport width (`301.75px` at `375px` with `14.25px` subtle next-card peek; `315.55px` at `390px` with `15.45px` subtle next-card peek) while preserving existing tablet (`768px`, `sm:basis-[82%] sm:gap-6`) and desktop (`1024px`/`1440px`, 2-card) layouts.
+- **Carousel Navigation Synchronization & Slide-Skipping Fix (`src/components/sections/ProgramsCarousel.jsx`)**:
+  - Identified root causes of inconsistent mobile/WebView slide skipping (`01 → 02 → 04 → 02`): (1) `handleScroll` fired mid-flight during programmatic `scrollTo({ behavior: 'smooth' })` and overwrote `startIndex` (with an early `140ms` fallback timer and `rafRef` early-return before timer reset), causing stale index calculations; (2) `targetNode.offsetLeft - track.offsetLeft` relied on rounded `offsetParent`-dependent integers without `position: relative` on the track and overshot `maxScrollLeft` on Slide 4; (3) `getNearestStartIndex()` compared `rect.left - trackRect.left` against `0` even for the clamped final slide; and (4) slides lacked `scroll-snap-stop: always`.
+  - Replaced target calculation with live rendered `getBoundingClientRect()` positions clamped to `[0, maxScroll]`, aligned `getNearestStartIndex()` to compare `track.scrollLeft` against each slide's clamped target, added `programmaticTargetRef` + synchronous `activeIndexRef` to guard smooth scroll transitions (cleared immediately on user `touchstart`/`wheel`/`pointerdown`), added `relative` to the track, and added `snap-always` (`scroll-snap-stop: always`) to each slide.
+- Updated `docs/homepage/README.md`, `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Live browser verification (`http://localhost:3005/#programs`) across all 5 target viewports with `0` console errors and `0` horizontal page overflow:
+  - `375×812`: `92%` card (`301.75px`), `12px` gap, `14.25px` peek; complete 10-step navigation `01 / 04 → 02 / 04 → 03 / 04 → 04 / 04` (Next disabled) `→ 03 / 04 → 02 / 04 → 01 / 04` (Previous disabled).
+  - `390×844`: `92%` card (`315.55px`), `12px` gap, `15.45px` peek; complete 10-step Next/Previous sequence, all 4 direct slide indicator buttons, horizontal scroll/swipe gesture, and pricing (`6 Months` `A$999`) + `Choose This Package` → `Package Selected` → `Clear selection` regression check.
+  - `768×900`: Tablet layout preserved (`591.22px` card, `82%`, `24px` gap), `01 / 04 ↔ 02 / 04`.
+  - `1024×768` & `1440×900`: 2-card desktop layout preserved (`452.5px` / `656.5px` per card), `01–02 / 04 → 02–03 / 04 → 03–04 / 04` (Next disabled) and back.
+- *Limitation*: The external Open Mobile View tool was not accessible in this environment and was not directly tested.
+
 ## [0.8.5] — 2026-12-13 — Phase 8.5: Programs Section Refinement (Real 4-Package Carousel & Relevant Visuals)
 ### Changed & Added
 - **Four Distinct Personalized Coaching Packages (`src/data/programs.js`)**:

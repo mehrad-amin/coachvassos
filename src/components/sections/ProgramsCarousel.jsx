@@ -84,6 +84,8 @@ export default function ProgramsCarousel({
   const nextBtnRef = useRef(null);
   const rafRef = useRef(null);
   const settleTimerRef = useRef(null);
+  const programmaticTargetRef = useRef(null);
+  const activeIndexRef = useRef(0);
   const hasInteractedRef = useRef(false);
 
   const totalSlides = services.length;
@@ -120,9 +122,11 @@ export default function ProgramsCarousel({
     function updateVisibleCount(matches) {
       const nextVisible = matches ? 2 : 1;
       setVisibleCount(nextVisible);
-      setStartIndex((prev) =>
-        Math.min(prev, Math.max(0, totalSlides - nextVisible))
-      );
+      setStartIndex((prev) => {
+        const clamped = Math.min(prev, Math.max(0, totalSlides - nextVisible));
+        activeIndexRef.current = clamped;
+        return clamped;
+      });
     }
 
     updateVisibleCount(mediaQuery.matches);
@@ -161,11 +165,18 @@ export default function ProgramsCarousel({
   const isAtStart = startIndex <= 0;
   const isAtEnd = startIndex >= maxStartIndex;
 
+  const getSlideScrollLeft = useCallback((track, slideNode) => {
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slideNode.getBoundingClientRect();
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const rawTarget = track.scrollLeft + (slideRect.left - trackRect.left);
+    return Math.max(0, Math.min(maxScroll, rawTarget));
+  }, []);
+
   const getNearestStartIndex = useCallback(() => {
     const track = trackRef.current;
     if (!track || slideRefs.current.length === 0) return 0;
 
-    const trackRect = track.getBoundingClientRect();
     let bestIndex = 0;
     let bestDistance = Infinity;
 
@@ -173,8 +184,8 @@ export default function ProgramsCarousel({
     for (let i = 0; i <= upperBound; i += 1) {
       const node = slideRefs.current[i];
       if (!node) continue;
-      const rect = node.getBoundingClientRect();
-      const distance = Math.abs(rect.left - trackRect.left);
+      const targetLeft = getSlideScrollLeft(track, node);
+      const distance = Math.abs(track.scrollLeft - targetLeft);
       if (distance < bestDistance) {
         bestDistance = distance;
         bestIndex = i;
@@ -182,7 +193,7 @@ export default function ProgramsCarousel({
     }
 
     return bestIndex;
-  }, [totalSlides, visibleCount]);
+  }, [getSlideScrollLeft, totalSlides, visibleCount]);
 
   const announceRange = useCallback(
     (nextStart, highlightIndex) => {
@@ -211,6 +222,7 @@ export default function ProgramsCarousel({
         typeof highlightIndex === 'number' ? highlightIndex : clampedStart;
 
       hasInteractedRef.current = true;
+      activeIndexRef.current = clampedStart;
       setStartIndex(clampedStart);
       setFocusedSlideIndex(nextHighlight);
       announceRange(clampedStart, nextHighlight);
@@ -219,13 +231,23 @@ export default function ProgramsCarousel({
       const targetNode = slideRefs.current[clampedStart];
 
       if (track && targetNode) {
-        const targetLeft = targetNode.offsetLeft - track.offsetLeft;
+        const targetLeft = getSlideScrollLeft(track, targetNode);
         const prefersReducedMotion =
           typeof window !== 'undefined' &&
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        programmaticTargetRef.current = {
+          index: clampedStart,
+          targetLeft,
+        };
+
+        window.clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = window.setTimeout(() => {
+          programmaticTargetRef.current = null;
+        }, prefersReducedMotion ? 50 : 600);
+
         track.scrollTo({
-          left: Math.max(0, targetLeft),
+          left: targetLeft,
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
         });
       }
@@ -240,7 +262,7 @@ export default function ProgramsCarousel({
         prevBtnRef.current?.focus();
       }
     },
-    [announceRange, maxStartIndex]
+    [announceRange, getSlideScrollLeft, maxStartIndex]
   );
 
   // Sync active index when user swipes or scrolls the track natively
@@ -248,8 +270,28 @@ export default function ProgramsCarousel({
     const track = trackRef.current;
     if (!track) return;
 
+    function clearProgrammaticLock() {
+      if (programmaticTargetRef.current) {
+        programmaticTargetRef.current = null;
+        window.clearTimeout(settleTimerRef.current);
+      }
+    }
+
     function handleSettled() {
+      const pending = programmaticTargetRef.current;
+      if (pending) {
+        const reachedTarget =
+          Math.abs(track.scrollLeft - pending.targetLeft) <= 2;
+        programmaticTargetRef.current = null;
+        if (reachedTarget) {
+          activeIndexRef.current = pending.index;
+          setStartIndex(pending.index);
+          return;
+        }
+      }
+
       const nearest = getNearestStartIndex();
+      activeIndexRef.current = nearest;
       setStartIndex((prev) => {
         if (prev !== nearest && hasInteractedRef.current) {
           setFocusedSlideIndex(nearest);
@@ -261,21 +303,44 @@ export default function ProgramsCarousel({
 
     function handleScroll() {
       hasInteractedRef.current = true;
+
+      const pending = programmaticTargetRef.current;
+      if (pending) {
+        if (Math.abs(track.scrollLeft - pending.targetLeft) <= 2) {
+          programmaticTargetRef.current = null;
+          window.clearTimeout(settleTimerRef.current);
+        } else {
+          window.clearTimeout(settleTimerRef.current);
+          settleTimerRef.current = window.setTimeout(handleSettled, 220);
+          return;
+        }
+      }
+
+      if (!('onscrollend' in window)) {
+        window.clearTimeout(settleTimerRef.current);
+        settleTimerRef.current = window.setTimeout(handleSettled, 180);
+      }
+
       if (rafRef.current) return;
 
       rafRef.current = window.requestAnimationFrame(() => {
         rafRef.current = null;
+        if (programmaticTargetRef.current) return;
         const nearest = getNearestStartIndex();
+        activeIndexRef.current = nearest;
         setStartIndex(nearest);
       });
-
-      if (!('onscrollend' in window)) {
-        window.clearTimeout(settleTimerRef.current);
-        settleTimerRef.current = window.setTimeout(handleSettled, 140);
-      }
     }
 
     track.addEventListener('scroll', handleScroll, { passive: true });
+    track.addEventListener('touchstart', clearProgrammaticLock, {
+      passive: true,
+    });
+    track.addEventListener('wheel', clearProgrammaticLock, { passive: true });
+    track.addEventListener('pointerdown', clearProgrammaticLock, {
+      passive: true,
+    });
+
     const supportsScrollEnd = 'onscrollend' in window;
     if (supportsScrollEnd) {
       track.addEventListener('scrollend', handleSettled);
@@ -283,6 +348,9 @@ export default function ProgramsCarousel({
 
     return () => {
       track.removeEventListener('scroll', handleScroll);
+      track.removeEventListener('touchstart', clearProgrammaticLock);
+      track.removeEventListener('wheel', clearProgrammaticLock);
+      track.removeEventListener('pointerdown', clearProgrammaticLock);
       if (supportsScrollEnd) {
         track.removeEventListener('scrollend', handleSettled);
       }
@@ -445,7 +513,7 @@ export default function ProgramsCarousel({
             type="button"
             disabled={isAtStart}
             onClick={() =>
-              scrollToStartIndex(startIndex - 1, {
+              scrollToStartIndex(activeIndexRef.current - 1, {
                 redirectFocusFrom: 'previous',
               })
             }
@@ -467,7 +535,7 @@ export default function ProgramsCarousel({
             type="button"
             disabled={isAtEnd}
             onClick={() =>
-              scrollToStartIndex(startIndex + 1, {
+              scrollToStartIndex(activeIndexRef.current + 1, {
                 redirectFocusFrom: 'next',
               })
             }
@@ -491,7 +559,7 @@ export default function ProgramsCarousel({
         ref={trackRef}
         role="group"
         aria-label="Coaching packages"
-        className="programs-carousel-track flex gap-4 sm:gap-6 xl:gap-8"
+        className="programs-carousel-track relative flex gap-3 sm:gap-6 xl:gap-8"
       >
         {services.map((service, serviceIndex) => {
           const isSlideHighlighted = serviceIndex === focusedSlideIndex;
@@ -522,8 +590,8 @@ export default function ProgramsCarousel({
               aria-label={`${serviceIndex + 1} of ${totalSlides}: ${service.title}`}
               onClick={() => setFocusedSlideIndex(serviceIndex)}
               className={[
-                'flex shrink-0 snap-start flex-col justify-between rounded-[var(--radius-card)] border p-5 tablet:p-7 desktop:p-8',
-                'basis-[88%] sm:basis-[82%] lg:basis-[calc(50%-12px)] xl:basis-[calc(50%-16px)]',
+                'flex shrink-0 snap-start snap-always flex-col justify-between rounded-[var(--radius-card)] border p-5 tablet:p-7 desktop:p-8',
+                'basis-[92%] sm:basis-[82%] lg:basis-[calc(50%-12px)] xl:basis-[calc(50%-16px)]',
                 'transition-colors duration-200 motion-reduce:transition-none',
                 isSlideHighlighted
                   ? 'border-ink-on-dark/28 bg-ink/55'
