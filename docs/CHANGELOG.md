@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.9.0] — 2026-12-14 — Phase 9: Process / How It Works (`#process`) + Navigation Reconciliation
+### Added & Changed
+- **Four-Step Process / How It Works Section (`#process`)**:
+  - Updated `src/data/process.js` with centralized provisional portfolio-demo copy (`processContent` + `processSteps`) for Joel Vassos: eyebrow `How It Works`, headline `A Clearer Path to Your Stronger Self.`, supporting copy, `Apply for 1:1 Coaching` CTA (`/#contact`), and four interactive steps (`Apply & Share Your Goals`, `Understand Your Starting Point`, `Build Your Coaching Plan`, `Train, Progress & Adapt`) without fabricating unverified deliverables or guarantees.
+  - Built `src/components/sections/ProcessSteps.jsx` (Client Component implementing accessible WAI-ARIA `tablist`/`tab`/`tabpanel` with roving-tabindex `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation, non-color-only active bottom border indicator, `min-h-[44px]` single-row mobile tabs, and `min-h` layout stabilization) and `src/components/sections/Process.jsx` (Server Component on warm-stone `#eff0e9` with subtle top divider below `#benefits`).
+  - Added reduced-motion-safe `.process-panel-enter` (`180ms` subtle opacity/translate entrance) inside `@media (prefers-reduced-motion: no-preference)` in `src/app/globals.css`.
+  - Mounted `<Process />` directly below `<CoachingBenefits />` in `src/app/page.jsx`.
+- **Single-Page Header Navigation Reconciliation (`src/config/site.js`)**:
+  - Updated `siteConfig.navigation.primary` to display only live implemented sections plus the preserved `Contact` CTA: `Home` (`/`), `About` (`/#about`), `Testimonials` (`/#testimonials`), `Programs` (`/#programs`), `Benefits` (`/#benefits`), `How It Works` (`/#process`), `Contact` (`/#contact`, active in Phase 12).
+  - Removed `Insights` from Header navigation (desktop & mobile) while preserving all underlying Insights infrastructure (`content/insights/`, `src/lib/mdx.js`, `src/components/insights/`, `docs/insights/`).
+  - Withheld unbuilt `Results` (`/#results`) and `FAQs` (`/#faq`) links until Phases 10 and 11 respectively.
+- Updated `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/homepage/README.md`, `docs/DECISIONS_LOG.md`, and `docs/CHANGELOG.md` (including confirmed Phase 10–Final Phase roadmap).
+
+### Verified
+- Verified `0` `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, `/` static prerendered, `11.9 kB` route size, `118 kB` First Load JS).
+- Live production-server browser QA (`http://localhost:3005/`) across all 5 target viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`):
+  - Verified exact 7 reconciled Header links (`Insights`, `Results`, `FAQs` absent), `How It Works` → `/#process` navigation with clean floating Header clearance, and `Escape` close + focus restoration.
+  - Verified Step 1 default active state, clicking Steps 2/3/4/1, `ArrowRight`/`ArrowLeft` keyboard switching, CTA `href="/#contact"`, two-column desktop and stacked tablet/mobile layouts, and single-row Step 1–4 tabs at `390×844` & `375×812`.
+  - Verified Hero/`#about`/`#testimonials`/`#programs`/`#benefits` regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+  - *Limitation*: `page.evaluate` and `prefers-reduced-motion` runtime emulation are unsupported in the sandboxed `webview_browser`; horizontal overflow was verified via bounding-box checks + screenshots, focus restoration via `Escape` → `Enter` functional test, and reduced-motion gating via CSS/build inspection.
+
 ## [0.8.7] — 2026-12-14 — Phase 8: Coaching Benefits / Why Work With Joel (`#benefits`) & New Video Preparation
 ### Added
 - **New Video Asset Preparation (`assets/source/videos/IMG_0690.mp4` → `public/videos/coach-joel-benefits.mp4`)**:

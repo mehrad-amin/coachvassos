@@ -74,12 +74,17 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Implemented `src/components/sections/CoachingBenefits.jsx` and `src/components/sections/BenefitsCoachVideo.jsx` (`#benefits`) directly below `#programs` in `src/app/page.jsx`, recreating the reference `#process` visual composition with original provisional copy (`siteConfig.benefits`) and viewport-aware, reduced-motion-safe portrait video playback.
 - Verified `npm run build` (exit `0`, `/` `11.3 kB` / `118 kB` First Load JS), zero `.ts`/`.tsx` files, live 5-viewport QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), desktop card symmetry, single video fetch (`HTTP 206`), Hero/About/Testimonials/Programs regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
 
-## Upcoming Single-Page Homepage Phases (Pending User Approval, One Section at a Time)
-All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; reconcile Header anchor links once final section IDs are locked):
-1. **Next Logical Section — Phase 9: Results & Transformations (`#results` — including supplied before/after comparison images)** *(awaiting explicit user approval before starting)*
-2. **Coaching Process (`#process` — optional 4-step coaching process, or reconcile Header `Process` anchor)**
-4. **FAQs (`#faq`)**
-5. **Contact / Application Flow (`#contact` wired to `src/lib/selectedPackage.js` — pending architecture decision Q-05)**
-6. **Footer & Header Single-Page Navigation Reconciliation**
-7. **Lead Generation & Booking Integration** *(only after credentials and destinations are verified)*
-8. **Full Single-Page Website QA** *(desktop `1440×900`, tablet `768×900`, mobile `390×844` & `375×812`, accessibility, performance, console, and production build)*
+## Phase 9 — Process / How It Works (`#process`) + Navigation Reconciliation (Completed & Verified)
+- Inspected `https://trainer-sgs.framer.website/#process` desktop and stacked layouts for visual proportions, warm off-white surface, condensed uppercase typography, CTA alignment, and Step 1–4 pill styling.
+- Authored provisional four-step coaching journey copy in `src/data/process.js` (`A Clearer Path to Your Stronger Self.` + Steps 1–4: `Apply & Share Your Goals`, `Understand Your Starting Point`, `Build Your Coaching Plan`, `Train, Progress & Adapt`) without fabricating unverified deliverables, response times, check-in schedules, apps, or guarantees.
+- Built `src/components/sections/Process.jsx` and `src/components/sections/ProcessSteps.jsx` (`#process`) below `#benefits` in `src/app/page.jsx`, with WAI-ARIA `tablist`/`tab`/`tabpanel` keyboard navigation (`ArrowLeft`/`ArrowRight`/`Home`/`End`), non-color-only active bottom border indicator, subtle reduced-motion-safe entrance fade (`.process-panel-enter` in `src/app/globals.css`), and `Apply for 1:1 Coaching` CTA (`/#contact`).
+- Reconciled `siteConfig.navigation.primary` (`src/config/site.js`) to display only implemented sections plus the preserved `Contact` CTA (`Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works` → `/#process`, `Contact` → `/#contact`), removing `Insights` from Header navigation while keeping its MDX infrastructure intact and omitting unbuilt `Results` and `FAQs`.
+- Verified `npm run build` (exit `0`, `/` `11.9 kB` / `118 kB` First Load JS), zero `.ts`/`.tsx` files, live 5-viewport QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), Header anchor clearance, all 4 steps + keyboard navigation, Hero/`#about`/`#testimonials`/`#programs`/`#benefits` regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests.
+
+## Confirmed Remaining Implementation Order (Pending User Approval, One Phase at a Time)
+All remaining primary content belongs on `/` as vertically stacked sections (do not create separate `/programs/[slug]` or `/insights` routes for Joel Vassos's single-page site; add remaining navigation items only when their sections are built):
+1. **Phase 10 — Results & Transformations (`#results`)**: Showcase genuine client transformation evidence using the two supplied before/after images (design review and approval required before implementation; zero invented results, timelines, or client names). Add `Results` (`/#results`) to Header nav once implemented.
+2. **Phase 11 — Frequently Asked Questions (`#faq`)**: Focused FAQ section grounded strictly in verified service information (zero invented policies, guarantees, pricing conditions, or response times). Add `FAQs` (`/#faq`) to Header nav once implemented.
+3. **Phase 12 — Contact / Apply for Coaching (`#contact`)**: Application/contact experience wired to `src/lib/selectedPackage.js` (form fields, submission behavior, and integration strategy to be approved before implementation; activates existing `/#contact` links).
+4. **Phase 13 — Footer**: Final website footer with verified brand information, social links, and navigation.
+5. **Final Phase — Website-Wide QA & Polish**: Comprehensive responsive review, navigation/anchor audit, form & interaction checks, video/image checks, accessibility review, performance review, console/network checks, production build verification, and final documentation.

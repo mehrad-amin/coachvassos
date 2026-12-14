@@ -6,18 +6,18 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
 
 | # | Section | Anchor ID | Key Elements (From Reference Audit) | Status | Verified |
 | :-: | :--- | :--- | :--- | :--- | :---: |
-| 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown (`Home`, `Programs`, `Results`, `Process`, `About`, `Testimonials`, `FAQs`, `Insights`, `Contact`) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
+| 1 | **Header Navigation** | — | Floating pill (`JOEL VASSOS` → `/`, `44×32px` morphing toggle) + accessible dark dropdown reconciled in Phase 9 (`Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Contact`; `Insights` removed from nav, `Results`/`FAQs` withheld until built) (`src/components/layout/Header.jsx`) | **Complete** | **Yes** |
 | 2 | **Hero / Banner** | — | Full-viewport dark editorial Hero (`min-h-dvh`), responsive coach video + SSR `<picture>` poster + reduced-motion fallback, indented positioning eyebrow, `Build Muscle. Lose Fat. Get Stronger.` H1, `©20/26` stamp, value prop, primary CTA (`Apply for 1:1 Coaching` → `/#contact`), edge-to-edge `JOEL VASSOS` wordmark (`src/components/sections/Hero.jsx`, `HeroBackgroundVideo.jsx`) | **Complete** | **Yes** |
 | 3 | **Coaching Highlights Ticker** | `#social-proof` | Full-bleed pure white (`#ffffff`, `84px`) scrolling strip of 6 verified Joel Vassos 1:1 coaching highlights, CSS compositor marquee, hover/focus pause + WCAG 2.2.2 Pause/Play toggle, reduced-motion static wrap (`src/components/sections/HighlightsTicker.jsx`) | **Complete** | **Yes** |
 | 4 | **Your Coach (About)** | `#about` | Warm stone (`#eff0e9`) 2-column editorial bio (`src/components/sections/About.jsx`): authentic Joel Vassos portrait (`joel-vassos-about.jpg`), `YOUR COACH` H2, personalized animated `Joel Vassos` monoline SVG signature (`CoachSignature.jsx`), provisional coaching philosophy copy (`siteConfig.about`) | **Complete** | **Yes** |
 | 5 | **Client Testimonials / Feedback** | `#testimonials` | Deep slate-teal (`#364e4f`) Server Component (`src/components/sections/Testimonials.jsx`): `REAL WORDS. REAL PROGRESS.` editorial header, warm-stone (`#eff0e9`) featured quote (`Confidence & Independence`), and 3-column anonymous supporting grid (`Strength & Programming`, stacked DM-thread `Motivation & Accountability`, `Coaching Experience`) sourced from Joel's Instagram Testimonials highlight (`siteConfig.testimonials`) | **Complete** | **Yes** |
 | 6 | **Programs & Coaching Packages** | `#programs` | Deep slate-teal (`#364e4f`) interactive single-page 4-package carousel (`src/components/sections/Programs.jsx`, `ProgramsCarousel.jsx`): `COACHING PROGRAMS BUILT AROUND YOU`, 4 distinct offers (`1:1 Online Coaching` verified core service + `1:1 Personal Training`, `Custom Training Programme`, `Hybrid Coaching` proposed demo offers), real horizontal scroll-snap carousel (`01–02 / 04` → `03–04 / 04` desktop, `01 / 04` → `04 / 04` tablet/mobile), `40×40px` Prev/Next controls + 4 slide markers, WAI-ARIA `radiogroup` package selectors, live indicative AUD (`A$`) pricing, CTA handoff summary (`src/lib/selectedPackage.js`), and illustrative pricing disclosure | **Complete** | **Yes** |
 | 7 | **Coaching Benefits / Why Work With Joel** | `#benefits` | Warm-stone (`#eff0e9`) section recreating reference `#process` layout (`CoachingBenefits.jsx`, `BenefitsCoachVideo.jsx`): `TRAINING WITH DIRECTION BEATS GUESSING ALONE`, white rounded container (`max-w-[1080px]`), central muted portrait video (`coach-joel-benefits.mp4` + poster), and 4 alternating dark-teal/warm-neutral benefit cards (`Tailored To Your Goals`, `Clear Weekly Direction`, `Real Accountability`, `Coaching That Evolves With You`) | **Complete** | **Yes** |
-| 8 | **Results & Transformations** | `#results` | Client quotes + interactive `Before`/`After` image comparison sliders | Not Started | No |
-| 9 | **Process** | `#process` | Present in nav/DOM on reference site (rendered empty during audit — see `DECISIONS_LOG.md` Q-04) | Pending Decision | No |
-| 10 | **FAQs** | `#faq` | 5 accordion items (first expanded by default) + `"Still have questions?"` secondary contact CTA | Not Started | No |
-| 11 | **Contact / Strategy Call** | `#contact` | Direct Coach Rise contact details + Inquiry Form (+ optional booking CTA only if approved in Q-01) | Not Started | No |
-| 12 | **Footer** | — | Brand tagline, copyright, `SITEMAP`, `LEGAL`, `FOLLOW` links, brand logo | Not Started | No |
+| 8 | **Process / How It Works** | `#process` | Warm-stone (`#eff0e9`) 2-column desktop / stacked tablet & mobile 4-step interactive coaching journey (`Process.jsx`, `ProcessSteps.jsx`, `src/data/process.js`): `A CLEARER PATH TO YOUR STRONGER SELF.`, `Apply for 1:1 Coaching` CTA (`/#contact`), WAI-ARIA `tablist`/`tab`/`tabpanel` Step 1–4 selectors | **Complete** | **Yes** |
+| 9 | **Results & Transformations** | `#results` | Genuine client transformation evidence using two supplied before/after images (Phase 10 — awaiting design approval) | Not Started | No |
+| 10 | **FAQs** | `#faq` | Focused FAQ section grounded in verified service info (Phase 11) | Not Started | No |
+| 11 | **Contact / Apply for Coaching** | `#contact` | Application/contact experience wired to `selectedPackage.js` (Phase 12) | Not Started | No |
+| 12 | **Footer** | — | Verified brand info, social links, and single-page navigation (Phase 13) | Not Started | No |
 
 ## Phase 4 — Homepage Hero Details
 - **Components**:
@@ -155,6 +155,28 @@ Tracks section-by-section implementation and browser verification for `/` (`src/
   - **Tablet (`768×900`)**: Centered `3:4` portrait video (`320×426.66px`) above a balanced 2×2 diagonal checkerboard card grid (`328.5px` wide per card).
   - **Mobile (`390×844` & `375×812`)**: Single-column stack (`Card 1 → Card 2 → Portrait Video 3:4 → Card 3 → Card 4`) preserving logical reading order and alternating dark/warm card separation with zero duplicate video elements (`311×414.66px` / `296×394.66px` video).
   - **Playback & Network**: Verified single `GET /videos/coach-joel-benefits.mp4` (`HTTP 206`) and `GET /images/video-posters/coach-joel-benefits-poster.jpg` (`HTTP 200`), `0px` seam gap below `#programs`, and lightweight Hero/`#about`/`#testimonials`/`#programs` regression. *(`prefers-reduced-motion` runtime emulation unsupported in sandboxed `webview_browser`; verified via code & build.)*
+
+## Phase 9 — Process / How It Works (`#process`) + Navigation Reconciliation
+- **Components & Data**:
+  - `src/components/sections/Process.jsx` (Server Component): Uses `<Section id="process" surface="light" containerSize="default" className="border-t border-ink/10 scroll-mt-6 tablet:scroll-mt-8">` directly below `<CoachingBenefits />` in `src/app/page.jsx`.
+  - `src/components/sections/ProcessSteps.jsx` (Client Component): Accessible WAI-ARIA `tablist`/`tab`/`tabpanel` four-step switcher. Step 1 is selected by default on SSR and initial render; supports click activation and roving-tabindex keyboard navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`) with selection following focus. Selected state pairs high-contrast charcoal (`bg-ink text-ink-on-dark`) with a non-color-only bottom indicator border (`after:border-b-2 after:border-accent-soft`) and visible electric-blue focus ring (`focus-visible:outline-accent`). All four panels render in the DOM (`hidden` on inactive panels, `tabIndex={0}` on active panel) with a subtle `180ms` entrance fade (`.process-panel-enter`) gated inside `@media (prefers-reduced-motion: no-preference)`.
+  - `src/data/process.js`: Centralized provisional portfolio-demo copy (`processContent` + `processSteps`) awaiting Joel Vassos's confirmation (zero fabricated strategy call, response-time SLA, check-in schedule, app, or outcome guarantees).
+- **Final Copy (`src/data/process.js`)**:
+  - Eyebrow: `How It Works`
+  - Headline (`<h2>`): `A Clearer Path to Your Stronger Self.`
+  - Supporting Copy: `From your first application to a more structured approach to training, every step has a purpose.`
+  - CTA: `Apply for 1:1 Coaching` → `/#contact` (planned future Contact anchor; becomes active in Phase 12)
+  - **Step 1 — Apply & Share Your Goals**: *"Tell Joel what you want to achieve, where you are right now, and what you want to change about your training."*
+  - **Step 2 — Understand Your Starting Point**: *"Your current training routine, experience, lifestyle, schedule, and goals help establish the right direction for your coaching."*
+  - **Step 3 — Build Your Coaching Plan**: *"Your training and nutrition approach is structured around your individual needs, priorities, and available time."*
+  - **Step 4 — Train, Progress & Adapt**: *"Put your plan into action, stay focused on your goals, and make practical adjustments as your needs and progress evolve."*
+- **Navigation Reconciliation (`src/config/site.js`)**:
+  - Active Header links (`siteConfig.navigation.primary`): `Home` (`/`), `About` (`/#about`), `Testimonials` (`/#testimonials`), `Programs` (`/#programs`), `Benefits` (`/#benefits`), `How It Works` (`/#process`), `Contact` (`/#contact`, preserved planned CTA destination).
+  - Removed `Insights` from Header navigation while retaining `content/insights/`, `src/lib/mdx.js`, `src/components/insights/`, and `docs/insights/` intact.
+  - Omitted `Results` (`/#results`) and `FAQs` (`/#faq`) until Phases 10 and 11 respectively so no future navigation item points to a nonexistent section.
+- **Responsive Layout & QA (5 Viewports — `0` console errors, `0` failed requests, `0` horizontal overflow)**:
+  - **Desktop (`1440×900` & `1024×768`)**: Balanced 2-column grid (`lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`, `lg:gap-12 desktop:gap-20`), fit-width CTA on left, 4 inline step pills + active panel on right.
+  - **Tablet (`768×900`) & Mobile (`390×844`, `375×812`)**: Vertical stack (`headline → supporting copy → full-width CTA → 4-column single-row Step 1–4 pills → active step panel`), `min-h-[44px]` touch targets, zero clipping/overlap, and clean floating Header clearance after clicking `How It Works`.
 
 ## Updating This Folder
 As each section is implemented in Phases 4–5, add detailed component notes here (or in dedicated `docs/homepage/<section>.md` files when a section has complex interactive state like the comparison slider or contact form) and update the status table above only after browser verification.

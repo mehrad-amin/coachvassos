@@ -1,34 +1,60 @@
 /**
- * Four-Step Coaching Process Data Module.
+ * Four-Step Coaching Process Data Module (`#process`).
  *
- * Used for the Homepage `#process` section (Phase 5).
- * Designed to match the reference visual language while filling the
- * empty `#process` anchor observed in the reference audit.
+ * PROVISIONAL PORTFOLIO-DEMO COPY:
+ * Describes the intended coaching journey for Joel Vassos (@coachvasso) without
+ * promising unverified deliverables (no free strategy call, response-time SLA,
+ * check-in frequency, specific app, or guaranteed outcomes). Final wording
+ * awaits Joel Vassos's confirmation prior to live launch.
+ *
+ * Reusable Architecture Note:
+ * Swap this module to customize the coaching process for another Coach Rise client.
  */
+
+export const processContent = {
+  eyebrow: 'How It Works',
+  heading: 'A Clearer Path to Your Stronger Self.',
+  description:
+    'From your first application to a more structured approach to training, every step has a purpose.',
+  cta: {
+    label: 'Apply for 1:1 Coaching',
+    href: '/#contact',
+  },
+  tablistLabel: 'Coaching process steps',
+  publicationStatus: 'provisional-pending-coach-confirmation',
+};
 
 export const processSteps = [
   {
+    id: 'step-1',
     step: '01',
-    title: 'Initial Assessment & Strategy',
+    label: 'Step 1',
+    title: 'Apply & Share Your Goals',
     description:
-      'We review your training history, goals, schedule, and lifestyle to establish a clear starting baseline.',
+      'Tell Joel what you want to achieve, where you are right now, and what you want to change about your training.',
   },
   {
+    id: 'step-2',
     step: '02',
-    title: 'Custom Program Design',
+    label: 'Step 2',
+    title: 'Understand Your Starting Point',
     description:
-      'Your training split, exercise selection, and nutrition framework are tailored specifically to your body and equipment.',
+      'Your current training routine, experience, lifestyle, schedule, and goals help establish the right direction for your coaching.',
   },
   {
+    id: 'step-3',
     step: '03',
-    title: 'Structured Execution & Feedback',
+    label: 'Step 3',
+    title: 'Build Your Coaching Plan',
     description:
-      'You follow a clear weekly plan with form feedback, progression tracking, and direct coaching accountability.',
+      'Your training and nutrition approach is structured around your individual needs, priorities, and available time.',
   },
   {
+    id: 'step-4',
     step: '04',
-    title: 'Review, Refine & Sustain',
+    label: 'Step 4',
+    title: 'Train, Progress & Adapt',
     description:
-      'Regular check-ins adjust your training and nutrition as you progress—building strength and habits that last.',
+      'Put your plan into action, stay focused on your goals, and make practical adjustments as your needs and progress evolve.',
   },
 ];

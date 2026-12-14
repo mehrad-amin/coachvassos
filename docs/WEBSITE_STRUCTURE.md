@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 8 — Personalized Programs & Coaching Packages)
+## Current Repository Structure (Through Phase 9 — Process / How It Works + Navigation Reconciliation)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -47,18 +47,22 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process />)
     ├── components/
-    │   ├── insights/                  # Optional template folder (no separate route in single-page site)
+    │   ├── insights/                  # Optional template folder (retained intact; not exposed in Header nav)
     │   ├── layout/
-    │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu
+    │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu (reconciled Phase 9)
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
-    │   ├── sections/                  # Single-page homepage sections (Phase 4–8+)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4–9+)
     │   │   ├── About.jsx              # Phase 6 personalized Joel Vassos Coach Bio / About (`#about`)
+    │   │   ├── BenefitsCoachVideo.jsx # Phase 8 viewport-aware muted portrait coach video for `#benefits` (Client Component)
     │   │   ├── CoachSignature.jsx     # Phase 6 animated monoline `Joel Vassos` SVG signature (Client Component)
+    │   │   ├── CoachingBenefits.jsx   # Phase 8 Why Work With Joel section (`#benefits`, Server Component)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
     │   │   ├── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
     │   │   ├── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
+    │   │   ├── Process.jsx            # Phase 9 four-step Process / How It Works section (`#process`, Server Component)
+    │   │   ├── ProcessSteps.jsx       # Phase 9 accessible WAI-ARIA Step 1–4 tabs & panel switcher (Client Component)
     │   │   ├── Programs.jsx           # Phase 8 personalized Coaching Packages section (`#programs`, Server Component)
     │   │   ├── ProgramsCarousel.jsx   # Phase 8 interactive scroll-snap carousel & AUD package selector (Client Component)
     │   │   └── Testimonials.jsx       # Phase 7 personalized anonymous Client Feedback section (`#testimonials`)
@@ -92,19 +96,24 @@ coach-rise-trainer/
 4. `<Testimonials />` (`#testimonials`) — Deep slate-teal (`#364e4f`) personalized client feedback section with warm-stone featured quote + 3 anonymous supporting cards — **Complete & Verified (Phase 7)**
 5. `<Programs />` (`#programs`) — Deep slate-teal (`#364e4f`, separated by subtle `border-t border-ink-on-dark/12`) interactive coaching services carousel & provisional AUD (`A$`) package selector with reusable handoff state (`src/lib/selectedPackage.js`) — **Complete & Verified (Phase 8)**
 6. `<CoachingBenefits />` (`#benefits`) — Warm stone (`#eff0e9`) Why Work With Joel section with centered `Oswald 700` headline, white rounded container (`max-w-[1080px]`), central muted looping portrait video (`coach-joel-benefits.mp4` + poster), and 4 alternating dark-teal/warm-neutral benefit cards — **Complete & Verified (Phase 8)**
-7. *(Remaining single-page sections — Results & Transformations, optional 4-step Process, FAQs, Contact/Application, Footer — to be implemented one standalone section at a time.)*
+7. `<Process />` (`#process`) — Warm stone (`#eff0e9`, subtle `border-t border-ink/10` divider) four-step Process / How It Works section with left editorial headline, supporting copy, `Apply for 1:1 Coaching` CTA (`/#contact`), and right interactive WAI-ARIA Step 1–4 tabs (`ProcessSteps.jsx`) — **Complete & Verified (Phase 9)**
+8. *(Confirmed remaining phases: Phase 10 Results & Transformations `#results`, Phase 11 FAQ `#faq`, Phase 12 Contact / Apply for Coaching `#contact`, Phase 13 Footer, Final Phase Website-Wide QA & Polish.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
-Currently retains the Phase 3 reference links (`siteConfig.navigation.primary`), with `Programs` (`/#programs`), `About` (`/#about`), and `Testimonials` (`/#testimonials`) live:
+Reconciled in Phase 9 (`siteConfig.navigation.primary`) to show only implemented sections plus the preserved Contact CTA (with `Insights` removed from Header navigation while keeping its MDX infrastructure intact):
+
+**Currently Active (Phase 9):**
 1. `Home` → `/`
-2. `Programs` → `/#programs` *(Live target verified in Phase 8)*
-3. `Results` → `/#results`
-4. `Process` → `/#process`
-5. `About` → `/#about` *(Live target verified in Phase 6)*
-6. `Testimonials` → `/#testimonials` *(Live target verified in Phase 7)*
-7. `FAQs` → `/#faq`
-8. `Insights` → `/insights` *(Pending reconciliation with single-page architecture — do not create a separate `/insights` page; update nav links once final homepage sections are locked)*
-9. `Contact` → `/#contact`
+2. `About` → `/#about` *(Live)*
+3. `Testimonials` → `/#testimonials` *(Live)*
+4. `Programs` → `/#programs` *(Live)*
+5. `Benefits` → `/#benefits` *(Live)*
+6. `How It Works` → `/#process` *(Live — added Phase 9)*
+7. `Contact` → `/#contact` *(Preserved CTA destination — target becomes active in Phase 12)*
+
+**Planned Final Navigation Additions (Added Only When Implemented):**
+- `Results` → `/#results` *(Phase 10)*
+- `FAQs` → `/#faq` *(Phase 11)*
 
 ## Route Map (Updated for Single-Page Architecture)
 
