@@ -240,10 +240,9 @@ export const siteConfig = {
     ctaLabel: 'Book a Free Strategy Call',
   },
 
-  // Primary Navigation (reconciled for Joel Vassos's single-page website; updated in Phase 10)
+  // Primary Navigation (reconciled for Joel Vassos's single-page website; updated in Phase 11)
   // Shows only live implemented destinations plus the preserved Contact CTA (`/#contact`, active in Phase 12).
-  // `Insights` removed from Header navigation (underlying MDX infrastructure retained).
-  // Planned future addition when implemented: `FAQs` (`/#faq`, Phase 11).
+  // `Insights` remains absent from Header navigation (underlying MDX infrastructure retained).
   navigation: {
     primary: [
       { label: 'Home', href: '/' },
@@ -253,6 +252,7 @@ export const siteConfig = {
       { label: 'Benefits', href: '/#benefits' },
       { label: 'How It Works', href: '/#process' },
       { label: 'Results', href: '/#results' },
+      { label: 'FAQs', href: '/#faq' },
       { label: 'Contact', href: '/#contact' },
     ],
     legal: [

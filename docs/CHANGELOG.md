@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.11.0] — 2026-12-15 — Phase 11: Frequently Asked Questions (`#faq`) + FAQ Navigation Integration
+### Added & Changed
+- **Personalized FAQ Data Module (`src/data/faqs.js`)**:
+  - Replaced the Phase 1 stub with 7 tailored, provisional portfolio-demo Q&As (`faqContent` + `faqs`) addressing real prospective-client questions for Joel Vassos's 1:1 online coaching (inclusions, beginners, experienced lifters, muscle/fat-loss goals, gym/equipment needs, busy schedules, and ongoing adaptation + getting started).
+  - Grounded strictly in verified coach scope without fabricating unverified operational promises (no free strategy call, response-time SLA, check-in cadence, coaching app, onboarding timeline, refund/cancellation terms, guaranteed results, medical claims, or unverified credentials).
+- **Accessible Single-Open FAQ Section (`src/components/sections/FAQ.jsx`, `src/components/sections/FAQAccordion.jsx`, `src/app/globals.css`, `src/app/page.jsx`)**:
+  - Built Server Component `FAQ.jsx` (`#faq`) on warm off-white (`#eff0e9`) directly below `<Results />` (`#364e4f`, `0px` seam gap), matching the Framer reference's centered narrow editorial column (`max-w-[680px]`), uppercase `Oswald 700` display heading, white `16px`-radius accordion cards (`16px` desktop gap), and `"Still have questions?"` secondary CTA (`Get In Touch` → `/#contact`).
+  - Built Client Component `FAQAccordion.jsx` with single-open behavior (Question 1 open by default), semantic `<h3> > <button type="button">` triggers, `aria-expanded` / `aria-controls` / stable unique panel IDs, `hidden` on collapsed panels, geometric `+` / `−` toggle pill, visible focus ring (`focus-visible:outline-accent`), and reduced-motion-gated `.faq-panel-enter` entrance in `src/app/globals.css`.
+  - Mounted `<FAQ />` directly below `<Results />` in `src/app/page.jsx`.
+- **Header Navigation Integration (`src/config/site.js`)**:
+  - Added `{ label: 'FAQs', href: '/#faq' }` to `siteConfig.navigation.primary` in exact order: `Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `FAQs`, `Contact` (`Insights` remains absent from Header nav).
+- Updated `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/DECISIONS_LOG.md`, `docs/homepage/README.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified `0` `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, compiled in `6.1s`, `/` static prerendered, `12.4 kB` route size, `119 kB` First Load JS).
+- Live production-server browser QA via headless Google Chrome CDP across all 5 target viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) plus visual screenshot inspection of all 5 viewports:
+  - Verified exact 9 Header links, Escape dismissal + focus restoration, and `FAQs` click closing menu + updating hash to `#faq` with `+98px` (`1440×900`) and `+69px` (`390×844`) clearance below the floating Header pill.
+  - Verified single-open accordion transitions (initial Item 1 open → click Item 2 → collapse Item 2 → click Item 7 → Spacebar toggle on Item 3), `hidden` panel sync, `0` duplicate IDs, comfortable tap target heights (`64px–75px`), and `prefers-reduced-motion: reduce` (`animationName: "none"`).
+  - Verified Hero–Results regression (`9` sections in exact vertical order, `0px` seam gap from `#results` to `#faq`), `0` horizontal page overflow on all 5 viewports, `0` console errors, and `0` failed network requests.
+
 ## [0.10.0] — 2026-12-15 — Phase 10: Results & Transformations (`#results`) + Results Navigation Integration
 ### Added & Changed
 - **Transformation Assets & Media Registry (`public/images/results/`, `src/config/media.js`, `docs/ASSET_INVENTORY.md`)**:

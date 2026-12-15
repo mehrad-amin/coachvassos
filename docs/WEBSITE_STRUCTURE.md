@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 10 — Results & Transformations + Results Navigation Integration)
+## Current Repository Structure (Through Phase 11 — Frequently Asked Questions + FAQ Navigation Integration)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -47,17 +47,19 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results /> + <FAQ />)
     ├── components/
     │   ├── insights/                  # Optional template folder (retained intact; not exposed in Header nav)
     │   ├── layout/
-    │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu (reconciled Phase 9)
+    │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu (reconciled Phase 9–11)
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
-    │   ├── sections/                  # Single-page homepage sections (Phase 4–9+)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4–11)
     │   │   ├── About.jsx              # Phase 6 personalized Joel Vassos Coach Bio / About (`#about`)
     │   │   ├── BenefitsCoachVideo.jsx # Phase 8 viewport-aware muted portrait coach video for `#benefits` (Client Component)
     │   │   ├── CoachSignature.jsx     # Phase 6 animated monoline `Joel Vassos` SVG signature (Client Component)
     │   │   ├── CoachingBenefits.jsx   # Phase 8 Why Work With Joel section (`#benefits`, Server Component)
+    │   │   ├── FAQ.jsx                # Phase 11 Frequently Asked Questions section (`#faq`, Server Component)
+    │   │   ├── FAQAccordion.jsx       # Phase 11 accessible single-open white-card accordion (Client Component)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
     │   │   ├── HeroBackgroundVideo.jsx # Phase 4 single-source responsive video layer (Client Component)
     │   │   ├── HighlightsTicker.jsx   # Phase 5 full-bleed white Coaching Highlights Ticker (`#social-proof`)
@@ -100,23 +102,22 @@ coach-rise-trainer/
 6. `<CoachingBenefits />` (`#benefits`) — Warm stone (`#eff0e9`) Why Work With Joel section with centered `Oswald 700` headline, white rounded container (`max-w-[1080px]`), central muted looping portrait video (`coach-joel-benefits.mp4` + poster), and 4 alternating dark-teal/warm-neutral benefit cards — **Complete & Verified (Phase 8)**
 7. `<Process />` (`#process`) — Warm stone (`#eff0e9`, subtle `border-t border-ink/10` divider) four-step Process / How It Works section with left editorial headline, supporting copy, `Apply for 1:1 Coaching` CTA (`/#contact`), and right interactive WAI-ARIA Step 1–4 tabs (`ProcessSteps.jsx`) — **Complete & Verified (Phase 9)**
 8. `<Results />` (`#results`) — Dark slate-teal (`#364e4f`) Results & Transformations section with alternating desktop layout (`TEXT | IMAGE` → `IMAGE | TEXT` → `TEXT | IMAGE`), logical vertical mobile/tablet reading order, all three supplied transformation comparisons (`transformation-comparison-01.jpg`, `02.jpg`, `03.jpg`), and clear distinction for Joel Vassos's personal transformation (Row 2) — **Complete & Verified (Phase 10)**
-9. *(Confirmed remaining phases: Phase 11 FAQ `#faq`, Phase 12 Contact / Apply for Coaching `#contact`, Phase 13 Footer, Final Phase Website-Wide QA & Polish.)*
+9. `<FAQ />` (`#faq`) — Warm off-white (`#eff0e9`) centered narrow-column (`max-w-[680px]`) Frequently Asked Questions section with 7 provisional Joel Vassos 1:1 online coaching Q&As inside pure-white `16px`-radius single-open accordion cards (`FAQAccordion.jsx`) + `"Still have questions?"` secondary CTA (`/#contact`) — **Complete & Verified (Phase 11)**
+10. *(Confirmed remaining phases: Phase 12 Contact / Apply for Coaching `#contact`, Final Phase Footer, then Comprehensive Website-Wide QA & Handoff Preparation.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
-Updated in Phase 10 (`siteConfig.navigation.primary`) to show live implemented sections plus the preserved Contact CTA (with `Insights` absent from Header navigation while keeping its MDX infrastructure intact):
+Updated in Phase 11 (`siteConfig.navigation.primary`) to show all 9 single-page destinations (with `Insights` absent from Header navigation while keeping its MDX infrastructure intact):
 
-**Currently Active (Phase 10):**
+**Currently Active (Phase 11):**
 1. `Home` → `/`
 2. `About` → `/#about` *(Live)*
 3. `Testimonials` → `/#testimonials` *(Live)*
 4. `Programs` → `/#programs` *(Live)*
 5. `Benefits` → `/#benefits` *(Live)*
 6. `How It Works` → `/#process` *(Live)*
-7. `Results` → `/#results` *(Live — added Phase 10)*
-8. `Contact` → `/#contact` *(Preserved CTA destination — target becomes active in Phase 12)*
-
-**Planned Final Navigation Additions (Added Only When Implemented):**
-- `FAQs` → `/#faq` *(Phase 11)*
+7. `Results` → `/#results` *(Live)*
+8. `FAQs` → `/#faq` *(Live — added Phase 11)*
+9. `Contact` → `/#contact` *(Preserved CTA destination — target becomes active in Phase 12)*
 
 ## Route Map (Updated for Single-Page Architecture)
 

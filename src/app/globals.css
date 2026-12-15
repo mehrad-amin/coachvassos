@@ -213,7 +213,8 @@ body {
     scroll-behavior: smooth;
   }
 
-  .process-panel-enter {
+  .process-panel-enter,
+  .faq-panel-enter {
     animation: process-panel-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
