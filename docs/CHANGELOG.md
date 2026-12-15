@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.14.1] — 2026-12-15 — Pre-Deployment Polish: Hero Mobile Intro Text Positioning (`QA-02`)
+### Changed
+- **Mobile-Only Hero Intro Positioning (`src/components/sections/Hero.jsx`)**:
+  - Fixed `QA-02` where the two-line introductory text (`Online Fitness Coach` / `1:1 Coaching · @coachvasso`) overlapped Joel Vassos's forehead/hairline on narrow mobile screens (`375×812`, `390×844`).
+  - Applied a mobile-only (`<810px` / below `tablet:`) layout adjustment: updated foreground container top padding from `pt-[112px]` to `pt-[76px]` and the `hero.eyebrowLines` wrapper from `w-full pl-14 tablet:pl-[140px] desktop:pl-[200px]` to `mb-auto w-full pl-0 tablet:mb-0 tablet:pl-[140px] desktop:pl-[200px]`.
+  - Preserved the main H1 headline, supporting paragraph, primary CTA, video sources/crop (`object-[32%_35%]` / `tablet:object-[50%_26%]`), scrims, bottom `JOEL VASSOS` wordmark, and `>=810px` desktop/tablet layout untouched.
+  - Preserved all three pre-existing approved working-tree changes (`docs/ASSET_INVENTORY.md`, `src/config/media.js`, `public/images/programs/online-coaching.jpg`) untouched.
+- Updated `docs/FINAL_QA_REPORT.md`, `docs/PROJECT_STATUS.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- `npm run build` exited `0` (after clearing stale `.next/` cache; `/` static prerendered at `21.3 kB` / `128 kB` First Load JS) and `npx opennextjs-cloudflare build` exited `0` (`.open-next/worker.js` + `.open-next/assets/`).
+- Verified live in local Cloudflare Workers preview (`http://127.0.0.1:8787/`) across all 5 viewports (`375×812`, `390×844`, `768×900`, `1024×768`, `1440×900`):
+  - `375×812`, `390×844`, and `768×900` (`<810px`): Intro text sits cleanly in upper-left negative space at `y=76–118px`, `left=16px` (`22px` below Header pill), completely clear of Joel's face/head.
+  - `1024×768` and `1440×900` (`>=810px`): Desktop/tablet Hero layout unchanged (`left=180px` at `1024px`, `top=228.5px / left=240px` at `1440px`).
+  - Focused regressions passed: Header open/close, Hero CTA → `#contact`, mobile/desktop Hero video (`206`) & `<picture>` poster (`200`), DOM/CSS reduced-motion fallback, `0` horizontal overflow, `0` console errors, and `0` failed requests.
+
+## [0.14.0] — 2026-12-15 — Phase 13: Cloudflare Workers OpenNext & Wrangler Deployment Setup
+### Added & Changed
+- **Cloudflare Workers Adapter & Tooling (`package.json`, `package-lock.json`)**:
+  - Installed `@opennextjs/cloudflare@^1.21.0` (`1.21.0` in `dependencies`) and `wrangler@^4.173.1` (`4.173.1` in `devDependencies`), preserving `Next.js 15.5.29`, `React 19.3.1`, `React DOM 19.3.1`, and `Tailwind CSS 4.3.5` with zero framework upgrades.
+  - Added Cloudflare workflow scripts (`preview`, `deploy`, `upload`, `cf-typegen`) while preserving `dev`, `build`, `start`, and `lint`.
+- **OpenNext, Wrangler & Static Asset Configuration**:
+  - Created `wrangler.jsonc` targeting Worker `coach-rise-trainer` (`.open-next/worker.js`, `.open-next/assets` → `ASSETS`, `compatibility_date: "2026-12-08"`, `compatibility_flags: ["nodejs_compat", "global_fetch_strictly_public"]`, `WORKER_SELF_REFERENCE` self-binding; zero account-specific IDs, secrets, or mandatory R2/KV bindings).
+  - Created infrastructure-only `open-next.config.ts` (`defineCloudflareConfig({})`); all application code in `src/` remains 100% JavaScript / JSX.
+  - Updated `next.config.mjs` with `initOpenNextCloudflareForDev()` while preserving existing tracing and image configuration.
+  - Created `public/_headers` applying `Cache-Control: public,max-age=31536000,immutable` strictly to `/_next/static/*`.
+  - Created `.dev.vars` (gitignored, `NEXTJS_ENV=development`) and committed `.dev.vars.example`, and updated `.gitignore` for `.open-next`, `.wrangler`, and `.dev.vars*`.
+- **Documentation**:
+  - Created `docs/CLOUDFLARE_DEPLOYMENT.md` and updated `docs/PROJECT_STATUS.md`, `docs/PROJECT_OVERVIEW.md`, `docs/DECISIONS_LOG.md` (`D-25`), `docs/IMPLEMENTATION_PLAN.md`, `docs/KNOWN_ISSUES.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- `npm run build` exited `0` (`/` static prerendered at `21.3 kB` / `128 kB` First Load JS).
+- `npx opennextjs-cloudflare build` exited `0`, generating `.open-next/worker.js` and `.open-next/assets/` (including `_headers`).
+- `npx wrangler deploy --dry-run` exited `0` (`130` static assets, `Total Upload: 4554.28 KiB / gzip: 950.57 KiB`, `WORKER_SELF_REFERENCE` and `ASSETS` bindings verified; no remote deployment performed).
+- Verified live `Cache-Control` response headers on local `workerd` preview (`http://127.0.0.1:8787`): `/` returned `200` (`s-maxage=31536000`) and `/_next/static/css/*.css` returned `200` (`public,max-age=31536000,immutable`).
+- Verified 5-viewport browser QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) against `http://127.0.0.1:8787` covering Header menu & anchors, Hero video/poster switching, About, Testimonials, Programs carousel & package selection, Contact sync/validation/demo submission, and Footer (`0` horizontal overflow, `0` broken images, `0` console errors, `0` failed requests).
+
 ## [0.13.0] — 2026-12-15 — Final Phase: Responsive Footer with Coach Rise Credit
 ### Added & Changed
 - **Centralized Footer Configuration (`src/config/site.js`)**:

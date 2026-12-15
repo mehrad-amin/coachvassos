@@ -67,9 +67,9 @@ export default function Hero({
       </div>
 
       {/* Foreground Editorial Content Container */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end gap-10 px-4 pt-[112px] pb-8 tablet:gap-14 tablet:px-10 tablet:pt-[140px] tablet:pb-10 desktop:gap-[72px] desktop:pt-[152px] desktop:pb-10">
-        {/* Top Indented Positioning Eyebrow (clears fixed top-left Header pill) */}
-        <div className="w-full pl-14 tablet:pl-[140px] desktop:pl-[200px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end gap-10 px-4 pt-[76px] pb-8 tablet:gap-14 tablet:px-10 tablet:pt-[140px] tablet:pb-10 desktop:gap-[72px] desktop:pt-[152px] desktop:pb-10">
+        {/* Top Positioning Eyebrow (upper-left negative space on <810px; indented on >=810px) */}
+        <div className="mb-auto w-full pl-0 tablet:mb-0 tablet:pl-[140px] desktop:pl-[200px]">
           <p className="max-w-[300px] tablet:max-w-[340px] font-sans text-[15px] tablet:text-[18px] desktop:text-[20px] font-normal leading-[1.4] tracking-[-0.02em] text-ink-on-dark/95">
             {hero.eyebrowLines.map((line, index) => (
               <span key={line} className="block">

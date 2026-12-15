@@ -108,4 +108,11 @@ A phased, section-by-section roadmap to faithfully recreate `https://trainer-sgs
 - Verified `npm run build` (exit `0`, `/` `21.3 kB` / `128 kB` First Load JS), `0` `.ts`/`.tsx` files, live 5-viewport headless Chrome CDP QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) with screenshots, anchor navigation, Back-to-Top (normal + `prefers-reduced-motion: reduce`), keyboard focusability, `0` horizontal overflow, `0` console errors, and `0` failed requests.
 
 ## Confirmed Remaining Implementation Order (Pending User Approval)
-1. **Comprehensive Final Website QA & Handoff Preparation**: Full responsive review, navigation/anchor audit, form & interaction checks, video/image checks, accessibility review, performance review, console/network checks, production build verification, and final documentation.
+1. **Comprehensive Final Website QA Audit (`docs/FINAL_QA_REPORT.md`)**: Completed on 2026-12-15.
+
+## Phase 13 — Complete Cloudflare OpenNext & Wrangler Setup (Completed & Locally Verified)
+- Installed `@opennextjs/cloudflare@1.21.0` (`dependencies`) and `wrangler@4.173.1` (`devDependencies`), verified directly compatible with `Next.js 15.5.29` and `Node v24.21.0` with zero framework upgrades.
+- Created `wrangler.jsonc` (`coach-rise-trainer`, `.open-next/worker.js`, `.open-next/assets`, `compatibility_date: "2026-12-08"`, `nodejs_compat`, `global_fetch_strictly_public`, `WORKER_SELF_REFERENCE`), infrastructure-only `open-next.config.ts` (`defineCloudflareConfig({})`, no mandatory R2/KV resources), `public/_headers` (immutable `/_next/static/*` caching), `.dev.vars`, and `.dev.vars.example`.
+- Integrated `initOpenNextCloudflareForDev()` into `next.config.mjs`, updated `.gitignore` (`.open-next`, `.wrangler`, `.dev.vars*`, `!.dev.vars.example`), and added `preview`, `deploy`, `upload`, and `cf-typegen` scripts to `package.json`.
+- Verified `npm run build`, `npx opennextjs-cloudflare build`, `npx wrangler deploy --dry-run` (`950.57 KiB` gzip, `130` assets), `Cache-Control` headers, and 5-viewport browser QA against the live local `workerd` preview (`http://127.0.0.1:8787`) with `0` console errors, `0` failed requests, and `0` horizontal overflow.
+- Documented complete GitHub & Cloudflare Workers handoff in `docs/CLOUDFLARE_DEPLOYMENT.md` and recorded `D-25` in `docs/DECISIONS_LOG.md`.

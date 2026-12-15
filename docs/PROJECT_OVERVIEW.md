@@ -38,17 +38,18 @@ All website copy across Hero, About, Programs, Results, Testimonials, Process, F
 - **Flexible Reference Usage**: `https://trainer-sgs.framer.website/` is a visual and structural design reference, not a fixed specification. Sections may be added, removed, reordered, adapted, or rewritten to serve Joel Vassos's real coaching offer, verified facts, and conversion goals.
 - **Application Form Destination (Undecided)**: The final application flow has not yet been decided — it may be either (1) an embedded application form at the bottom of the homepage or (2) a dedicated application page opened from the primary CTA. Until decided, the Hero CTA remains pointed to `/#contact` with no external service connected.
 
-## Technical Architecture (Implemented in Phase 1)
-- **Framework**: Next.js 15 (App Router)
-- **Language**: JavaScript & JSX only (zero TypeScript)
+## Technical Architecture (Implemented in Phase 1, Deployment Configured in Phase 13)
+- **Framework**: Next.js 15 (`15.5.29`, App Router)
+- **Language**: JavaScript & JSX only for all application code (infrastructure-only `open-next.config.ts` required by `@opennextjs/cloudflare`)
 - **Styling**: Tailwind CSS v4 exclusively (`@tailwindcss/postcss`, minimal global CSS for `@theme` tokens & base rules)
-- **Content & Data**: Modular client-swappable files in `src/config/` (`site.js`, `media.js`, `forms.js`) and `src/data/` (`programs.js`, `testimonials.js`, `faqs.js`, `process.js`); local MDX loader (`src/lib/mdx.js`) remains available as an unused template capability (no separate Insights/blog route is planned for Joel's single-page site)
+- **Deployment Target**: Cloudflare Workers via `@opennextjs/cloudflare` (`1.21.0`) + Wrangler (`4.173.1`) with `nodejs_compat` — preserves statically prerendered pages (`○ Static`) while keeping the runtime ready for future server-side Route Handlers (`docs/CLOUDFLARE_DEPLOYMENT.md`)
+- **Content & Data**: Modular client-swappable files in `src/config/` (`site.js`, `media.js`, `forms.js`) and `src/data/` (`programs.js`, `testimonials.js`, `faqs.js`, `process.js`, `results.js`); local MDX loader (`src/lib/mdx.js`) remains available as an unused template capability (no separate Insights/blog route is planned for Joel's single-page site)
 - **Backend / Integrations**: Deferred (no database, no custom admin panel, no paid CMS, no live external form/booking integrations yet)
 
 ## Current Codebase State
 - Active workspace: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`
-- **Completed & Verified**: Phase 1 (Technical Foundation), Phase 2 (Design System & Shared Components), Phase 2.5 (Coach Media Preparation), Phase 3 (Header & Navigation), Phase 4 (Homepage Hero), Phase 5 (First Post-Hero Section — `#social-proof` Coaching Highlights Ticker), Phase 6 (Personalized Coach Bio / About — `#about`), Phase 7 (Personalized Client Testimonials / Feedback — `#testimonials`), and **Phase 8 — Personalized Programs & Coaching Packages (`#programs`)**.
-- **Next Up**: Remaining single-page homepage sections (implemented one standalone section at a time with user approval).
+- **Completed & Verified**: Phases 1–12, Final Phase (Footer), Pre-Launch QA Audit (`docs/FINAL_QA_REPORT.md`), and **Phase 13 — Cloudflare OpenNext & Wrangler Setup** (`docs/CLOUDFLARE_DEPLOYMENT.md`).
+- **Next Up**: User GitHub push and Cloudflare Workers deployment (account-level handoff), followed by optional pre-launch visual/SEO polish and future server-side form integration once Joel Vassos confirms content.
 
 ## Reference Site Attribution & Boundaries
 - Reference layout & UX source: `https://trainer-sgs.framer.website/`

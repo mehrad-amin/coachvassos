@@ -164,14 +164,17 @@ export const mediaAssets = {
 
   programs: {
     'online-coaching': {
-      src: '/images/video-posters/coach-cable-bicep-curl-poster.jpg',
-      width: 720,
-      height: 960,
-      aspectRatio: '3/4',
-      objectPosition: '38% 22%',
-      sourceType: 'coach-original',
-      sourceVideo: 'cableBicepCurl',
-      alt: 'Online fitness coach Joel Vassos performing standing cable bicep curls in the gym',
+      src: '/images/programs/online-coaching.jpg',
+      width: 1200,
+      height: 800,
+      aspectRatio: '3/2',
+      objectPosition: '50% 45%',
+      sourceType: 'unsplash',
+      author: 'Anastase Maragos',
+      sourceUrl:
+        'https://unsplash.com/photos/person-in-gray-shirt-holding-black-dumbbell-FP7cfYPPUKM',
+      license: 'Unsplash License (Free)',
+      alt: 'Male athlete lifting a heavy dumbbell from a rack while training independently in a modern gym',
     },
     '1-on-1-personal-training': {
       src: '/images/programs/personal-training.jpg',

@@ -7,8 +7,9 @@ Permanent rules for AI agents working in this repository. Keep this file concise
 2. Architect the codebase as a **reusable fitness-coach template** where branding, colors, copy, images, programs, and features are cleanly separated from layout components.
 
 ## 2. Technical Constraints (Mandatory)
-- **Language**: JavaScript (`.js`) and JSX (`.jsx`) only. **Never introduce TypeScript** (`.ts`, `.tsx`, `tsconfig.json`).
+- **Language**: JavaScript (`.js`) and JSX (`.jsx`) only for all application code. **Never introduce TypeScript** (`.ts`, `.tsx`, `tsconfig.json`) into application code; the sole permitted exception is the adapter-required root `open-next.config.ts` infrastructure config.
 - **Framework**: Next.js App Router (`src/app/`). Preserve existing working App Router conventions once scaffolded.
+- **Deployment Target**: Cloudflare Workers via `@opennextjs/cloudflare` + Wrangler (`wrangler.jsonc`, `open-next.config.ts`, `public/_headers`). Do not switch to `output: 'export'` or `vinext` without explicit user approval (see `docs/CLOUDFLARE_DEPLOYMENT.md`).
 - **Styling**: **Tailwind CSS exclusively**.
   - Do not add CSS frameworks or component styling libraries (Bootstrap, MUI, Chakra UI, styled-components, etc.).
   - Use plain CSS only when genuinely needed for global styles, `@theme`/tokens, custom animations, or behavior Tailwind utilities cannot cleanly express.

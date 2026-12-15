@@ -28,6 +28,14 @@ Tracks active limitations/notes in the codebase and known quirks/gaps observed o
    - `/legal/privacy-policy` and `/legal/terms-of-service` have not been created yet and are intentionally omitted from the Footer to prevent dead links.
    - `siteConfig.agency.url` is currently empty (`''`), so `Designed & Developed by Coach Rise` renders `Coach Rise` as clearly styled readable text without a placeholder link. Once a verified Coach Rise URL is configured, `Footer.jsx` will render it as an external link automatically.
 7. **Slow Windows Filesystem Warning on `next build`**: Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
+8. **Final Pre-Launch QA Audit Findings (2026-12-15 — see `docs/FINAL_QA_REPORT.md`)**:
+   - **`QA-01` (P1 — Deployment Blocker — Resolved in Phase 13)**: Resolved via `@opennextjs/cloudflare@1.21.0` + `wrangler@4.173.1`, `wrangler.jsonc`, `open-next.config.ts`, `public/_headers`, `next.config.mjs` (`initOpenNextCloudflareForDev()`), and `docs/CLOUDFLARE_DEPLOYMENT.md`. Locally verified via `npm run build`, `npx opennextjs-cloudflare build`, `npx wrangler deploy --dry-run`, and 5-viewport `workerd` preview QA; live deployment awaits user GitHub push and Cloudflare account authorization.
+   - **OpenNext Windows Local Build Advisory**: `@opennextjs/cloudflare` logs an informational warning on Windows recommending WSL for optimal local performance. Local builds and `workerd` preview passed cleanly on Windows, and Cloudflare's hosted Git build environment runs natively on Linux.
+   - **`QA-02` (P2 — Visual)**: On mobile (`375×812` & `390×844`), the small two-line Hero intro text (`Online Fitness Coach` / `1:1 Coaching · @coachvasso`) overlaps Joel Vassos's forehead/hairline due to `justify-end` container alignment.
+   - **`QA-03` (P2 — Visual)**: On mobile (`375×812` & `390×844`), the bottom Hero `JOEL VASSOS` display wordmark (`clamp(4.15rem,18.9vw,17.25rem)`) clips slightly on the right edge of the final `S`.
+   - **`QA-04` (P2 — Branding)**: `src/app/icon.svg` still renders a generic `"C"` (Coach Rise) instead of Joel Vassos's identity (`D-08`).
+   - **`QA-05` (P2 — SEO)**: Open Graph, Twitter Card, `robots.txt`, and `sitemap.xml` metadata are not yet configured.
+   - **`QA-06`–`QA-09` (P3 — Low)**: Rapid-click smooth-scroll timing on `#programs` at `390×844`; ~6.1 MB unused video/poster assets in `public/`; Footer omits `FAQs` (`/#faq`) link present in Header; ESLint not installed for `npm run lint`.
 
 ## Reference Site Quirks to Avoid Copying
 1. **Stray leading whitespace in `<select>` option values**: Reference form had `" Body Recomp"` and `" Improve Performance"` with leading spaces. Use clean strings in our data layer.

@@ -1,8 +1,8 @@
 # Project Status
 
-**Current Phase**: Final Implementation Phase — Responsive Footer (`<footer>`)  
-**Phase Status**: Complete & Verified (awaiting user review and approval to proceed to Comprehensive Website-Wide QA)  
-**Architecture**: Single-Page Website (`/` — mandatory decision `D-14`)  
+**Current Phase**: Phase 13 — Complete Cloudflare OpenNext & Wrangler Setup (Deployment-Ready Preparation)  
+**Phase Status**: Complete & Locally Verified (ready for user GitHub push and Cloudflare Workers deployment)  
+**Architecture**: Single-Page Website (`/` — mandatory decision `D-14`) deployed via `Next.js → @opennextjs/cloudflare → Wrangler → Cloudflare Workers` (`D-25`)  
 **Active Workspace Path**: `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-trainer`  
 **Last Updated**: 2026-12-15
 
@@ -21,8 +21,11 @@
 - **Phase 10 — Results & Transformations (`#results`) + Results Navigation Integration**: Complete & browser-verified (`94cc6dd`).
 - **Phase 11 — Frequently Asked Questions (`#faq`) + FAQ Navigation Integration**: Complete & browser-verified.
 - **Phase 12 — Contact Section & 1:1 Online Coaching Application Form (`#contact`)**: Complete & browser-verified (`7bf0dec`, `ed050bd`).
-- **Final Phase — Responsive Footer (`<footer>`)**: Complete & browser-verified. Implemented warm-stone (`#eff0e9`) global `Footer` (`src/components/layout/Footer.jsx`) + reduced-motion-safe `BackToTopButton` (`src/components/layout/BackToTopButton.jsx`) mounted in `src/app/layout.jsx` with centralized `siteConfig.footer` & `siteConfig.agency` (`src/config/site.js`). Includes verified coach identity (`Joel Vassos — Online Fitness Coach`) + concise coaching description, 8 verified internal single-page anchor links (`Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `Contact`), verified Instagram link (`@coachvasso`), full-width `JOEL VASSOS` editorial wordmark, dynamic copyright year (`© [Current Year] Joel Vassos. All rights reserved.`), and distinct mandatory agency credit (`Designed & Developed by Coach Rise` as plain text pending verified agency URL). Deliberately omits unbuilt `/legal/*` links and avoids repeating `#contact` demo placeholders. Verified `npm run build` (exit `0`, `/` `21.3 kB` / `128 kB` First Load JS), 5-viewport headless Chrome CDP QA (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`), anchor navigation, Back-to-Top (normal + `prefers-reduced-motion: reduce`), `0` overflow, `0` console errors, and `0` failed requests.
-- **External Integrations**: None connected (demo-only local submission).
+- **Final Phase — Responsive Footer (`<footer>`)**: Complete & browser-verified (`d8f1eb5`).
+- **Pre-Launch Audit**: Comprehensive QA audit documented in `docs/FINAL_QA_REPORT.md`.
+- **Phase 13 — Cloudflare OpenNext & Wrangler Setup**: Complete & locally verified. Installed `@opennextjs/cloudflare@1.21.0` and `wrangler@4.173.1` (zero Next.js/React upgrades required; compatible with `Next.js 15.5.29` / `Node v24.21.0`). Added `wrangler.jsonc` (`coach-rise-trainer`, `nodejs_compat`, `global_fetch_strictly_public`, `ASSETS`, `WORKER_SELF_REFERENCE`), infrastructure-only `open-next.config.ts`, `public/_headers` (immutable `/_next/static/*` caching), `.dev.vars` + `.dev.vars.example`, updated `next.config.mjs` (`initOpenNextCloudflareForDev()`), `.gitignore`, `package.json` scripts (`preview`, `deploy`, `upload`, `cf-typegen`), and `docs/CLOUDFLARE_DEPLOYMENT.md`.
+- **Pre-Deployment Polish — Hero Mobile Intro Position (`QA-02`)**: Complete & browser-verified. Repositioned ONLY the two-line Hero intro block (`Online Fitness Coach` / `1:1 Coaching · @coachvasso`) into the upper-left negative space below `810px` (`pt-[76px]` + `mb-auto pl-0` below `tablet:` in `src/components/sections/Hero.jsx`), completely clearing Joel's face on `375×812`, `390×844`, and `768×900` while keeping `1024×768` and `1440×900` unchanged. Rebuilt with `npm run build` and `npx opennextjs-cloudflare build` and verified across all 5 viewports in the local Cloudflare Workers preview (`http://127.0.0.1:8787/`) with `0` overflow, `0` console errors, and `0` failed requests. Preserved all three pre-existing approved media/inventory changes untouched.
+- **External Integrations**: None connected (demo-only local submission; OpenNext/Workers ready for future server-side Route Handlers).
 
 ## Completion Snapshot
 | Phase | Area | Status | Browser / Visual Verified |
@@ -43,12 +46,13 @@
 | Phase 11 | Frequently Asked Questions (`#faq`) + FAQ Nav Integration | **Complete** | **Yes** |
 | Phase 12 | Contact / Apply for Coaching (`#contact`) | **Complete** | **Yes** |
 | Final Phase | Footer | **Complete** | **Yes** |
-| Website-Wide QA | Comprehensive Final QA & Handoff Preparation | Not Started | No |
+| Website-Wide QA | Comprehensive Pre-Launch QA Audit (`docs/FINAL_QA_REPORT.md`) | **Complete** | **Yes** |
+| Phase 13 | Cloudflare Workers OpenNext & Wrangler Setup (`docs/CLOUDFLARE_DEPLOYMENT.md`) | **Complete** | **Yes** (`workerd` preview) |
 
 ## Open Inputs Needed for Upcoming Phases
 1. **Provisional Portfolio-Demo Copy & Packages Confirmation (`D-16`, `D-18`, `D-19`, `D-20`, `D-21`, `D-22`, `D-23`, `Q-01`, `Q-07`, `Q-08`)**: Provisional copy across `#about`, `#benefits`, `#process`, and `#faq`, operational FAQ details (check-in cadence, coaching platform/messaging, onboarding timeline, billing/cancellation terms), publication permission for the four anonymous client messages (`#testimonials`) and supplied client transformation comparisons/captions (`#results`), provisional AUD (`A$`) rates for all four coaching services, and in-person `1:1 Personal Training` / `Hybrid Coaching` availability all await Joel Vassos's confirmation prior to live launch.
 2. **Live Lead Delivery & Coaching App Confirmation (`D-24`, `Q-04`)**: `#contact` is currently a portfolio-demo submission (in-memory only, no data transmitted or stored). Confirm future Google Sheets / email / CRM delivery strategy, coaching app details, and any direct contact email/phone before live launch.
 3. **Legal Pages & Coach Rise Agency URL**: `/legal/privacy-policy` and `/legal/terms-of-service` remain unbuilt (omitted from Footer). `siteConfig.agency.url` is empty (`Coach Rise` renders as plain text).
 
-## Next Phase (Awaiting Approval)
-**Next Phase**: **Comprehensive Final Website QA & Handoff Preparation** *(awaiting explicit user review and approval before starting)*.
+## Next Step (User Account-Level Action)
+**User Deployment Handoff**: Review and commit changes (preserving pre-existing media/inventory edits), push to GitHub, and connect/deploy the repository to **Cloudflare Workers** following `docs/CLOUDFLARE_DEPLOYMENT.md`.
