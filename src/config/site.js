@@ -204,6 +204,7 @@ export const siteConfig = {
   // Agency Attribution (Coach Rise)
   agency: {
     name: 'Coach Rise',
+    creditPrefix: 'Designed & Developed by',
     tagline: 'Web design studio for fitness & wellness coaches',
     url: '',
     showFooterCredit: true,
@@ -266,6 +267,27 @@ export const siteConfig = {
     legal: [
       { label: 'Privacy Policy', href: '/legal/privacy-policy' },
       { label: 'Terms of Service', href: '/legal/terms-of-service' },
+    ],
+  },
+
+  // Footer Content & Navigation (reusable template slot — swap per fitness-coach client)
+  // Uses only verified existing single-page anchor destinations; legal links remain omitted
+  // until /legal/privacy-policy and /legal/terms-of-service are implemented.
+  footer: {
+    description:
+      '1:1 online coaching designed to help you build muscle, lose fat, and get stronger through structured training programming and practical nutrition guidance.',
+    navigationHeading: 'Navigation',
+    socialHeading: 'Follow',
+    backToTopLabel: 'Back to top',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/#about' },
+      { label: 'Testimonials', href: '/#testimonials' },
+      { label: 'Programs', href: '/#programs' },
+      { label: 'Benefits', href: '/#benefits' },
+      { label: 'How It Works', href: '/#process' },
+      { label: 'Results', href: '/#results' },
+      { label: 'Contact', href: '/#contact' },
     ],
   },
 

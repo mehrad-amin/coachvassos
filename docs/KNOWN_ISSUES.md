@@ -24,7 +24,10 @@ Tracks active limitations/notes in the codebase and known quirks/gaps observed o
    - During Phases 10 and 11, the built-in `webview_browser` subagent could not attach/return perception screenshots after a server restart; all 5 target viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) were instead verified directly in live headless Google Chrome via CDP against the Next.js 15 production server (including DOM geometry, accordion click/keyboard/ARIA/reduced-motion checks, Header anchor navigation, console/network monitoring, and visual screenshot inspection).
    - ESLint is not installed in `package.json` (no `.eslintrc*` / `eslint.config.*` configured), so `npm run build` type/build validation served as the static build check.
    - Phase 4.1 fixed the `#programs` mobile carousel synchronization/slide-skipping causes and verified full 4-slide navigation at all 5 viewports. The separate external **Open Mobile View** preview tool was not accessible from this environment and should be spot-checked by the user.
-6. **Slow Windows Filesystem Warning on `next build`**: Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
+6. **Footer Legal Links & Agency URL Pending**:
+   - `/legal/privacy-policy` and `/legal/terms-of-service` have not been created yet and are intentionally omitted from the Footer to prevent dead links.
+   - `siteConfig.agency.url` is currently empty (`''`), so `Designed & Developed by Coach Rise` renders `Coach Rise` as clearly styled readable text without a placeholder link. Once a verified Coach Rise URL is configured, `Footer.jsx` will render it as an external link automatically.
+7. **Slow Windows Filesystem Warning on `next build`**: Next builds succeed cleanly with exit code `0`, though Windows filesystem latency can make full builds take ~15s–2.5min.
 
 ## Reference Site Quirks to Avoid Copying
 1. **Stray leading whitespace in `<select>` option values**: Reference form had `" Body Recomp"` and `" Improve Performance"` with leading spaces. Use clean strings in our data layer.

@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.13.0] — 2026-12-15 — Final Phase: Responsive Footer with Coach Rise Credit
+### Added & Changed
+- **Centralized Footer Configuration (`src/config/site.js`)**:
+  - Added `siteConfig.footer` (`description`, `navigationHeading`, `socialHeading`, `backToTopLabel`, and 8 verified internal `links`: `Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `Contact`) and `siteConfig.agency.creditPrefix` (`'Designed & Developed by'`).
+- **Global Responsive Footer & Back-to-Top (`src/components/layout/Footer.jsx`, `src/components/layout/BackToTopButton.jsx`, `src/app/layout.jsx`)**:
+  - Built Server Component `Footer.jsx` on warm stone (`#eff0e9`, `bg-background text-ink`) transitioning cleanly from `#contact` (`#364e4f`) above, mounted globally in `src/app/layout.jsx` as a top-level `<footer>` landmark.
+  - Included verified coach identity (`Joel Vassos — Online Fitness Coach`), concise 1:1 online coaching description (muscle building, fat loss, strength, structured training & nutrition — zero invented claims), 2×4 `<nav aria-label="Footer">` internal links, verified Instagram `@coachvasso` link (`https://www.instagram.com/coachvasso/`, `target="_blank"`, `rel="noopener noreferrer"`, dark rounded-square icon badge), and full-width `JOEL VASSOS` editorial wordmark bookending the Hero.
+  - Built Client Component `BackToTopButton.jsx` (`<button type="button">`) scrolling smoothly to `y = 0` and falling back to instant scroll under `prefers-reduced-motion: reduce`.
+  - Added hairline-separated bottom bar with dynamic copyright (`© [Current Year] Joel Vassos. All rights reserved.`) and visually distinct mandatory studio attribution (`Designed & Developed by Coach Rise`, rendered as plain text while `siteConfig.agency.url` is empty).
+  - Intentionally omitted unbuilt `/legal/*` links and avoided repeating `#contact` placeholder contact details (zero `mailto:`, `tel:`, or `wa.me` links in Footer).
+- Updated `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/DESIGN_SYSTEM.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/homepage/README.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified `0` `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, compiled in `79s`, `/` static prerendered at `21.3 kB` / `128 kB` First Load JS; ESLint not configured in `package.json`).
+- Verified live production-server browser QA via headless Chrome CDP across all 5 target viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) plus visual screenshot inspection of all 5 viewports:
+  - `0` horizontal overflow, `0px` seam gap from `#contact`, `0px` wordmark overflow, `>=40px` nav link height, `44px` Instagram & Back-to-Top tap targets.
+  - All 8 internal anchor targets exist and scroll cleanly (`#programs` verified), `Back to top` verified under both normal motion and `prefers-reduced-motion: reduce` (`yAfterImmediate: 0`), keyboard focus verified, `0` console errors, and `0` failed network requests.
+
 ## [0.12.1] — 2026-12-15 — Phase 12 Refinement: Coach Contact Information Panel (`#contact`)
 ### Added & Changed
 - **Centralized Temporary Demo Contact Details (`src/config/site.js`)**:

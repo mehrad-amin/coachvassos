@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 12 — Contact Section & Coaching Application Form)
+## Current Repository Structure (Through Final Phase — Responsive Footer)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -48,11 +48,13 @@ coach-rise-trainer/
     ├── app/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
-    │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
+    │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header /> & <Footer />, default metadata
     │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results /> + <FAQ /> + <Contact />)
     ├── components/
     │   ├── insights/                  # Optional template folder (retained intact; not exposed in Header nav)
     │   ├── layout/
+    │   │   ├── BackToTopButton.jsx    # Final Phase semantic reduced-motion-safe Back-to-Top button (Client Component)
+    │   │   ├── Footer.jsx             # Final Phase global warm-stone Footer with Coach Rise studio credit (Server Component)
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu (reconciled Phase 9–11)
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
     │   ├── sections/                  # Single-page homepage sections (Phase 4–12)
@@ -108,7 +110,8 @@ coach-rise-trainer/
 8. `<Results />` (`#results`) — Dark slate-teal (`#364e4f`) Results & Transformations section with alternating desktop layout (`TEXT | IMAGE` → `IMAGE | TEXT` → `TEXT | IMAGE`), logical vertical mobile/tablet reading order, all three supplied transformation comparisons (`transformation-comparison-01.jpg`, `02.jpg`, `03.jpg`), and clear distinction for Joel Vassos's personal transformation (Row 2) — **Complete & Verified (Phase 10)**
 9. `<FAQ />` (`#faq`) — Warm off-white (`#eff0e9`) centered narrow-column (`max-w-[680px]`) Frequently Asked Questions section with 7 provisional Joel Vassos 1:1 online coaching Q&As inside pure-white `16px`-radius single-open accordion cards (`FAQAccordion.jsx`) + `"Still have questions?"` secondary CTA (`/#contact`) — **Complete & Verified (Phase 11)**
 10. `<Contact />` (`#contact`) — Dark slate-teal (`#364e4f`) 2-column editorial Contact section (`Contact.jsx`, `CoachingApplicationForm.jsx`, `src/config/forms.js`) with sticky intro + verified `@coachvasso` Instagram link on left and elevated warm-stone (`#eff0e9`) 17-field 4-group 1:1 Online Coaching Application Form on right, live-synced with `#programs` (`selectedPackage.js`) and demo-only in-memory submission — **Complete & Verified (Phase 12)**
-11. *(Confirmed remaining phases: Final Phase Footer, then Comprehensive Website-Wide QA & Handoff Preparation.)*
+11. `<Footer />` (global in `src/app/layout.jsx`) — Warm stone (`#eff0e9`) Footer (`Footer.jsx`, `BackToTopButton.jsx`) with verified Joel Vassos identity, concise coaching description, 8 verified internal anchor links, verified `@coachvasso` Instagram link, reduced-motion-safe `Back to top` button, full-width `JOEL VASSOS` editorial wordmark, dynamic copyright, and mandatory `Designed & Developed by Coach Rise` studio credit — **Complete & Verified (Final Phase)**
+12. *(Remaining phase: Comprehensive Website-Wide QA & Handoff Preparation.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
 Updated in Phase 11 (`siteConfig.navigation.primary`) to show all 9 single-page destinations (with `Insights` absent from Header navigation while keeping its MDX infrastructure intact):

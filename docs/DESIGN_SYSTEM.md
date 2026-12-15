@@ -115,3 +115,5 @@ Self-hosted local SIL OFL font packages (`@fontsource/oswald`, `@fontsource/geis
 | `Eyebrow` | `src/components/ui/Eyebrow.jsx` | Uppercase `Geist 500 14px` label primitive |
 | `SectionHeader` | `src/components/ui/SectionHeader.jsx` | Reusable Eyebrow + responsive `Oswald 700` H2 + optional body description |
 | `Header` | `src/components/layout/Header.jsx` | Fixed floating top-left pill (`182×44px`, `12px` radius, `44×32px` morphing pill toggle) + `#212727` expandable dropdown (`16px` radius, `12px` padding) across all viewports |
+| `Footer` | `src/components/layout/Footer.jsx` | Global warm-stone (`#eff0e9`) footer with coach identity, 2×4 internal nav, verified `@coachvasso` Instagram link, full-width `JOEL VASSOS` wordmark, dynamic copyright, and `Designed & Developed by Coach Rise` credit |
+| `BackToTopButton` | `src/components/layout/BackToTopButton.jsx` | Semantic `<button>` scrolling smoothly to `y = 0` with `prefers-reduced-motion: reduce` fallback |
