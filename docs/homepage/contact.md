@@ -11,9 +11,18 @@
 ## 1. Visual & Layout Architecture
 - **Surface Transition**: Hard horizontal cut from `#faq` (`#eff0e9` warm off-white) to `#contact` (`surface="dark"`, `#364e4f` deep slate-teal), echoing the Framer reference's surface-polarity framing.
 - **Desktop (`>=1024px`)**: 2-column layout (`lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]` / `desktop:grid-cols-[minmax(0,440px)_minmax(0,1fr)]`):
-  - **Left column (`lg:sticky lg:top-24`)**: Eyebrow (`1:1 Online Coaching · @coachvasso`), `Oswald 700` uppercase `<h2>` (`APPLY FOR COACHING`), intro copy, 3-step application overview with `8px`-rounded `#eff0e9` chips, and verified `@coachvasso` Instagram link (`https://www.instagram.com/coachvasso/`). Zero fabricated emails, phone numbers, addresses, or Cal.com links.
+  - **Left column (`lg:sticky lg:top-24`)**:
+    - Eyebrow (`1:1 Online Coaching · @coachvasso`), `Oswald 700` uppercase `<h2>` (`APPLY FOR COACHING`), and intro copy.
+    - **Coach Contact Information Panel (`GET IN TOUCH`, `[data-testid="coach-contact-info"]`)**: Supporting prompt + 4 contact cards with `8px`-rounded `#eff0e9` square icon badges (`Mail`, `MessageCircle`, `MapPin`, `Instagram` Lucide-style SVGs):
+      - `Email`: `test@gmail.com` *(temporary demo placeholder — non-clickable text, no `mailto:`)*
+      - `WhatsApp`: `+61 400 000 000` *(temporary demo placeholder — non-clickable text, no `tel:`/`wa.me`)*
+      - `Location`: `Sydney, Australia` *(temporary city-level demo placeholder — non-clickable text)*
+      - `Instagram`: `@coachvasso` *(verified functional external link → `https://www.instagram.com/coachvasso/`)*
+      - Subtle demo indication below the list: `Demo contact details — awaiting confirmation`
+    - **Application Overview**: Compact 3-step overview (`01`, `02`, `03`).
   - **Right column**: Elevated warm-stone (`#eff0e9`) rounded card (`rounded-[16px]`) containing the live-synced **Selected Coaching Plan** banner and the 4-group single-page coaching application form.
-- **Tablet & Mobile (`<1024px`)**: Clean single-column vertical stack with `>=48px` touch targets, `16px` input font size (preventing iOS zoom), and hybrid top-rounded (`6px`) bottom-underlined inputs (`bg-input-bg` transitioning to solid white `#ffffff` + `2px` `#165ff8` bottom border on focus).
+- **Tablet (`768px`) & Mobile (`390px` / `375px`)**: Clean single-column vertical stack (sidebar above form). The 4 contact items render in a compact 2-column grid at `sm:` (`768px`) to prevent excessive sidebar height, and stack 1-column on mobile (`390px`/`375px`). All inputs maintain `>=48px` touch targets and `16px` font size.
+- **Replacing Demo Contact Values**: Update `siteConfig.contact` (`email`, `whatsapp`, `location`, `isPlaceholderDemo`) in `src/config/site.js` once Joel Vassos confirms his real contact details.
 
 ---
 

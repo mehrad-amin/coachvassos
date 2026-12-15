@@ -209,13 +209,21 @@ export const siteConfig = {
     showFooterCredit: true,
   },
 
-  // Contact Details (never reuse reference template developer data)
+  // Contact Details (centralized single source of truth; never reuse template developer data)
+  // STATUS: Email, WhatsApp, and city-level Location are TEMPORARY DEMO PLACEHOLDERS
+  // awaiting Joel Vassos's confirmation. Do not wire mailto:/WhatsApp links until verified.
+  // Instagram (`siteConfig.social`) is the only verified functional external contact link.
   contact: {
-    email: '[coach@example.com]',
-    phone: '[+00 000 000 0000]',
-    address: '[STUDIO OR CITY ADDRESS]',
+    email: 'test@gmail.com',
+    whatsapp: '+61 400 000 000',
+    location: 'Sydney, Australia',
+    isPlaceholderDemo: true,
+    demoDisclosure: 'Demo contact details — awaiting confirmation',
+    panelHeading: 'Get In Touch',
+    panelDescription:
+      'Have a question before applying? Find the best way to get in touch below.',
     mapUrl: '',
-    responseTime: 'Within 24 hours',
+    responseTime: '',
   },
 
   // Social Links (verified Instagram handle; other channels inactive until confirmed)

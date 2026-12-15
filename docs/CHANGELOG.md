@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.12.1] — 2026-12-15 — Phase 12 Refinement: Coach Contact Information Panel (`#contact`)
+### Added & Changed
+- **Centralized Temporary Demo Contact Details (`src/config/site.js`)**:
+  - Updated `siteConfig.contact` as the single source of truth for temporary demo placeholders awaiting Joel Vassos's confirmation (`email: 'test@gmail.com'`, `whatsapp: '+61 400 000 000'`, `location: 'Sydney, Australia'`, `isPlaceholderDemo: true`, `demoDisclosure: 'Demo contact details — awaiting confirmation'`, `panelHeading: 'Get In Touch'`, `panelDescription`).
+- **Contact Sidebar Refinement (`src/components/sections/Contact.jsx`)**:
+  - Added the Framer-inspired `GET IN TOUCH` contact-information panel to the left editorial column with consistent Lucide-style icons (`Mail`, `MessageCircle`, `MapPin`, `Instagram`) inside `8px`-rounded `#eff0e9` icon badges, restrained dark cards, and a subtle demo disclosure.
+  - Rendered temporary placeholders (`Email`, `WhatsApp`, `Location`) strictly as non-clickable text (zero `mailto:`, `tel:`, or `wa.me` links) while keeping verified `Instagram` (`@coachvasso` → `https://www.instagram.com/coachvasso/`) as the sole functional external link.
+  - Preserved the existing 17-field `CoachingApplicationForm.jsx`, validation, normalized payload, and `#programs` synchronization untouched; used a 2-column tablet grid (`sm:grid-cols-2 lg:grid-cols-1`) to keep tablet/mobile sidebar height balanced.
+- Updated `docs/homepage/contact.md`, `docs/KNOWN_ISSUES.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified clean production build (`npm run build` exit `0`, compiled in `19.8s`, `/` `21.2 kB` / `127 kB` First Load JS).
+- Verified live browser QA across all 5 viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`): `GET IN TOUCH` panel, non-clickable placeholders, functional `@coachvasso` link, `#programs` → `#contact` sync, form validation regression, `0` horizontal overflow, `0` console errors, and `0` failed network requests (`50/50`).
+
 ## [0.12.0] — 2026-12-15 — Phase 12: Contact Section & 1:1 Online Coaching Application Form (`#contact`)
 ### Added & Changed
 - **Coaching Application Schema, Validation & Normalization (`src/config/forms.js`)**:
