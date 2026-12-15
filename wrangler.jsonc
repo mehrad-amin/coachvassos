@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "coach-rise-trainer",
+  "name": "coachvassos",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-08",
   "compatibility_flags": [
@@ -16,7 +16,7 @@
       // Self-reference service binding; service name must match the Worker name.
       // See https://opennext.js.org/cloudflare/caching
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "coach-rise-trainer"
+      "service": "coachvassos"
     }
   ]
 }

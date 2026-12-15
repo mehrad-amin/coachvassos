@@ -11,6 +11,9 @@ Next.js (App Router) → @opennextjs/cloudflare → Wrangler → Cloudflare Work
 ```
 
 - **Framework**: Existing Next.js App Router (`src/app/`), JavaScript & JSX only, Tailwind CSS v4.
+- **Project / GitHub Repository Name**: `coach-rise-trainer`
+- **Cloudflare Worker Name**: `coachvassos`
+- **Expected Public URL**: `https://coachvassos.workers.dev`
 - **Adapter**: Official `@opennextjs/cloudflare` adapter compiles the Next.js build into a Cloudflare Workers bundle (`.open-next/worker.js`) and static edge assets (`.open-next/assets/`).
 - **Runtime**: Cloudflare Workers (`workerd`) with `nodejs_compat` and `global_fetch_strictly_public`.
 - **Rendering**: Existing pages (`/` and `/_not-found`) remain statically prerendered (`○ Static`) and served via Cloudflare's `ASSETS` binding, while the Worker runtime stays ready for future server-side Next.js Route Handlers.
@@ -41,7 +44,7 @@ Compatibility note: `@opennextjs/cloudflare@1.21.0` declares peer dependency `ne
 
 | File | Purpose |
 | :--- | :--- |
-| `wrangler.jsonc` | Root Wrangler Worker configuration: sets Worker `name` (`coach-rise-trainer`), entry point (`.open-next/worker.js`), `compatibility_date` (`2026-12-08`), `compatibility_flags` (`nodejs_compat`, `global_fetch_strictly_public`), static `assets` (`.open-next/assets` → `ASSETS`), and self-reference binding (`WORKER_SELF_REFERENCE` → `coach-rise-trainer`). Contains zero account IDs, custom domains, or secrets. |
+| `wrangler.jsonc` | Root Wrangler Worker configuration: sets Worker `name` (`coachvassos`), entry point (`.open-next/worker.js`), `compatibility_date` (`2026-12-08`), `compatibility_flags` (`nodejs_compat`, `global_fetch_strictly_public`), static `assets` (`.open-next/assets` → `ASSETS`), and self-reference binding (`WORKER_SELF_REFERENCE` → `coachvassos`). Contains zero account IDs, custom domains, or secrets. |
 | `open-next.config.ts` | Official infrastructure-only OpenNext configuration calling `defineCloudflareConfig({})` with no mandatory remote R2/KV bindings. Application source code under `src/` remains 100% JavaScript / JSX. |
 | `next.config.mjs` | Preserves existing Next.js configuration (`outputFileTracingRoot`, `outputFileTracingExcludes`, `images.formats`) and calls `initOpenNextCloudflareForDev()` from `@opennextjs/cloudflare` for local development integration. |
 | `.dev.vars` | Local-only Wrangler development environment file (`NEXTJS_ENV=development`). Ignored by Git so secrets are never committed. |
@@ -106,14 +109,14 @@ Before deploying via Cloudflare's Git integration:
 2. Click **Create** → **Workers** → **Import a repository** (or **Continue with GitHub**).
 3. Authorize Cloudflare to access your GitHub account/repository and select your `coach-rise-trainer` repository.
 4. Configure the build settings if Cloudflare prompts for them:
-   - **Project / Worker Name**: `coach-rise-trainer` (matches `wrangler.jsonc`)
+   - **Project / Worker Name**: `coachvassos` (must match `name` and `WORKER_SELF_REFERENCE.service` in `wrangler.jsonc`)
    - **Production Branch**: `main` (or your default branch)
    - **Build command**: `npx opennextjs-cloudflare build`
    - **Deploy command**: `npx opennextjs-cloudflare deploy` *(or `npx wrangler deploy` — `opennextjs-cloudflare deploy` is recommended because it also populates OpenNext cache hooks if added later)*
    - **Root directory**: `/` (leave empty / repository root)
    - **Node.js version**: Cloudflare Workers Builds uses a modern Node.js version; if needed, set environment variable `NODE_VERSION=22` (or `24`).
 5. Click **Save and Deploy**.
-6. Once the build finishes, Cloudflare publishes your live `*.workers.dev` URL (and you can optionally attach a custom domain later in the Worker's **Settings → Domains & Routes**).
+6. Once the build finishes, Cloudflare publishes your live Worker at `https://coachvassos.workers.dev` (and you can optionally attach a custom domain later in the Worker's **Settings → Domains & Routes**).
 
 ### Option B — Alternative: Direct CLI Deployment from Your Machine
 
@@ -125,7 +128,7 @@ Before deploying via Cloudflare's Git integration:
    ```bash
    npm run deploy
    ```
-3. Wrangler deploys the `coach-rise-trainer` Worker and prints your live `*.workers.dev` URL.
+3. Wrangler deploys the `coachvassos` Worker and prints your live URL (`https://coachvassos.workers.dev`).
 
 ---
 

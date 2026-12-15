@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.14.2] — 2026-12-15 — Cloudflare Worker Rename (`coach-rise-trainer` → `coachvassos`)
+### Changed
+- **Wrangler Worker & Service Binding Rename (`wrangler.jsonc`)**:
+  - Updated Cloudflare Worker `name` from `coach-rise-trainer` to `coachvassos` and updated `WORKER_SELF_REFERENCE.service` to `coachvassos` to match the Cloudflare Workers Builds target (`https://coachvassos.workers.dev`) and resolve Cloudflare deploy error `10143`.
+  - Preserved all existing Wrangler settings (`main`, `assets`, `compatibility_date`, `compatibility_flags`, `ASSETS`, `WORKER_SELF_REFERENCE`), `package.json` name (`coach-rise-trainer`), and local/GitHub repository naming.
+- Updated `docs/CLOUDFLARE_DEPLOYMENT.md`, `docs/PROJECT_STATUS.md`, `docs/IMPLEMENTATION_PLAN.md`, and `docs/CHANGELOG.md` to distinguish repository name (`coach-rise-trainer`) from Cloudflare Worker name (`coachvassos`).
+
 ## [0.14.1] — 2026-12-15 — Pre-Deployment Polish: Hero Mobile Intro Text Positioning (`QA-02`)
 ### Changed
 - **Mobile-Only Hero Intro Positioning (`src/components/sections/Hero.jsx`)**:
