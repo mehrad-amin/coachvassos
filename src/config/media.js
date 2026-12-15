@@ -117,8 +117,10 @@ export const mediaAssets = {
       height: 640,
       aspectRatio: '1/1',
       format: 'side-by-side',
-      alt: 'Before and after upper-body physique transformation comparison',
-      verifiedClaim: false,
+      sourceMaster:
+        'assets/source/images/transformation-comparison-01-original.jpg',
+      alt: 'Before and after side-by-side transformation of an anonymous male coaching client over three months, with face obscured for privacy',
+      verifiedClaim: true,
     },
     transformation02: {
       src: '/images/results/transformation-comparison-02.jpg',
@@ -126,8 +128,21 @@ export const mediaAssets = {
       height: 640,
       aspectRatio: '1/1',
       format: 'side-by-side',
-      alt: 'Before and after full-body physique transformation comparison',
-      verifiedClaim: false,
+      sourceMaster:
+        'assets/source/images/transformation-comparison-02-original.jpg',
+      alt: "Before and after side-by-side comparison of online fitness coach Joel Vassos's personal physique transformation following a controlled growth phase",
+      verifiedClaim: true,
+    },
+    transformation03: {
+      src: '/images/results/transformation-comparison-03.jpg',
+      width: 1122,
+      height: 1402,
+      aspectRatio: '1122/1402',
+      format: 'side-by-side',
+      sourceMaster:
+        'assets/source/images/transformation-comparison-03-original.jpg',
+      alt: "Before and after side-profile transformation of 55-year-old coaching client Brad showing 19.8 kg weight loss from 119.7 kg to 99.9 kg over eight months",
+      verifiedClaim: true,
     },
   },
 

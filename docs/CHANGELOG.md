@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.10.0] — 2026-12-15 — Phase 10: Results & Transformations (`#results`) + Results Navigation Integration
+### Added & Changed
+- **Transformation Assets & Media Registry (`public/images/results/`, `src/config/media.js`, `docs/ASSET_INVENTORY.md`)**:
+  - Located and visually verified all three supplied transformation masters in `assets/source/images/` (`transformation-comparison-01-original.jpg` `640×640`, `transformation-comparison-02-original.jpg` `640×640`, `transformation-comparison-03-original.jpg` `1122×1402`).
+  - Copied Brad's comparison to `public/images/results/transformation-comparison-03.jpg` (`1122×1402`, `137.9 KB`) at full quality while preserving all original masters untouched.
+  - Updated `mediaAssets.results` in `src/config/media.js` with accurate dimensions, `sourceMaster` paths, and descriptive `alt` text for all three comparisons.
+- **Results & Transformations Section (`src/data/results.js`, `src/components/sections/Results.jsx`, `src/app/page.jsx`)**:
+  - Created centralized data module `src/data/results.js` (`resultsContent` + `transformations`) grounded strictly in Joel Vassos's supplied Instagram captions (zero fabricated names, metrics, medical claims, or quotes), and aligned `src/data/testimonials.js` to re-export `transformations`.
+  - Built pure Server Component `src/components/sections/Results.jsx` (`#results`) on `surface="dark"` (`#364e4f`) mounted directly below `<Process />` in `src/app/page.jsx`:
+    - Desktop (`>=1024px`) alternating sequence: Row 1 `TEXT | IMAGE` (Anonymous Client — 3 months), Row 2 `IMAGE | TEXT` (Joel Vassos's personal controlled-growth transformation with distinct `COACH'S OWN TRANSFORMATION` pill badge), Row 3 `TEXT | IMAGE` (Brad — age 55, 119.7 kg → 99.9 kg / 19.8 kg lost in 8 months + verbatim quote).
+    - Tablet & Mobile (`<1024px`) vertical stack preserving exact reading order: Image → Label → Heading → Description → Metrics → Quote.
+    - Natural aspect ratios preserved (`0` cropping, subtle `BEFORE` / `AFTER` corner pills, no draggable slider over pre-combined assets).
+- **Header Navigation Integration (`src/config/site.js`)**:
+  - Added `{ label: 'Results', href: '/#results' }` to `siteConfig.navigation.primary` in exact order: `Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `Contact` (shared by desktop and mobile Header; `FAQs` withheld until Phase 11, `Insights` remains absent from Header nav).
+- Updated `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/DECISIONS_LOG.md`, `docs/homepage/README.md`, `docs/ASSET_INVENTORY.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified `0` `.ts`/`.tsx` files in `src/` and clean production build (`npm run build` exit `0`, `/` static prerendered, `12 kB` route size, `118 kB` First Load JS; ESLint not configured in `package.json`).
+- Live production-server browser QA via headless Google Chrome CDP across all 5 target viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`) plus visual screenshot inspection (`1440×900` & `390×844`):
+  - Verified exact 8 Header links, `Results` click closing menu + updating hash to `#results`, and clean floating Header clearance.
+  - Verified all 3 transformation images loaded (`naturalWidth > 0`, `ratioDiff: 0` across all 5 viewports), alternating desktop sequence (`TEXT | IMAGE` → `IMAGE | TEXT` → `TEXT | IMAGE`), vertical mobile/tablet reading order, distinct coach-transformation badge, metrics wrapping, and Brad's verbatim quote.
+  - Verified Hero/`#about`/`#testimonials`/`#programs`/`#benefits`/`#process` regression, `0` horizontal page overflow, `0` console errors, and `0` failed network requests.
+  - *Note*: Built-in `webview_browser` subagent could not attach to a Hub window after a server restart; headless Chrome CDP against the live Next.js 15 production server provided full DOM, network, console, and screenshot verification.
+
 ## [0.9.0] — 2026-12-14 — Phase 9: Process / How It Works (`#process`) + Navigation Reconciliation
 ### Added & Changed
 - **Four-Step Process / How It Works Section (`#process`)**:

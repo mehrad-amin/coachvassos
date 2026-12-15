@@ -8,7 +8,7 @@
  * kept strictly anonymous, publication permission provisional pending confirmation).
  */
 
-import { mediaAssets } from '@/config/media';
+import { transformations } from '@/data/results';
 import { siteConfig } from '@/config/site';
 
 export const clientTestimonials = siteConfig.testimonials;
@@ -20,19 +20,4 @@ export const ratingSummary = {
   verified: false,
 };
 
-export const transformationComparisons = [
-  {
-    id: 'transformation-01',
-    image: mediaAssets.results.transformation01,
-    caption: '[VERIFIED TRANSFORMATION CAPTION — Confirm details with coach]',
-    programSlug: 'body-recomposition-program',
-    verifiedClaim: false,
-  },
-  {
-    id: 'transformation-02',
-    image: mediaAssets.results.transformation02,
-    caption: '[VERIFIED TRANSFORMATION CAPTION — Confirm details with coach]',
-    programSlug: 'transformation-program',
-    verifiedClaim: false,
-  },
-];
+export const transformationComparisons = transformations;

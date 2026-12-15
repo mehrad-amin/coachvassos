@@ -2,7 +2,7 @@
 
 Tracks all real fitness-coach media assets, preserved untouched source masters, web-optimized production copies, poster frames, editing timecodes, placement evaluations, and remaining asset needs.
 
-**Last Updated**: 2026-12-14 (Phase 8 — Coaching Benefits Video Preparation)
+**Last Updated**: 2026-12-15 (Phase 10 — Results & Transformations Imagery)
 
 ---
 
@@ -64,8 +64,9 @@ Prepared exclusively for the central vertical visual in the Coaching Benefits se
 
 | Asset Name | Master Path (Untouched) | Production Path | Specs | Usage & Integrity Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Transformation Comparison 01** | `assets/source/images/transformation-comparison-01-original.jpg` | `public/images/results/transformation-comparison-01.jpg` | `640×640` (1:1), `50.6 KB`, JPEG | Pre-combined side-by-side comparison (face obscured for privacy). Do not fabricate client name or timeframe until verified. |
-| **Transformation Comparison 02** | `assets/source/images/transformation-comparison-02-original.jpg` | `public/images/results/transformation-comparison-02.jpg` | `640×640` (1:1), `51.9 KB`, JPEG | Pre-combined side-by-side physique comparison. Do not fabricate attribution or timeframe until verified. |
+| **Transformation Comparison 01 — Anonymous Client** | `assets/source/images/transformation-comparison-01-original.jpg` | `public/images/results/transformation-comparison-01.jpg` | `640×640` (1:1), `50.6 KB` (`50,553` bytes), JPEG | Pre-combined side-by-side double-biceps comparison (face obscured for privacy). Source-derived timeframe: 3 months; identity withheld. Rendered at natural 1:1 ratio in `#results` Row 1. |
+| **Transformation Comparison 02 — Joel Vassos (Personal)** | `assets/source/images/transformation-comparison-02-original.jpg` | `public/images/results/transformation-comparison-02.jpg` | `640×640` (1:1), `51.9 KB` (`51,921` bytes), JPEG | Pre-combined side-by-side physique comparison of Joel Vassos's own controlled growth phase (clearly distinguished from client transformations). Rendered at natural 1:1 ratio in `#results` Row 2. |
+| **Transformation Comparison 03 — Brad** | `assets/source/images/transformation-comparison-03-original.jpg` | `public/images/results/transformation-comparison-03.jpg` | `1122×1402` (~4:5), `137.9 KB` (`137,895` bytes), JPEG | Pre-combined side-profile comparison of 55-year-old client Brad (119.7 kg → 99.9 kg, 19.8 kg lost over 8 months). Copied at full quality without recompression; rendered at natural 4:5 ratio in `#results` Row 3 with zero cropping. |
 
 ---
 

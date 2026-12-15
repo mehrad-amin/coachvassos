@@ -5,6 +5,7 @@ import Testimonials from '@/components/sections/Testimonials';
 import Programs from '@/components/sections/Programs';
 import CoachingBenefits from '@/components/sections/CoachingBenefits';
 import Process from '@/components/sections/Process';
+import Results from '@/components/sections/Results';
 
 /**
  * Homepage (`/`) — Single-Page Website Architecture
@@ -16,7 +17,8 @@ import Process from '@/components/sections/Process';
  * Phase 8: Personalized Programs & Coaching Packages section (`#programs`).
  * Phase 8 (Coaching Benefits): Why Work With Joel section (`#benefits`).
  * Phase 9: Four-Step Coaching Process / How It Works section (`#process`).
- * Remaining homepage sections (Results, FAQ, Contact, Footer) will be added one phase at a time.
+ * Phase 10: Results & Transformations section (`#results`).
+ * Remaining homepage sections (FAQ, Contact, Footer) will be added one phase at a time.
  */
 export default function HomePage() {
   return (
@@ -28,6 +30,7 @@ export default function HomePage() {
       <Programs />
       <CoachingBenefits />
       <Process />
+      <Results />
     </main>
   );
 }

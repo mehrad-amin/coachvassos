@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 9 — Process / How It Works + Navigation Reconciliation)
+## Current Repository Structure (Through Phase 10 — Results & Transformations + Results Navigation Integration)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -39,7 +39,7 @@ coach-rise-trainer/
 │   │   │   ├── custom-training-programme.jpg
 │   │   │   ├── hybrid-coaching.jpg
 │   │   │   └── personal-training.jpg
-│   │   ├── results/
+│   │   ├── results/                   # Supplied before/after transformation comparison copies (01, 02, 03)
 │   │   └── video-posters/             # Phase 2.5 poster frames for web videos
 │   └── videos/                        # Phase 2.5 web-optimized muted H.264 MP4s
 └── src/
@@ -47,7 +47,7 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results />)
     ├── components/
     │   ├── insights/                  # Optional template folder (retained intact; not exposed in Header nav)
     │   ├── layout/
@@ -65,6 +65,7 @@ coach-rise-trainer/
     │   │   ├── ProcessSteps.jsx       # Phase 9 accessible WAI-ARIA Step 1–4 tabs & panel switcher (Client Component)
     │   │   ├── Programs.jsx           # Phase 8 personalized Coaching Packages section (`#programs`, Server Component)
     │   │   ├── ProgramsCarousel.jsx   # Phase 8 interactive scroll-snap carousel & AUD package selector (Client Component)
+    │   │   ├── Results.jsx            # Phase 10 Results & Transformations alternating-row section (`#results`, Server Component)
     │   │   └── Testimonials.jsx       # Phase 7 personalized anonymous Client Feedback section (`#testimonials`)
     │   └── ui/                        # Phase 2 shared UI primitives
     │       ├── Button.jsx
@@ -80,7 +81,8 @@ coach-rise-trainer/
     │   ├── faqs.js                    # FAQ items
     │   ├── process.js                 # 4-step coaching process items
     │   ├── programs.js                # Centralized coaching services, package tiers, provisional AUD prices & inclusions
-    │   └── testimonials.js            # Rating, featured testimonial, transformation comparisons
+    │   ├── results.js                 # Phase 10 Results & Transformations source-derived entries (Anonymous Client, Joel, Brad)
+    │   └── testimonials.js            # Client feedback re-exports & transformation comparisons reference
     └── lib/
         ├── mdx.js                     # Local MDX reader (template capability; unused on single-page site)
         └── selectedPackage.js         # Client-side package selection handoff store for future `#contact` form
@@ -97,22 +99,23 @@ coach-rise-trainer/
 5. `<Programs />` (`#programs`) — Deep slate-teal (`#364e4f`, separated by subtle `border-t border-ink-on-dark/12`) interactive coaching services carousel & provisional AUD (`A$`) package selector with reusable handoff state (`src/lib/selectedPackage.js`) — **Complete & Verified (Phase 8)**
 6. `<CoachingBenefits />` (`#benefits`) — Warm stone (`#eff0e9`) Why Work With Joel section with centered `Oswald 700` headline, white rounded container (`max-w-[1080px]`), central muted looping portrait video (`coach-joel-benefits.mp4` + poster), and 4 alternating dark-teal/warm-neutral benefit cards — **Complete & Verified (Phase 8)**
 7. `<Process />` (`#process`) — Warm stone (`#eff0e9`, subtle `border-t border-ink/10` divider) four-step Process / How It Works section with left editorial headline, supporting copy, `Apply for 1:1 Coaching` CTA (`/#contact`), and right interactive WAI-ARIA Step 1–4 tabs (`ProcessSteps.jsx`) — **Complete & Verified (Phase 9)**
-8. *(Confirmed remaining phases: Phase 10 Results & Transformations `#results`, Phase 11 FAQ `#faq`, Phase 12 Contact / Apply for Coaching `#contact`, Phase 13 Footer, Final Phase Website-Wide QA & Polish.)*
+8. `<Results />` (`#results`) — Dark slate-teal (`#364e4f`) Results & Transformations section with alternating desktop layout (`TEXT | IMAGE` → `IMAGE | TEXT` → `TEXT | IMAGE`), logical vertical mobile/tablet reading order, all three supplied transformation comparisons (`transformation-comparison-01.jpg`, `02.jpg`, `03.jpg`), and clear distinction for Joel Vassos's personal transformation (Row 2) — **Complete & Verified (Phase 10)**
+9. *(Confirmed remaining phases: Phase 11 FAQ `#faq`, Phase 12 Contact / Apply for Coaching `#contact`, Phase 13 Footer, Final Phase Website-Wide QA & Polish.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
-Reconciled in Phase 9 (`siteConfig.navigation.primary`) to show only implemented sections plus the preserved Contact CTA (with `Insights` removed from Header navigation while keeping its MDX infrastructure intact):
+Updated in Phase 10 (`siteConfig.navigation.primary`) to show live implemented sections plus the preserved Contact CTA (with `Insights` absent from Header navigation while keeping its MDX infrastructure intact):
 
-**Currently Active (Phase 9):**
+**Currently Active (Phase 10):**
 1. `Home` → `/`
 2. `About` → `/#about` *(Live)*
 3. `Testimonials` → `/#testimonials` *(Live)*
 4. `Programs` → `/#programs` *(Live)*
 5. `Benefits` → `/#benefits` *(Live)*
-6. `How It Works` → `/#process` *(Live — added Phase 9)*
-7. `Contact` → `/#contact` *(Preserved CTA destination — target becomes active in Phase 12)*
+6. `How It Works` → `/#process` *(Live)*
+7. `Results` → `/#results` *(Live — added Phase 10)*
+8. `Contact` → `/#contact` *(Preserved CTA destination — target becomes active in Phase 12)*
 
 **Planned Final Navigation Additions (Added Only When Implemented):**
-- `Results` → `/#results` *(Phase 10)*
 - `FAQs` → `/#faq` *(Phase 11)*
 
 ## Route Map (Updated for Single-Page Architecture)
