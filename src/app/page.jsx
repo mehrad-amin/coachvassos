@@ -7,6 +7,7 @@ import CoachingBenefits from '@/components/sections/CoachingBenefits';
 import Process from '@/components/sections/Process';
 import Results from '@/components/sections/Results';
 import FAQ from '@/components/sections/FAQ';
+import Contact from '@/components/sections/Contact';
 
 /**
  * Homepage (`/`) — Single-Page Website Architecture
@@ -20,7 +21,8 @@ import FAQ from '@/components/sections/FAQ';
  * Phase 9: Four-Step Coaching Process / How It Works section (`#process`).
  * Phase 10: Results & Transformations section (`#results`).
  * Phase 11: Frequently Asked Questions section (`#faq`).
- * Remaining homepage sections (Contact, Footer) will be added one phase at a time.
+ * Phase 12: Contact & 1:1 Online Coaching Application Form (`#contact`).
+ * Remaining homepage section (Footer) will be added in the next phase.
  */
 export default function HomePage() {
   return (
@@ -34,6 +36,7 @@ export default function HomePage() {
       <Process />
       <Results />
       <FAQ />
+      <Contact />
     </main>
   );
 }

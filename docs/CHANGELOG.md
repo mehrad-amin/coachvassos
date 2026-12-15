@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented here. Entries reflect only what has actually been created, implemented, or verified.
 
+## [0.12.0] — 2026-12-15 — Phase 12: Contact Section & 1:1 Online Coaching Application Form (`#contact`)
+### Added & Changed
+- **Coaching Application Schema, Validation & Normalization (`src/config/forms.js`)**:
+  - Defined `coachingApplicationConfig` for Joel Vassos's 17-field 1:1 Online Coaching Application Form organized into 4 single-page groups (`01 / Your Details`, `02 / Your Fitness Goals`, `03 / Your Training & Lifestyle`, `04 / Coaching & Next Steps`), using stable snake_case field IDs and normalized option values ready for future Google Sheets column mapping (Google Sheets integration NOT implemented).
+  - Implemented `validateApplicationField()`, `validateCoachingApplication()`, and `normalizeCoachingApplication(values, selectedPackage)` with email/international-phone validation, whitespace-only rejection, multi-select (`fitness_goals`, `current_challenges`) checks, conditional required validation (`fitness_goals_other`, `physical_limitations_details`), automatic stale-value cleanup for hidden conditional fields, and nested `selected_program` object (`program_id`, `program_name`, `pricing_option_id`, `pricing_option_name`, `duration`, `price`, `currency`) or `null`.
+  - Deliberately omitted newsletter/marketing opt-ins and unconfirmed pricing questions (e.g., `$150/month`).
+- **Contact Section & Interactive Application Form (`src/components/sections/Contact.jsx`, `src/components/sections/CoachingApplicationForm.jsx`, `src/app/globals.css`, `src/app/page.jsx`)**:
+  - Built Server Component `Contact.jsx` (`#contact`) on dark slate-teal (`#364e4f`) directly below `<FAQ />` (`#eff0e9`), pairing a sticky desktop editorial column (overview chips + verified `@coachvasso` Instagram link) with an elevated warm-stone (`#eff0e9`) `16px`-radius application card and hybrid translucent top-rounded bottom-underlined inputs matching the Framer reference.
+  - Built Client Component `CoachingApplicationForm.jsx` wired live to `#programs` via `src/lib/selectedPackage.js` (`readSelectedPackage` + `subscribeSelectedPackage`), displaying `YOUR SELECTED COACHING PLAN` (or neutral `"No coaching plan selected yet."`) with clear preference/non-purchase wording and link back to `#programs`.
+  - Implemented accessible native `<input type="checkbox">` / `<input type="radio">` option tiles (`min-h-[48px]`), blur/submit/live-clear validation, `aria-invalid`, conditional `aria-describedby`, `aria-controls`/`aria-expanded`, polite `aria-live` announcements, and first-invalid focus routing.
+  - Implemented portfolio-demo in-memory submission (`APPLICATION RECEIVED` confirmation state, applicant & selected plan summary, explicit disclosure *"This is a portfolio demo. Your application details have not been transmitted or stored."*, and reset/return actions; zero network transmission and zero application persistence).
+  - Added `.contact-panel-enter` to the reduced-motion-gated animation rule in `src/app/globals.css` and mounted `<Contact />` in `src/app/page.jsx`, activating all `/#contact` CTAs and Header `Contact` navigation.
+- Added `docs/homepage/contact.md` and updated `docs/PROJECT_STATUS.md`, `docs/FUNCTIONALITY_STATUS.md`, `docs/KNOWN_ISSUES.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/WEBSITE_STRUCTURE.md`, `docs/DECISIONS_LOG.md`, `docs/homepage/README.md`, and `docs/CHANGELOG.md`.
+
+### Verified
+- Verified clean production build (`npm run build` exit `0`, compiled in `21.2s`, `/` static prerendered, `21.2 kB` route size, `127 kB` First Load JS).
+- Verified live browser QA against production server (`localhost:3012`) across all 5 required viewports (`1440×900`, `1024×768`, `768×900`, `390×844`, `375×812`):
+  - Direct `#contact` load without program selection (`"No coaching plan selected yet."`), Header `Contact` navigation & menu close.
+  - Full `#programs`-to-`#contact` synchronization (`1:1 Online Coaching · 3 Months · A$549` → live update to `6 Months · A$999` → multi-round navigation persistence with zero stale data).
+  - Empty submit validation (16 required fields highlighted, focus routed to `#first_name`), email format validation on blur, all 4 conditional fields show/hide & stale cleanup, full valid demo submission (`APPLICATION RECEIVED` + demo disclosure), and form reset preserving `#programs` selection.
+  - Verified `0` horizontal overflow at all 5 viewports, `>=48px` touch targets, `0` console errors, `0` failed requests, and `0` POST/external submission requests.
+- Verified normalized application payload directly via Node against `src/config/forms.js` (confirming exact keys, `selected_program` nested object & `null` state, boolean `has_physical_limitations`, and stale conditional value stripping).
+
 ## [0.11.0] — 2026-12-15 — Phase 11: Frequently Asked Questions (`#faq`) + FAQ Navigation Integration
 ### Added & Changed
 - **Personalized FAQ Data Module (`src/data/faqs.js`)**:

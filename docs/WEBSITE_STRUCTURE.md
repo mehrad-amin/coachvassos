@@ -1,6 +1,6 @@
 # Website Structure & Architecture
 
-## Current Repository Structure (Through Phase 11 — Frequently Asked Questions + FAQ Navigation Integration)
+## Current Repository Structure (Through Phase 12 — Contact Section & Coaching Application Form)
 ```text
 coach-rise-trainer/
 ├── AGENTS.md
@@ -27,7 +27,9 @@ coach-rise-trainer/
 │   ├── PROJECT_OVERVIEW.md
 │   ├── PROJECT_STATUS.md
 │   ├── WEBSITE_STRUCTURE.md
-│   ├── homepage/README.md
+│   ├── homepage/
+│   │   ├── README.md
+│   │   └── contact.md                 # Phase 12 Contact & 1:1 Online Coaching Application Form specification
 │   ├── insights/README.md
 │   ├── legal/README.md
 │   └── programs/README.md
@@ -47,17 +49,19 @@ coach-rise-trainer/
     │   ├── globals.css                # Tailwind CSS v4 + semantic @theme tokens + motion utilities
     │   ├── icon.svg
     │   ├── layout.jsx                 # Root layout, self-hosted fonts, global <Header />, default metadata
-    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results /> + <FAQ />)
+    │   └── page.jsx                   # Single-page homepage (<Hero /> + <HighlightsTicker /> + <About /> + <Testimonials /> + <Programs /> + <CoachingBenefits /> + <Process /> + <Results /> + <FAQ /> + <Contact />)
     ├── components/
     │   ├── insights/                  # Optional template folder (retained intact; not exposed in Header nav)
     │   ├── layout/
     │   │   └── Header.jsx             # Phase 3 floating pill header & accessible dropdown menu (reconciled Phase 9–11)
     │   ├── programs/                  # Optional template folder (no separate routes in single-page site)
-    │   ├── sections/                  # Single-page homepage sections (Phase 4–11)
+    │   ├── sections/                  # Single-page homepage sections (Phase 4–12)
     │   │   ├── About.jsx              # Phase 6 personalized Joel Vassos Coach Bio / About (`#about`)
     │   │   ├── BenefitsCoachVideo.jsx # Phase 8 viewport-aware muted portrait coach video for `#benefits` (Client Component)
     │   │   ├── CoachSignature.jsx     # Phase 6 animated monoline `Joel Vassos` SVG signature (Client Component)
+    │   │   ├── CoachingApplicationForm.jsx # Phase 12 interactive 17-field 1:1 Coaching Application Form synced with `#programs` (Client Component)
     │   │   ├── CoachingBenefits.jsx   # Phase 8 Why Work With Joel section (`#benefits`, Server Component)
+    │   │   ├── Contact.jsx            # Phase 12 Contact / Apply for Coaching section (`#contact`, Server Component)
     │   │   ├── FAQ.jsx                # Phase 11 Frequently Asked Questions section (`#faq`, Server Component)
     │   │   ├── FAQAccordion.jsx       # Phase 11 accessible single-open white-card accordion (Client Component)
     │   │   ├── Hero.jsx               # Phase 4 full-viewport editorial Hero (Server Component)
@@ -103,7 +107,8 @@ coach-rise-trainer/
 7. `<Process />` (`#process`) — Warm stone (`#eff0e9`, subtle `border-t border-ink/10` divider) four-step Process / How It Works section with left editorial headline, supporting copy, `Apply for 1:1 Coaching` CTA (`/#contact`), and right interactive WAI-ARIA Step 1–4 tabs (`ProcessSteps.jsx`) — **Complete & Verified (Phase 9)**
 8. `<Results />` (`#results`) — Dark slate-teal (`#364e4f`) Results & Transformations section with alternating desktop layout (`TEXT | IMAGE` → `IMAGE | TEXT` → `TEXT | IMAGE`), logical vertical mobile/tablet reading order, all three supplied transformation comparisons (`transformation-comparison-01.jpg`, `02.jpg`, `03.jpg`), and clear distinction for Joel Vassos's personal transformation (Row 2) — **Complete & Verified (Phase 10)**
 9. `<FAQ />` (`#faq`) — Warm off-white (`#eff0e9`) centered narrow-column (`max-w-[680px]`) Frequently Asked Questions section with 7 provisional Joel Vassos 1:1 online coaching Q&As inside pure-white `16px`-radius single-open accordion cards (`FAQAccordion.jsx`) + `"Still have questions?"` secondary CTA (`/#contact`) — **Complete & Verified (Phase 11)**
-10. *(Confirmed remaining phases: Phase 12 Contact / Apply for Coaching `#contact`, Final Phase Footer, then Comprehensive Website-Wide QA & Handoff Preparation.)*
+10. `<Contact />` (`#contact`) — Dark slate-teal (`#364e4f`) 2-column editorial Contact section (`Contact.jsx`, `CoachingApplicationForm.jsx`, `src/config/forms.js`) with sticky intro + verified `@coachvasso` Instagram link on left and elevated warm-stone (`#eff0e9`) 17-field 4-group 1:1 Online Coaching Application Form on right, live-synced with `#programs` (`selectedPackage.js`) and demo-only in-memory submission — **Complete & Verified (Phase 12)**
+11. *(Confirmed remaining phases: Final Phase Footer, then Comprehensive Website-Wide QA & Handoff Preparation.)*
 
 ### Primary Navigation Map (`src/components/layout/Header.jsx`)
 Updated in Phase 11 (`siteConfig.navigation.primary`) to show all 9 single-page destinations (with `Insights` absent from Header navigation while keeping its MDX infrastructure intact):

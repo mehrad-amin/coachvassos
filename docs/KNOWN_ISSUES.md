@@ -4,11 +4,13 @@ Tracks active limitations/notes in the codebase and known quirks/gaps observed o
 
 ## Current Codebase Notes & Phase Limitations
 1. **Text-based Coach Wordmark (Pending Final Logo)**: No custom logo asset or separate business name has been supplied for Joel Vassos yet. `Header.jsx` renders a clean uppercase `JOEL VASSOS` text wordmark using our Phase 2 `Oswald 700` display token (`font-display`) instead of adding the reference site's separate `Clash Display` font. Can be swapped via `siteConfig.coach.brandName` or an optional logo asset once provided.
-2. **Single-Page Navigation & Pending Future Anchors**:
-   - Updated in Phase 11: Header navigation now displays all 9 single-page destinations (`Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `FAQs` → `/#faq`, `Contact` → `/#contact`).
+2. **Single-Page Navigation & Live Anchors**:
+   - Updated in Phase 12: All 9 single-page Header destinations (`Home`, `About`, `Testimonials`, `Programs`, `Benefits`, `How It Works`, `Results`, `FAQs`, `Contact`) now resolve to live sections on `/`.
    - `Insights` remains removed from Header navigation while retaining its underlying MDX infrastructure (`content/insights/`, `src/lib/mdx.js`, `src/components/insights/`, `docs/insights/`).
-   - The preserved `Contact` CTA (`/#contact`) and `#faq` `"Get In Touch"` CTA will become active in Phase 12.
-3. **Application Form Destination & Future `#contact` Target (`Q-05`)**: The Hero CTA, `#process` CTA, `#faq` closing CTA, and Header `Contact` link point to `/#contact` (which does not exist on the DOM until Phase 12), and `#programs` package selection persists its chosen payload via `src/lib/selectedPackage.js` (`sessionStorage` + custom event) ready to auto-prefill the future application form. No fake form submission, booking, or payment exists.
+3. **Contact / Coaching Application Form Demo-Only Submission (`D-24`, `Q-04`)**:
+   - `#contact` (`Contact.jsx`, `CoachingApplicationForm.jsx`, `src/config/forms.js`) is live and wired to `#programs` via `src/lib/selectedPackage.js`.
+   - Submission is strictly **portfolio-demo only** (normalized Google-Sheets-ready payload built in frontend React state; zero network transmission, zero external storage, zero Google Sheets / email / CRM integration). An explicit demo disclosure is shown in both the form footnote and the `APPLICATION RECEIVED` confirmation state.
+   - Live lead delivery (Google Sheets / email / CRM), confirmed pricing, and direct contact details remain pending Joel Vassos's approval.
 4. **Provisional Portfolio-Demo Content & Pricing (`D-16`, `D-18`, `D-19`, `D-20`, `D-21`, `D-22`, `D-23`, `Q-07`, `Q-08`)**:
    - `siteConfig.about` contains proposed portfolio-demo coaching philosophy copy awaiting Joel Vassos's review (zero fabricated personal history or credentials).
    - `siteConfig.testimonials` displays four real, strictly anonymous client messages from Joel's Instagram Testimonials highlight; final publication and reproduction permission still require Joel's confirmation before public launch.
